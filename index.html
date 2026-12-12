@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parasite EVE · console</title>
+<meta name="claude:search" content="Console de campagne pour une table de jeu de rôle cyberpunk : une vue meneur qui montre lieux, visages, textes et transmissions, et une vue joueurs reliée en direct pour le vidéoprojecteur et les téléphones. Aspect terminal sombre, jauge de synchronisation, datalog des découvertes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Barlow:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE terminal corpo froid et précis · IDEA l'écran tête haute d'un runner branché sur la Matrice d'EVE
+   PICTURE la scène montrée, plein cadre, coins de visée · COLOUR graphite #0a0c0d, vert-jaune acide #d4ff3f (boutons), vert d'eau #7cf5e1 (langue du jeu), rouge #ff4b3e (danger seul)
+   TYPE Chakra Petch (titres, capitales), Barlow (texte), JetBrains Mono (terminal) · LAYOUT EVE : onglets | scène | régie ; runners : écran plein */
+:root{color-scheme:dark;--bg:#0a0c0d;--pan:#121618;--pan2:#181d20;--line:#253034;--ink:#e8ecee;--dim:#9aa7ad;--acid:#d4ff3f;--jeu:#7cf5e1;--red:#ff4b3e;--amb:#f2b84b;--ambbg:#241a08}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Barlow",system-ui,sans-serif;overflow-x:clip}
+#fond{position:fixed;inset:0;z-index:-1;background:#0a0c0d center/cover no-repeat}
+#fond::after{content:"";position:absolute;inset:0;background:rgba(10,12,13,.6)}
+body.lilith #fond::after{background:rgba(10,12,13,.55)}
+h1,h2,h3{font-family:"Chakra Petch",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+.mono{font-family:"JetBrains Mono",monospace}
+.jeu{color:var(--jeu)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--jeu);outline-offset:2px}
+a{color:var(--jeu)}
+.btn{min-height:44px;padding:6px 14px;border:1px solid var(--line);background:transparent;border-radius:2px;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:15px;line-height:1.1;text-transform:uppercase;letter-spacing:.04em;text-align:center}
+.btn small{display:block;font-family:"Barlow",sans-serif;font-weight:400;font-size:12px;text-transform:none;letter-spacing:0;color:var(--dim)}
+.btn.on{background:var(--acid);color:#0a0c0d;border-color:var(--acid)}.btn.on small{color:#2b3300}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.hidden{display:none!important}
+.surligne{background:linear-gradient(transparent 68%,#0a0c0d 68%,#0a0c0d 73%,var(--acid) 73%,var(--acid) 100%) no-repeat;text-shadow:2px 2px 0 #0a0c0d,-2px 2px 0 #0a0c0d,2px -1px 0 #0a0c0d,-2px -1px 0 #0a0c0d,0 3px 0 #0a0c0d;background-size:100% 100%;padding:0 .12em .02em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* habillage tête haute, redessiné en CSS (coins biseautés, repères) */
+.blk,.panneau,.terminal,details,.vis,.carte{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.btn{clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+.top{background-image:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 24px);background-size:100% 4px;background-repeat:no-repeat;background-position:bottom}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ny{display:flex;align-items:center;gap:6px;margin:6px 0}.ny span{font:600 12px 'Barlow Condensed',sans-serif;letter-spacing:.12em;color:var(--dim)}.ny input{width:90px;background:transparent;border:1px solid var(--line);color:inherit;font:600 16px 'Barlow',sans-serif;padding:4px 6px;text-align:right}.ny b{color:var(--acid)}
+.contacts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:12px;align-items:start}
+.contact{background:var(--pan);border:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:10px}
+.ctop{display:flex;gap:12px;align-items:flex-start}
+.ctop img,.ctop .ph{width:84px;height:104px;object-fit:cover;object-position:center 18%;flex:none;background:#1b2225}
+.ctop .ph{display:grid;place-items:center;font-size:11px;color:var(--dim);text-align:center;line-height:1.3}
+.cid{flex:1;min-width:0}.cid b{font-family:"Chakra Petch",sans-serif;text-transform:uppercase;font-size:16px;display:block;line-height:1.2}
+.cmeta{display:block;font-size:13.5px;color:var(--dim);margin-top:4px;line-height:1.35}
+.ctags{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}.ctags i{font-style:normal;font-size:11px;letter-spacing:.06em;padding:1px 6px;border:1px solid var(--line);color:var(--dim)}.ctags i.on{color:var(--jeu);border-color:var(--jeu)}
+.contact .rel{margin:0}.rel .rt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px}.rel .rt span{white-space:nowrap}
+.cfiche{margin-top:10px;border:0;padding:0}
+.cfiche>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:34px;padding:6px 12px 6px 10px;background:linear-gradient(90deg,rgba(124,245,225,.10),rgba(124,245,225,0) 70%);border-left:3px solid var(--jeu);font:600 12px/1.2 ui-monospace,'SFMono-Regular',Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--jeu);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.cfiche>summary::-webkit-details-marker{display:none}
+.cfiche>summary::before{content:'[+]';color:var(--acid);font-weight:700;letter-spacing:0}
+.cfiche[open]>summary::before{content:'[−]'}
+.cfiche>summary::after{content:'DATAFILE';margin-left:auto;font-size:10px;letter-spacing:.2em;color:var(--dim)}
+.cfiche>summary:hover,.cfiche>summary:focus-visible{background:linear-gradient(90deg,rgba(124,245,225,.2),rgba(124,245,225,0) 80%);outline:none}
+.cfiche>div{position:relative;margin:0;padding:30px 16px 14px 18px;font-size:14.5px;line-height:1.6;color:#d7e6e3;max-height:440px;overflow:auto;background:repeating-linear-gradient(to bottom,rgba(124,245,225,.035) 0 1px,transparent 1px 3px),#0a0e10;border-left:1px solid rgba(124,245,225,.35);border-bottom:1px solid var(--line);clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);scrollbar-width:thin;scrollbar-color:var(--jeu) transparent}
+.cfiche>div::before{content:'ACCÈS JOHNSON · CANAL CHIFFRÉ · LECTURE SEULE';white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:absolute;top:9px;left:18px;right:16px;font:600 10px ui-monospace,monospace;letter-spacing:.18em;color:rgba(124,245,225,.55);border-bottom:1px dashed rgba(124,245,225,.25);padding-bottom:5px}
+.cfiche>div p{margin:0 0 .75em}.cfiche>div p:first-of-type{color:#eef8f6}
+.cfiche>div b,.cfiche>div strong{color:var(--jeu);font-weight:600}
+.cfiche .legbtn{margin-top:6px}
+.caisse .ligne{gap:8px}.caisse input{width:130px;background:transparent;border:1px solid var(--line);color:inherit;font:600 16px 'Barlow',sans-serif;padding:8px;text-align:right}.caisse select{background:var(--pan);border:1px solid var(--line);color:inherit;font:500 14px 'Barlow',sans-serif;padding:9px 6px}
+/* fiche de lieu sous la carte, quartiers */
+.fichelieu{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:16px;border-color:var(--jeu)}
+.fichelieu .flimg{display:flex;flex-direction:column;gap:8px}.fichelieu .flimg img,.fichelieu .flimg .ph{width:100%;aspect-ratio:4/3;object-fit:cover;background:#1b2225;display:grid;place-items:center;color:var(--dim);font-size:13px;border:1px solid var(--line)}
+.fichelieu h2{margin:2px 0 8px;font-size:24px;text-transform:uppercase}.fichelieu .fltit{font:600 12px 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--jeu);margin:12px 0 4px}
+.fichelieu.edit{display:block}.fichelieu.edit label{display:block;margin:0 0 10px;font-size:13px;color:var(--dim)}.fichelieu.edit input,.fichelieu.edit textarea,.fichelieu.edit select{display:block;width:100%;box-sizing:border-box;margin-top:4px;background:transparent;border:1px solid var(--line);color:inherit;font:15px/1.45 'Barlow',sans-serif;padding:7px 9px}.fichelieu.edit select{background:var(--pan)}
+.btn.petit{font-size:12px;padding:6px 10px;position:relative;cursor:pointer;text-align:center}
+@media (max-width:700px){.fichelieu{grid-template-columns:1fr}}
+.pt.q i{width:26px;height:26px;border-style:dashed;background:rgba(10,12,13,.35)}.lab.q{text-transform:uppercase;letter-spacing:.12em;font-size:12px;background:rgba(10,12,13,.6)}
+.vis.quartier{border-style:dashed}
+.vig .vimg{position:relative}.legbtn{background:none;border:1px dashed var(--line);color:var(--dim);font:500 12px 'Barlow',sans-serif;padding:3px 8px;margin-top:4px;cursor:pointer}.legbtn.ok{border-style:solid;color:var(--jeu)}.legbtn:hover{color:var(--jeu);border-color:var(--jeu)}
+.cleg{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;font-size:13px;color:var(--dim)}.cleg .vide{font-style:italic}
+.legende{font-style:italic;font-size:15px;line-height:1.45;color:var(--dim);margin:6px 0 10px}
+.legedit{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:14px}.legedit img{width:100%;max-height:220px;object-fit:cover}
+.evemsg{border-left:3px solid var(--jeu)}.evemsg p{font-style:italic}
+.fjeu{border:1px solid var(--line);padding:8px 10px;font-size:13.5px;line-height:1.4}.fjl{display:grid;grid-template-columns:70px 1fr;gap:8px;padding:3px 0}.fjl b,.fjr b{font:600 11px 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--jeu)}
+.fjr{display:grid;gap:2px;margin-top:6px;border-top:1px solid var(--line);padding-top:6px}.fjr>div{display:grid;grid-template-columns:30px 1fr;gap:8px;padding:2px 4px;color:var(--dim)}.fjr>div.on{color:inherit;background:rgba(124,245,225,.08);outline:1px solid var(--jeu)}
+.parcours{border:1px solid var(--acid);box-shadow:0 0 0 1px rgba(212,255,58,.15) inset}.pashead{display:flex;justify-content:space-between;align-items:center}
+.lienmini{background:none;border:0;color:var(--dim);font:500 12px 'Barlow',sans-serif;text-decoration:underline;cursor:pointer}
+.pasbarre{display:flex;gap:3px;margin:8px 0 2px}.pasbarre button{flex:1;height:7px;border:0;background:var(--line);cursor:pointer;padding:0}.pasbarre button.fait{background:rgba(124,245,225,.5)}.pasbarre button.on{background:var(--acid)}
+.pasag{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pasnav{justify-content:space-between;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.pasbandeau{font:600 12px 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--jeu);border-bottom:1px solid var(--line);padding:6px 2px;margin:0 0 12px}
+.choixag{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-top:12px}.cag{position:relative;border:1px solid var(--line);background:rgba(0,0,0,.3)}.cag img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;display:block}.cag div{padding:8px 10px}.cag b{display:block;font-family:"Chakra Petch",sans-serif;text-transform:uppercase}.cag span{font-size:13px;color:var(--dim)}
+.cag.pris{opacity:.45}.cag i{position:absolute;top:10px;right:-4px;background:var(--acid);color:#0a0c0d;font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;padding:5px 8px;font-style:normal}
+.accueil{text-align:center;padding:40px 20px}.brandbig{font-size:clamp(38px,7vw,84px);letter-spacing:.04em}.brandbig b{color:var(--acid)}
+</style>
+</head>
+<body>
+<div id="fond" aria-hidden="true"></div>
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:10px 20px;border-bottom:1px solid var(--line);background:rgba(10,12,13,.92);position:sticky;top:0;z-index:5}
+.brand{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:24px;letter-spacing:.06em;white-space:nowrap}
+.brand b{color:var(--acid)}
+.sub{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--jeu)}
+.sync{min-width:200px;font-family:"JetBrains Mono",monospace;font-size:13px}
+.sync .row{display:flex;justify-content:space-between;gap:10px}
+.segs{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;margin-top:5px}
+.segs i{height:9px;background:var(--line)}.segs i.f{background:var(--acid)}
+body.lilith .segs i.f{background:#fff}
+.ver{font-size:12px;color:var(--dim)}
+.spoiler{font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;color:#ff4b3e;background:rgba(255,75,62,.08);border:1px solid #ff4b3e;padding:5px 9px;align-self:center}.spoiler::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff4b3e;margin-right:7px;vertical-align:1px;animation:clign 1.6s steps(2) infinite}@keyframes clign{50%{opacity:.15}}@media (prefers-reduced-motion:reduce){.spoiler::before{animation:none}}
+</style>
+<header class="top">
+ <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap">
+  <div class="brand" id="brand">PARASITE<b>//</b>EVE</div>
+  <div class="sub" id="soustitre">Connexion…</div>
+  <span class="spoiler hidden" id="spoiler" title="Canal réservé à Johnson. Chaque lecture est journalisée par EVE.">CANAL RÉSERVÉ À JOHNSON · CHIFFREMENT ACTIF</span>
+ </div>
+ <div class="hautbtns hidden" id="hautbtns"><button class="btn mx" id="bconnex" aria-haspopup="dialog">Connexion aux Agents<small>liaison vidéoprojecteur</small></button><button class="btn mx" id="bqr" aria-haspopup="dialog">QR téléphones<small>liaison matricielle</small></button></div>
+ <div class="sync hidden" aria-live="polite"><div class="row"><span class="jeu">SYNCHRONISATION EVE</span><span id="syncval">—</span></div><div class="segs" id="segs"></div></div>
+</header>
+
+<!-- ============ VUE DES AGENTS ============ -->
+<style>
+#runners{max-width:1400px;margin:0 auto;padding:18px clamp(12px,3vw,32px) 40px}
+.stage{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:start}
+.stage.solo{grid-template-columns:minmax(0,1fr)}
+.cadre{position:relative;background:#000;border:1px solid var(--line)}
+.cadre img{display:block;width:100%;max-height:72vh;object-fit:contain}
+.cadre::before,.cadre::after{content:"";position:absolute;width:26px;height:26px;border:2px solid var(--acid);pointer-events:none}
+.cadre::before{top:10px;left:10px;border-right:0;border-bottom:0}.cadre::after{top:10px;right:10px;border-left:0;border-bottom:0}
+.fiche h2{font-size:clamp(30px,4vw,48px);text-transform:uppercase;margin:4px 0 12px}
+.fiche .kick{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--jeu);letter-spacing:.04em}
+.fiche p{margin:0 0 12px;font-size:19px;line-height:1.55;max-width:70ch}
+.panneau{background:rgba(18,22,24,.94);border:1px solid var(--line);padding:18px 20px}
+.terminal{background:#000509;border:1px solid #1d3a36;padding:18px 20px;font-family:"JetBrains Mono",monospace;font-size:16px;line-height:1.6;max-width:980px;margin:0 auto}
+.terminal .sys{color:var(--dim);font-size:14px}
+.terminal .sil{color:var(--dim);text-align:center;margin:6px 0}
+.terminal .who{font-weight:600;margin-right:10px}
+.terminal .eve{color:var(--acid)}.terminal .autre{color:var(--jeu)}
+.lecture{max-width:900px;margin:0 auto}
+.lecture p{font-size:20px;line-height:1.6;margin:0 0 14px}
+.veille{min-height:52vh;display:grid;place-items:center;text-align:center}
+.veille h2{font-size:clamp(40px,7vw,88px);letter-spacing:.08em}
+.veille h2 b{color:var(--acid)}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:18px 0 12px}
+@media(max-width:640px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{grid-template-columns:minmax(0,1fr)}.fiche p{font-size:17px}}
+.liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.carte{display:flex;gap:10px;align-items:center;text-align:left;background:rgba(18,22,24,.94);border:1px solid var(--line);padding:8px;min-height:70px;width:100%}
+.carte img{width:64px;height:64px;object-fit:cover;flex:none;background:#000}
+.carte b{display:block;font-family:"Chakra Petch",sans-serif;text-transform:uppercase;font-size:15px}
+.carte span{font-size:14px;color:var(--dim)}
+.vide{color:var(--dim);padding:18px 0}
+.qrbox{display:flex;gap:14px;align-items:center;margin-top:12px;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--jeu)}.qrc{background:#fff;padding:8px;flex:none}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:10px 0}
+.stats tr.arch td{color:#0a0c0d;background:var(--acid)}
+.loy{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin:4px 0 8px}.loy i{height:9px;background:var(--line)}.loy i.f{background:var(--jeu)}
+</style>
+<main id="runners" class="hidden" aria-live="polite"></main>
+
+<!-- ============ CONSOLE D'EVE ============ -->
+<style>
+#eve{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:calc(100vh - 62px)}
+@media(max-width:1100px){#eve{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-content:start}#nav{align-self:start;height:auto}#nav .btn{height:auto}#nav{flex-direction:row!important;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line);align-items:stretch}#nav .btn{flex:0 0 auto;min-height:44px;padding:6px 14px;white-space:nowrap;text-align:center}#nav .btn small{display:none}#nav .mini{display:none}}
+#nav{display:flex;flex-direction:column;gap:6px;padding:14px 12px;border-right:1px solid var(--line);background:rgba(10,12,13,.7)}
+#nav .btn{text-align:left}
+#centre{padding:16px 22px 60px;background:rgba(10,12,13,.55)}
+#regie{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+#regie>div{background:var(--pan);border:1px solid var(--line);padding:14px 16px}
+#regie>div.hidden{display:none}
+.aide{font-size:14px;color:var(--dim);margin:8px 0 0;line-height:1.45}
+.mini{margin-top:auto;border-top:1px solid var(--line);padding-top:10px;font-size:13px}
+.mini b{display:block;font-family:"Chakra Petch",sans-serif;text-transform:uppercase;font-size:13px}
+.eveb{display:flex;align-items:center;gap:14px;width:100%;max-width:640px;margin:0 0 16px;padding:10px 14px;min-height:60px;text-align:left;cursor:pointer;color:#e8f1ef;background:linear-gradient(90deg,rgba(124,245,225,.14),rgba(124,245,225,.03));border:1px solid rgba(124,245,225,.45);border-left:4px solid var(--acid);text-transform:none;font:inherit}
+.eveb:hover,.eveb:focus-visible{background:linear-gradient(90deg,rgba(124,245,225,.26),rgba(124,245,225,.08));outline:none;border-color:var(--jeu)}
+.eveb-ico{flex:none;display:flex;align-items:center;gap:6px;font:700 15px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#0a0c0d;background:var(--acid);padding:8px 10px}
+.eveb-ico i{width:8px;height:8px;border-radius:50%;background:#0a0c0d;animation:clign 1.6s steps(2) infinite}
+.eveb-txt{flex:1;display:flex;flex-direction:column;gap:2px}.eveb-txt b{font:600 16px 'Chakra Petch',sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--jeu)}.eveb-txt small{font-size:14px;color:var(--dim)}
+.hautbtns{display:flex;gap:8px;margin-left:auto}.hautbtns .btn{min-height:44px}.hautbtns .btn small{display:block}
+#fen{max-width:720px;width:calc(100% - 32px);max-height:88vh;background:#0b1012;color:#e8f1ef;border:1px solid var(--jeu);padding:0}#fen::backdrop{background:rgba(0,0,0,.7)}
+#fen header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--jeu);letter-spacing:.08em}
+#fen .corps{padding:14px 18px 18px;overflow:auto}#fen h2{font-size:22px;text-transform:uppercase;margin:0 0 10px}
+#fen ol{margin:0 0 12px;padding-left:22px}#fen li{margin:0 0 8px;line-height:1.5}#fen kbd{font-family:"JetBrains Mono",monospace;font-size:13px;border:1px solid var(--line);padding:1px 6px;background:#121618}
+.grandqr{background:#fff;padding:14px;display:inline-block;margin:6px 0 10px}
+.pas{margin:4px 0 8px;padding-left:24px;counter-reset:none}.pas li{margin:0 0 10px;line-height:1.55;font-size:16px}.pas li::marker{color:var(--acid);font-family:'JetBrains Mono',monospace;font-weight:600}
+.ico{display:inline-flex;align-items:center;vertical-align:middle;margin:0 2px}.ico.oeil{position:static;width:30px;height:30px}.ico.oeil svg{width:18px;height:18px}
+.ico.mbtn{font:700 12px 'Chakra Petch',sans-serif;text-transform:uppercase;letter-spacing:.04em;border:1px solid var(--line);padding:3px 8px;color:#e8f1ef;background:rgba(18,22,24,.9)}
+.ico.mbadge{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#0a0c0d;background:var(--acid);padding:3px 8px}
+.lienplus{display:flex;align-items:center;gap:12px;margin:10px 0;padding:8px 12px;min-height:52px;max-width:520px;text-decoration:none;color:#e8f1ef;background:rgba(212,255,63,.06);border:1px solid rgba(212,255,63,.4)}
+.lienplus:hover,.lienplus:focus-visible{background:rgba(212,255,63,.16);border-color:var(--acid);outline:none}
+.lp-ico{flex:none;display:grid;place-items:center;width:36px;height:36px;font-size:16px;color:#0a0c0d;background:var(--acid)}
+.lp-txt{flex:1;display:flex;flex-direction:column}.lp-txt b{font:600 15px 'Chakra Petch',sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--acid)}.lp-txt small{font-size:13px;color:var(--dim)}
+.lp-go{flex:none;color:var(--acid);font-size:18px}
+.eveb-go{flex:none;font:600 14px 'JetBrains Mono',monospace;color:var(--acid)}
+#evebox{max-width:760px;width:calc(100% - 32px);max-height:86vh;background:#0b1012;color:#e8f1ef;border:1px solid var(--jeu);padding:0}
+#evebox::backdrop{background:rgba(0,0,0,.7)}
+#evebox header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--jeu);letter-spacing:.08em;position:sticky;top:0;background:#0b1012}
+#evebox .corps{padding:14px 18px 18px;overflow:auto}
+#evebox h2{font-size:22px;text-transform:uppercase;margin:0 0 10px}
+#evebox details{background:transparent}
+#evebox .murmure{border-left:3px solid var(--amb);padding:6px 12px;color:var(--amb);font-style:italic;margin:12px 0 0}
+.rt{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--jeu);letter-spacing:.06em;margin-bottom:6px}
+.blk{background:var(--pan);border:1px solid var(--line);padding:14px 16px;margin:0 0 14px}
+.blk h3{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--jeu);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.blk p{margin:0 0 8px}
+.mj{background:var(--ambbg);border-color:#7a5a1a}.mj h3{color:var(--amb)}.mj p,.mj li{color:#f3e7cf}
+.lirebox{border-left:3px solid var(--jeu)}
+.holo{position:relative;margin:8px 0;border:1px solid var(--line)}.holo img{width:100%;height:auto;display:block}
+.pt{position:absolute;transform:translate(-50%,-50%);width:40px;height:40px;background:none;border:0;padding:0;cursor:pointer;display:grid;place-items:center}
+.pt i{width:18px;height:18px;border-radius:50%;border:3px solid var(--acid);background:rgba(10,12,13,.75);box-shadow:0 0 10px var(--acid)}
+.lab{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:600 13px 'Barlow',sans-serif;color:#fff;background:rgba(10,12,13,.82);padding:2px 6px;pointer-events:none;z-index:2}
+.lab.tire{border:1px solid var(--jeu);box-shadow:0 0 8px rgba(124,245,225,.55)}.lab.inconnu{color:var(--dim)}
+.holo svg.liens{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;filter:drop-shadow(0 0 1.5px #000) drop-shadow(0 0 1px #000) drop-shadow(0 0 5px var(--jeu))}
+.holo svg.liens line{stroke:#f4fffd;stroke-width:3;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.holo.edit .lab{pointer-events:auto;cursor:grab;touch-action:none;outline:1px dashed var(--jeu)}.holo.edit .lab.tenu{cursor:grabbing;z-index:4}
+.pt.inconnu i{border-style:dashed;border-color:var(--dim);box-shadow:none}.pt.inconnu span{color:var(--dim)}
+.pt.choix i{animation:clign 1s steps(2) infinite}.pt.montre i{background:var(--acid)}
+.pt:focus-visible{outline:2px solid var(--jeu)}
+.holo.edit .pt{cursor:grab;touch-action:none}.holo.edit .pt i{border-color:var(--jeu);box-shadow:0 0 10px var(--jeu)}.holo.edit .pt.tenu{cursor:grabbing;z-index:3}.holo.edit .pt.tenu i{background:var(--jeu)}
+.holo.vise img{cursor:crosshair;outline:2px dashed var(--jeu);outline-offset:-2px}
+.ajimg .ligne{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.ajimg label.btn{position:relative;cursor:pointer}.ajimg label.btn:focus-within{outline:2px solid var(--jeu)}.vig .sup{font-size:11px;padding:3px 8px;margin-top:4px}
+.aplacer{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.aplacer span{color:var(--dim);font-size:14px}.aplacer .btn{font-size:13px;padding:6px 10px}
+.jet{border:1px solid var(--acid);border-left:4px solid var(--acid)}.jet h3{color:var(--acid)}.jet .ok,.jet .ko{border:1px solid var(--line);padding:8px 10px}.jet .ok b{color:var(--jeu)}.jet .ko b{color:#ff8a80}.jet .ok p,.jet .ko p{margin:4px 0 0;font-size:15px}
+p.heure{font-family:'JetBrains Mono',monospace;color:var(--jeu);font-size:13px;letter-spacing:.08em;margin:18px 0 6px}p.sep{text-align:center;color:var(--jeu);letter-spacing:.6em;opacity:.7}p.ital{font-style:italic;opacity:.85}
+.kick{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--jeu)}
+.scenes{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 16px}
+.scenes .btn{font-size:13px;min-height:40px}
+.sess{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--dim);margin-top:6px}
+.vignettes{display:flex;flex-wrap:wrap;gap:10px}
+.vig{position:relative;width:190px}
+.vig img{width:190px;height:120px;object-fit:cover;object-position:center 30%;display:block;border:1px solid var(--line);background:#000}
+.vig.portrait{width:150px}.vig.portrait img{width:150px;height:200px;object-position:center 18%}
+.banque .vig{width:220px}.banque .vig img{width:220px;height:138px}.banque .vig.portrait{width:166px}.banque .vig.portrait img{width:166px;height:222px}
+.casier{margin-bottom:12px}
+h2.sect{font-size:20px;text-transform:uppercase;margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--jeu);letter-spacing:.04em}.casier summary .nb{font:600 12px 'JetBrains Mono',monospace;color:#0a0c0d;background:var(--jeu);padding:1px 7px;margin-left:8px}
+#reglages{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}#reglages>div{background:var(--pan);border:1px solid var(--line);padding:14px 16px}
+.vig .oeil{position:absolute;right:6px;bottom:6px}
+.vig small{display:block;font-size:13px;color:var(--dim);margin-top:3px}
+.oeil{width:44px;height:44px;display:inline-grid;place-items:center;border:1px solid var(--line);background:rgba(10,12,13,.85);border-radius:2px;color:var(--dim);flex:none}
+.oeil.choix{border-color:var(--acid);color:var(--acid);animation:clign 1s steps(2) infinite}
+.oeil.montre{background:var(--acid);border-color:var(--acid);color:#0a0c0d}
+@keyframes clign{50%{opacity:.35}}
+table.jets{width:100%;border-collapse:collapse;font-size:15px}
+table.jets td,table.jets th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+table.jets th{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--dim);font-weight:400}
+table.jets td.s{white-space:nowrap;font-family:"JetBrains Mono",monospace;color:var(--acid)}
+details{margin:0 0 12px;background:var(--pan);border:1px solid var(--line)}
+details summary{cursor:pointer;padding:10px 14px;font-family:"Chakra Petch",sans-serif;font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.04em;min-height:44px;display:flex;align-items:center}
+details>div{padding:4px 16px 12px;font-size:15px}
+details>div p{margin:0 0 8px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,260px));gap:12px}
+.cn{display:flex;flex-direction:column;background:var(--pan);border:1px solid var(--line)}
+.cn .th{position:relative;height:150px;background:#0e1214;overflow:hidden}.cn .th.portrait{height:150px}
+.cn .th img{width:100%;height:150px;object-fit:cover;object-position:center 20%;display:block;max-width:none}
+.cn .th .ph{height:100%;display:grid;place-items:center;font:600 14px 'JetBrains Mono',monospace;color:var(--jeu);letter-spacing:.1em;text-transform:uppercase}
+.cn .badge{position:absolute;top:8px;left:8px;font:600 11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#0a0c0d;background:var(--jeu);padding:2px 7px}
+.cn .corps{padding:10px 12px 6px;display:flex;flex-direction:column;gap:2px;flex:1}.cn .corps b{font:600 16px 'Chakra Petch',sans-serif;text-transform:uppercase}.cn .corps span{font-size:14px;color:var(--dim)}.cn .corps small{font-size:12px;color:var(--dim);font-family:'JetBrains Mono',monospace}
+.cn .act{display:flex;gap:8px;align-items:center;padding:0 12px 12px}.cn .act .btn{flex:1;min-height:44px}
+#zoom{position:fixed;inset:0;z-index:9999;background:rgba(5,7,8,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;cursor:zoom-out;border:0;margin:0;max-width:none;max-height:none;width:100%;height:100%}
+#zoom:not([open]){display:none}#zoom::backdrop{background:rgba(5,7,8,.94)}
+#zoom img{max-width:100%;max-height:calc(100% - 70px);object-fit:contain;box-shadow:0 0 0 1px var(--line),0 0 40px rgba(0,0,0,.8)}
+#zoom p{color:var(--ink);font-size:15px;margin:12px 0 0;max-width:900px;text-align:center}
+#zoom .zk{position:absolute;top:14px;right:18px;font:700 12px ui-monospace,monospace;letter-spacing:.14em;color:var(--dim)}
+#centre img:not(.pcard img):not(.holo img){cursor:zoom-in}
+.embl{float:right;position:relative;width:118px;height:145px;margin:-8px -6px 0 8px}.embl img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.eholo{animation:flotte 5s ease-in-out infinite,scintille 7s steps(1) infinite}
+@keyframes flotte{50%{transform:translateY(-5px)}}@keyframes scintille{0%,100%{opacity:1}91%{opacity:1}92%{opacity:.55}93%{opacity:1}95%{opacity:.75}96%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.eholo{animation:none}}
+.verpied{position:fixed;right:12px;bottom:6px;font:10px ui-monospace,monospace;letter-spacing:.1em;color:var(--dim);opacity:.55;pointer-events:none;z-index:5}
+.hautbtns .btn.mx{position:relative;overflow:hidden;min-height:48px;padding:7px 16px 7px 40px;text-align:left;border:1px solid var(--jeu);background:linear-gradient(120deg,rgba(124,245,225,.16),rgba(10,14,16,.92) 55%);color:#effffb;letter-spacing:.06em;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));box-shadow:inset 0 0 18px rgba(124,245,225,.12)}
+.hautbtns .btn.mx small{color:var(--jeu);font-family:ui-monospace,monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+.hautbtns .btn.mx::before{content:'';position:absolute;left:15px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--acid);box-shadow:0 0 0 0 rgba(212,255,63,.7);animation:liaison 1.8s ease-out infinite}
+.hautbtns .btn.mx::after{content:'';position:absolute;top:0;bottom:0;left:-40%;width:35%;background:linear-gradient(90deg,transparent,rgba(124,245,225,.22),transparent);transform:skewX(-20deg);animation:balaye 3.6s linear infinite}
+.hautbtns .btn.mx:hover,.hautbtns .btn.mx:focus-visible{background:linear-gradient(120deg,rgba(124,245,225,.3),rgba(10,14,16,.9) 60%);outline:2px solid var(--acid);outline-offset:2px}
+#bqr.mx::before{border-radius:1px;width:11px;height:11px;margin-top:-5.5px;background:conic-gradient(var(--acid) 0 25%,transparent 0 50%,var(--acid) 0 75%,transparent 0);background-size:5.5px 5.5px}
+@keyframes liaison{70%{box-shadow:0 0 0 9px rgba(212,255,63,0)}100%{box-shadow:0 0 0 0 rgba(212,255,63,0)}}
+@keyframes balaye{to{left:120%}}
+@media (prefers-reduced-motion:reduce){.hautbtns .btn.mx::before,.hautbtns .btn.mx::after{animation:none}.hautbtns .btn.mx::after{display:none}}
+.xclose{flex:0 0 auto;width:40px;height:40px;display:grid;place-items:center;padding:0;background:rgba(10,14,16,.6);border:1px solid var(--line);color:var(--ink);font:400 20px/1 system-ui,sans-serif;cursor:pointer}
+.xclose:hover,.xclose:focus-visible{border-color:var(--acid);color:var(--acid);outline:none}
+#zoom .zx{position:absolute;top:14px;right:16px}
+.novctl .ligne{align-items:center}.novn{font:700 18px ui-monospace,monospace;color:var(--jeu);min-width:90px;text-align:center}
+.novgrid{display:grid;gap:8px;margin-top:8px}.novrow{display:grid;grid-template-columns:120px 1fr auto;gap:12px;align-items:center;padding:8px;border:1px solid var(--line);background:var(--pan)}
+.novth{width:120px;aspect-ratio:16/9;background:#05080a;display:grid;place-items:center;color:var(--dim);overflow:hidden}.novth img{width:100%;height:100%;object-fit:cover}
+.novtx{font-size:13.5px;color:var(--dim)}.novtx b{color:var(--jeu);font-family:ui-monospace,monospace;margin-right:4px}.novact{display:flex;gap:6px;flex-wrap:wrap}
+.diapo{max-width:1180px;margin:0 auto;padding-top:10px}.diapo .dhead h2{margin:2px 0 10px}
+.dtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
+.dtrack::-webkit-scrollbar{display:none}.dtrack:focus-visible{box-shadow:0 0 0 2px var(--acid)}
+.dslide{flex:0 0 100%;min-width:0;scroll-snap-align:start}
+.dimg{width:100%;aspect-ratio:16/9;max-height:50vh;overflow:hidden;background:#05080a;border:1px solid var(--line)}
+.dimg img{width:100%;height:100%;object-fit:cover;animation:kb 20s ease-in-out infinite alternate;pointer-events:none}
+.dvide{width:100%;height:100%;background:repeating-linear-gradient(to bottom,rgba(124,245,225,.05) 0 1px,transparent 1px 4px),radial-gradient(ellipse at 50% 60%,rgba(31,184,255,.18),transparent 65%),#05080a}
+@keyframes kb{to{transform:scale(1.08) translate(-1%,-1%)}}
+.dtxt{max-width:74ch;margin:0 auto;padding:18px 8px 4px;font-size:clamp(17px,1.7vw,23px);line-height:1.6}.dtxt p{margin:0 0 .5em}
+.dnav{display:flex;align-items:center;gap:12px;max-width:74ch;margin:12px auto 0}.dnav .btn{min-width:52px;font-size:22px}
+.dprog{flex:1;height:4px;background:var(--line)}.dprog i{display:block;height:100%;width:0;background:var(--jeu);transition:width .3s}
+.dson{font-size:13px!important;min-width:0!important;white-space:nowrap}
+.dnum{font:600 13px ui-monospace,monospace;color:var(--dim);min-width:64px;text-align:right}
+@media (prefers-reduced-motion:reduce){.dimg img{animation:none}.dprog i{transition:none}}
+.relbox .rl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.relbox .rl:first-of-type{border-top:0}
+.relbox .rq{flex:1 1 260px;font-size:14px;color:var(--dim)}.relbox .rq b{color:var(--ink);font-weight:600}
+.rchip{display:inline-flex;align-items:baseline;gap:6px;min-height:36px;padding:6px 10px;background:var(--pan2);border:1px solid var(--line);color:var(--ink);font:600 14px/1 inherit;cursor:pointer}
+.rchip b{font:700 14px ui-monospace,monospace}.rchip.up b{color:var(--acid)}.rchip.dn b{color:var(--red)}
+.rchip small{font:11px ui-monospace,monospace;color:var(--dim)}
+.rchip:hover,.rchip:focus-visible{border-color:var(--acid);outline:none}.rchip.dn:hover,.rchip.dn:focus-visible{border-color:var(--red)}
+.pred{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:14px}
+.pcard{position:relative;display:block;background:var(--pan);border:1px solid var(--line);text-decoration:none;color:var(--ink);overflow:hidden}
+.pcard img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;object-position:top}
+.pcard .kpmeta{padding:10px 12px 12px;border-top:1px solid var(--line)}
+.pcard .kpn{font:600 11px/1.2 ui-monospace,monospace;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.pcard .kpt{font-size:16px;font-weight:700;margin:4px 0 8px}
+.pcard .kpbar{height:6px;background:#0d1113;border:1px solid var(--line)}
+.pcard .kpbar i{display:block;height:100%;background:var(--acid)}
+.pcard .kpp{display:flex;justify-content:space-between;font:12px ui-monospace,monospace;color:var(--acid);margin-top:6px}
+.pcard.ok:hover,.pcard.ok:focus-visible{border-color:var(--acid);outline:none;box-shadow:0 0 0 1px var(--acid),0 0 18px rgba(212,255,63,.25)}
+.pcard.ok .kpgo{position:absolute;top:10px;right:10px;background:var(--acid);color:#0a0c0d;font:700 11px ui-monospace,monospace;letter-spacing:.1em;padding:4px 8px}
+.pcard.calc img{filter:grayscale(1) brightness(.35) contrast(1.1)}
+.pcard.calc .kpp,.pcard.calc .kpbar i{color:var(--amb);background:var(--amb)}
+.pcard.calc .kpp{background:none}
+.pcard.calc::after{content:"CALCUL EN COURS";position:absolute;left:0;right:0;top:38%;text-align:center;font:700 13px ui-monospace,monospace;letter-spacing:.24em;color:var(--amb);background:rgba(10,12,13,.75);padding:10px 0;border-top:1px solid #7a5a1a;border-bottom:1px solid #7a5a1a}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.vis{display:flex;gap:10px;align-items:center;background:var(--pan);border:1px solid var(--line);padding:8px}
+.vis img,.vis .ph{width:72px;height:90px;object-fit:cover;object-position:center 18%;flex:none;background:#1b2225}
+.vis.paysage img{width:112px;height:72px;object-position:center 40%}
+.vis .ph{display:grid;place-items:center;font-size:11px;color:var(--dim)}
+.vis>div{flex:1}.vis b{font-family:"Chakra Petch",sans-serif;text-transform:uppercase;font-size:15px;display:block}
+.vis span{font-size:13px;color:var(--dim)}
+.ecran{font-size:15px}
+.ecran b{display:block;font-family:"Chakra Petch",sans-serif;text-transform:uppercase}
+.qr{background:#fff;padding:10px;width:max-content;margin:8px 0}
+.lienrun{font-size:12px;word-break:break-all;color:var(--dim)}
+.alerte{border:1px solid var(--red);color:#ffb2aa;padding:10px 12px;font-size:14px}
+.horl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:6px 0}
+.horl i{height:10px;background:var(--line)}.horl i.f{background:var(--red)}
+.ligne{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rel{margin-top:8px}.vis:has(.relw){flex-wrap:wrap}.vis>.relw{flex:1 1 100%}.relw .rel{margin-top:2px}.rel .rt b{font-family:'JetBrains Mono',monospace}.rel .rt b.neg{color:#ff8a80}.rel .rt b.pos{color:var(--jeu)}
+.rel .ligne{flex-wrap:nowrap}.btn.pm{min-width:44px;padding:4px 0;font-size:20px}
+.jg{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;min-width:120px}.jg i{height:12px;background:var(--line)}.jg i.z{background:#3a4448}.jg i.z.on{background:#e8f1ef}.jg i.n{background:var(--red)}.jg i.p{background:var(--jeu)}
+.ligne[role=group] .btn{font-size:13px;padding:6px 6px}
+</style>
+<div id="eve" class="hidden">
+ <nav id="nav" aria-label="Onglets de la console"></nav>
+ <section id="centre"></section>
+ <div id="reglagesHold" hidden><div id="reglages">
+  <div>
+   <div class="rt">GUIDAGE DU MJ</div><p style="margin:4px 0 8px">Selon votre expérience de meneur.</p>
+   <div class="ligne" role="group" aria-label="Niveau du meneur">
+    <button class="btn" id="nivdeb" style="flex:1">Débutant<small>EVE guide pas à pas</small></button>
+    <button class="btn" id="nivxp" style="flex:1">Expérimenté<small>l’essentiel, le lore d’abord</small></button>
+   </div>
+   <p class="aide">Débutant : les transmissions d’EVE s’ouvrent sur les conseils pas à pas. Expérimenté : EVE commence par les approfondissements, et le déroulé et les fiches des scènes sont dépliés d’emblée.</p>
+  </div>
+  <div>
+   <div class="rt">VERSION DE SHADOWRUN</div><p style="margin:4px 0 8px">Le système dans lequel les jets sont donnés.</p>
+   <div class="ligne" role="group" aria-label="Version des règles" style="--f:13px;display:grid;grid-template-columns:1fr 1fr;gap:6px">
+    <button class="btn on" id="regeve" style="flex:1" aria-pressed="true">Protocole EVE<small>règles maison</small></button>
+    <button class="btn" id="regana" style="flex:1" aria-pressed="false">Anarchy 2.0<small>fiches et jets convertis</small></button>
+    <button class="btn" id="regsr5" style="flex:1" aria-pressed="false">Shadowrun 5<small>fiches et jets convertis</small></button>
+    <button class="btn" id="regsr6" style="flex:1" aria-pressed="false">Shadowrun 6<small>fiches et jets convertis</small></button>
+   </div>
+   <p class="aide">Protocole EVE&nbsp;: seuils et fiches maison. Anarchy 2.0&nbsp;: chaque jet suggéré donne la compétence Anarchy, le nombre de succès et la réserve de dés de l’Agent conseillé, les seuils du déroulé sont traduits, et les QR des joueurs ouvrent leur fiche Anarchy. Shadowrun 5&nbsp;: même principe, avec les seuils SR5 (1 à 4 succès) et les fiches SR5. Shadowrun 6&nbsp;: idem, avec score défensif, Atout et score d’attaque sur les fiches. Conversions non officielles.</p>
+  </div>
+ </div></div>
+ <div id="regieHold" hidden>
+ <aside id="regie">
+  <div>
+   <div class="rt">CONNEXION AUX AGENTS</div>
+   <div class="ecran" id="ecran">—</div>
+   <button class="btn" id="liberer" style="width:100%;margin-top:8px">Libérer<small>refermer partout, navigation libre</small></button>
+   <p class="aide">Ce que la table voit en ce moment. « Libérer » referme ce qui est montré et rend la navigation libre aux joueurs. Le même témoin reste en bas de la barre de gauche pendant la partie.</p>
+  </div>
+  <div class="hidden">
+   <div class="rt">SYNCHRONISATION</div>
+   <div class="ligne"><button class="btn" id="syncm" aria-label="Baisser la synchronisation" style="flex:1">−5</button><button class="btn" id="syncm1" aria-label="Baisser d'un point" style="flex:1">−1</button><button class="btn" id="syncp1" aria-label="Monter d'un point" style="flex:1">+1</button><button class="btn" id="syncp" aria-label="Monter la synchronisation" style="flex:1">+5</button></div>
+  </div>
+  <div>
+   <div class="rt">AMBIANCE</div>
+   <div id="ambiance" style="font-size:15px"></div>
+   <a href="https://tabletopaudio.com/" target="_blank" rel="noopener" style="font-size:13px">Tabletop Audio · gratuit, sans publicité ↗</a>
+   <p class="aide">L’ambiance suit la scène choisie dans l’onglet Opérations. Ouvrez-la dans un autre onglet du navigateur et laissez-la tourner à bas volume.</p>
+  </div>
+  <div>
+   <div class="rt">GÉNÉRIQUES</div>
+   <div style="display:grid;gap:6px;font-size:15px">
+    <div>Ouverture · «&nbsp;Parasite Eve&nbsp;»<br><a target="_blank" rel="noopener" href="https://open.spotify.com/search/Parasite%20Eve%20Bring%20Me%20The%20Horizon">Spotify ↗</a> · <a target="_blank" rel="noopener" href="https://www.deezer.com/search/Parasite%20Eve%20Bring%20Me%20The%20Horizon">Deezer ↗</a></div>
+    <div>Fin · «&nbsp;Obey&nbsp;»<br><a target="_blank" rel="noopener" href="https://open.spotify.com/search/Obey%20Bring%20Me%20The%20Horizon">Spotify ↗</a> · <a target="_blank" rel="noopener" href="https://www.deezer.com/search/Obey%20Bring%20Me%20The%20Horizon">Deezer ↗</a></div>
+   </div>
+   <p class="aide">« Parasite Eve » pendant que les joueurs s’installent, juste avant le récit d’ouverture. « Obey » au générique de fin de chaque session.</p>
+  </div>
+  <div hidden>
+   <div class="rt">LIEN DES AGENTS</div>
+   <button class="btn" id="copier" style="width:100%">Copier le lien<small>à coller dans un onglet pour le projecteur</small></button>
+   <div class="qr" id="qr" aria-label="QR code du lien des Agents"></div>
+   <div class="lienrun" id="lienrun"></div>
+   <p class="aide">Ouvrez ce lien sur l’ordinateur relié au projecteur ou à la télévision. Les joueurs peuvent aussi scanner le QR avec leur téléphone. Chaque fiche de personnage a son propre QR dans l’onglet Équipe.</p>
+  </div>
+ </aside>
+ </div>
+</div>
+
+<div class="verpied hidden" id="verpied" aria-hidden="true">Console v056 · copie GitHub · 12 déc. 2026</div>
+<dialog id="fen" aria-labelledby="fentitre"><header><span id="fenkick">EVE · CONNEXION</span><button class="xclose" id="fenfermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="fencorps"></div></dialog>
+<dialog id="evebox" aria-labelledby="evetitre"><header><span>TRANSMISSION · EVE → M. JOHNSON</span><button class="xclose" id="evefermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="evecorps"></div></dialog>
+<script src="./base-locale.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="./etapes.js"></script>
+<script>
+if(/^#fiche-[a-z]+(\.[0-9a-f]+)?$/.test(location.hash)||/^#maj-[a-z]*$/.test(location.hash))location.replace('./fiche.html'+location.hash);
+</script>
+<script>
+{
+const URL_ARTEFACT=location.href.split('#')[0];
+const FOND_SOMBRE='./img/media/fonds-matrice-sombre.webp', FOND_BLANC='./img/media/fonds-matrice-blanche.webp';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// typographie française : insécable avant : ; ! ? et dans les guillemets
+const fr=s=>String(s??'').replace(/ ([:;!?»])/g,' $1').replace(/« /g,'« ').replace(/([^\s ])([;!?])(?=\s|$)/g,'$1 $2');
+const t=s=>esc(fr(s));
+let PROLOGUE=null;fetch('./data/prologue.json').then(r=>r.ok?r.json():null).then(j=>{PROLOGUE=j;try{if(typeof afficher==='function')afficher();}catch(e){}}).catch(()=>{});
+const paras=a=>(a||[]).map(x=>/^\d\d:\d\d( · .*)?$/.test(x)?`<p class="heure">${t(x)}</p>`:x==='◈ ◈ ◈'?'<p class="sep">◈ ◈ ◈</p>':x.startsWith('§ ')?`<p class="ital">${t(x.slice(2))}</p>`:`<p>${t(x)}</p>`).join('');
+const OEIL='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const refId=r=>r.replace(/[^A-Za-z0-9_-]/g,'-');
+
+let db=null,user=null,owner=false;
+let POS={}; // positions publiques des lieux (public/positions)
+let etat={synchro:0,montre:null,chapitre:'',scene:''};
+let carnet=[]; let equipe=[]; let equipeMJ={};   // éléments déjà montrés (publics)
+let M=null;      // contenu du MJ (chargé depuis la base)
+let choix=null, ecranAttente='';
+let niveau='debutant';try{niveau=localStorage.getItem('eve-niveau')||'debutant';}catch(e){}  // élément armé (œil qui clignote), local au MJ
+let deplacer=false,aPlacer=null;
+let onglet='runs', sceneCourante='ouverture', vueRunner={tab:'equipe',detail:null};
+const items=new Map(); // ref -> élément montrable
+
+// ---------- en-tête commun ----------
+function entete(){
+ const v=Math.max(0,Math.min(100,etat.synchro|0));
+ $('syncval').textContent=v+' %';
+ $('segs').innerHTML=Array.from({length:20},(_,i)=>`<i class="${i<Math.round(v/5)?'f':''}"></i>`).join('');
+ const lil=v>=100;document.body.classList.toggle('lilith',lil);
+ $('brand').innerHTML=lil?'PARASITE<b>//</b>LILITH':'PARASITE<b>//</b>EVE';
+ $('fond').style.backgroundImage=`url(${lil?FOND_BLANC:FOND_SOMBRE})`;
+}
+
+// ---------- rendu d'un élément montré (commun aux deux vues) ----------
+function rendreTerminal(it){
+ const L=(it.lignes||[]).map(l=>{
+  if(/^\s*>/.test(l))return `<div class="sys">${esc(l).replace(/\n/g,'<br>')}</div>`;
+  if(/^\s*\[/.test(l))return `<div class="sil">${esc(l)}</div>`;
+  const m=l.match(/^([A-ZÉ0-9.\- ]{2,20}?)\s{2,}(.+)$/s)||l.match(/^(EVE|IRIS|ECHO|[0-9.]+)\s+(.+)$/s);
+  if(m)return `<div><span class="who ${m[1].trim()==='EVE'?'eve':'autre'}">${esc(m[1].trim())}</span>${t(m[2])}</div>`;
+  return `<div>${t(l)}</div>`;}).join('');
+ return `<div class="terminal"><div class="sys">${t(it.titre||'')}</div>${L}</div>`;
+}
+const PRIMS=['Tir','Athlétisme','Initiative','Pilotage','Social','Matrice','Sorcellerie'];
+const SECS=[['Vigilance','Tir','Pilotage'],['Ingénierie','Pilotage','Matrice'],['Investigation','Matrice','Social'],['Conjuration','Social','Sorcellerie'],['Infiltration','Sorcellerie','Athlétisme'],['Corps à corps','Athlétisme','Tir']];
+function statsHTML(a){const st=a.stats||{};
+ const p=[...PRIMS].sort((x,y)=>(st[y]||0)-(st[x]||0)).map(k=>`<tr${k===a.arch?' class="arch"':''}><td>${esc(k)}</td><td class="s">${st[k]??''}</td></tr>`).join('');
+ const q=SECS.map(([n,x,y])=>`<tr><td>${esc(n)}</td><td class="s">${Math.floor(((st[x]||0)+(st[y]||0))/2)}</td></tr>`).join('');
+ return `<div class="stats"><table class="jets"><thead><tr><th>Principales</th><th></th></tr></thead><tbody>${p}</tbody></table><table class="jets"><thead><tr><th>Secondaires</th><th></th></tr></thead><tbody>${q}<tr><td>PV</td><td class="s">12</td></tr></tbody></table></div>`;}
+function qrBox(id){const c=(equipeMJ[id]||{}).cle;return id&&c?`<div class="qrbox"><div class="qrc" data-qr="${esc(URL_ARTEFACT+'#fiche-'+id+'.'+c)}"></div><span>QR personnel de ${t(prenom(equipe.find(a=>a.id===id)||{nom:id}))}<br>à montrer à son seul joueur</span></div>`:'';}
+function qrs(){if(typeof QRCode==='undefined')return;document.querySelectorAll('[data-qr]:not([data-done])').forEach(n=>{n.dataset.done='1';try{new QRCode(n,{text:n.dataset.qr,width:120,height:120,colorDark:'#000000',colorLight:'#ffffff'});}catch(e){}});}
+function rendreAgent(a){
+ return `<div class="stage"><div class="cadre"><img src="${esc(a.image)}" alt="${t(a.nom)}"></div><div class="fiche panneau"><div class="kick">Dossier public EVO · ${t(a.sous)}</div><h2>${t(a.nom)}</h2><p class="kick" style="font-size:14px">${t(a.tags)}</p>${paras(a.hist)}<p><b>Voix</b>&nbsp;: ${t(a.voix)}</p><p style="font-style:italic;border-left:3px solid var(--acid);padding-left:12px">«&nbsp;${t(a.cit)}&nbsp;»</p><p style="font-size:15px;color:var(--dim)"><b>Chrome</b>&nbsp;: ${t(a.chrome)}</p><p class="rt" style="margin-top:14px;font-size:12px;letter-spacing:.06em">▸ Données personnelles chiffrées · connexion matricielle requise (QR remis par M.&nbsp;Johnson)</p></div></div>`;
+}
+function rendreItem(it){
+ if(!it)return '';
+ if(it.type==='agent')return rendreAgent(it);
+ if(it.type==='carte')return `<div class="panneau" style="padding:10px">${it.sous?`<div class="kick">${t(it.sous)}</div>`:''}<h2>${t(it.titre)}</h2>${carteHTML(it.points||[],'assets')}</div>`;
+ if(it.type==='transmission')return rendreTerminal(it);
+ if(it.type==='choix')return rendreChoix(it);
+ if(it.type==='pas')return rendrePas(it);
+ if(it.diapo)return rendreDiapo(it);
+ const txt=paras(it.texte);
+ const kick=it.sous?`<div class="kick">${t(it.sous)}</div>`:'';
+ if(it.type==='lecture'&&!it.image)return `<div class="panneau lecture fiche">${kick}${it.titre?`<h2>${t(it.titre)}</h2>`:''}${txt}</div>`;
+ const leg=it.legende?`<p class="legende">${t(it.legende)}</p>`:'';
+ if(it.image&&!txt)return `<div class="stage solo"><div class="cadre"><img src="${esc(it.image)}" alt="${t(it.legende||it.titre||'')}"></div>${it.titre||leg?`<div class="fiche" style="text-align:center">${kick}${it.titre?`<h2>${t(it.titre)}</h2>`:''}${leg}</div>`:''}</div>`;
+ return `<div class="stage">${it.image?`<div class="cadre"><img src="${esc(it.image)}" alt="${t(it.legende||it.titre||'')}"></div>`:''}<div class="fiche panneau">${kick}<h2>${t(it.titre||'')}</h2>${leg}${txt}</div></div>`;
+}
+
+// ---------- VUE DES AGENTS ----------
+const TABS=[['equipe','Équipe','les six Agents',null],['lieux','Lieux','le sprawl',x=>x.type==='lieu'||x.type==='planque'],['visages','Contacts','alliés et cibles',x=>x.type==='visage'],['transmissions','Transmissions','interceptées',x=>x.type==='transmission'],['carnet','Datalog','tout ce qu’on a vu',x=>true]];
+function vueRunners(){ vueRunners0(); qrs(); initDiapo(); }
+function vueRunners0(){
+ const R=$('runners');
+ const bandeau=etat.pas&&etat.pas.n?`<div class="pasbandeau" role="status">EVE · étape ${etat.pas.n}/${etat.pas.total} · ${t(etat.pas.titre)}</div>`:'';
+ if(etat.montre){R.innerHTML=bandeau+rendreItem(etat.montre);return;}
+ if(vueRunner.detail){const it=vueRunner.detail.startsWith('agent:')?equipe.find(a=>'agent:'+a.id===vueRunner.detail):carnet.find(c=>c.ref===vueRunner.detail);
+  if(it){R.innerHTML=`<button class="btn" data-retour style="margin-bottom:14px">← Retour<small>au datalog</small></button>`+rendreItem(it);return;}}
+ const tab=TABS.find(x=>x[0]===vueRunner.tab)||TABS[3];
+ const L=tab[0]==='equipe'?equipe.map(a=>({ref:'agent:'+a.id,titre:a.nom,sous:a.sous,image:a.image})):carnet.filter(tab[3]);
+ R.innerHTML=bandeau+`${carnet.length?'':`<div class="veille"><div><h2>PARASITE<b>//</b>${etat.synchro>=100?'LILITH':'EVE'}</h2><p class="kick">${t(etat.chapitreTitre||'En attente de transmission…')}</p></div></div>`}
+ <div class="tabs" role="tablist">${TABS.map(x=>`<button class="btn ${x[0]===tab[0]?'on':''}" role="tab" aria-selected="${x[0]===tab[0]}" data-tab="${x[0]}">${x[1]}<small>${x[2]}</small></button>`).join('')}</div>
+ ${tab[0]==='lieux'?(()=>{const P=carnet.filter(c=>c.type==='lieu'&&c.x!=null);return carteHTML(P.map(c=>({ref:c.ref,titre:c.titre,x:c.x,y:c.y,lx:c.lx,ly:c.ly})),'assets');})():''}
+ <div class="liste">${L.map(c=>`<button class="carte" data-voir="${esc(c.ref)}">${c.image?`<img src="${esc(c.image)}" alt="">`:''}<div><b>${t(c.titre)}</b><span>${t(c.sous||'')}</span></div></button>`).join('')||'<p class="vide">Rien pour l’instant.</p>'}</div>`;
+}
+$('runners').addEventListener('click',e=>{
+ const b=e.target.closest('[data-tab],[data-voir],[data-retour]');if(!b)return;
+ if(b.dataset.tab){vueRunner={tab:b.dataset.tab,detail:null};}
+ else if(b.dataset.voir){vueRunner.detail=b.dataset.voir;}
+ else vueRunner.detail=null;
+ vueRunners();window.scrollTo(0,0);
+});
+
+// ---------- CONSOLE D'EVE : éléments montrables ----------
+function reg(it){items.set(it.ref,it);return it;}
+function oeil(it){
+ reg(it);
+ const st=etat.montre&&etat.montre.ref===it.ref?'montre':(choix===it.ref?'choix':'');
+ const lab=st==='montre'?'Montré aux Agents : cliquer pour refermer':st==='choix'?'Prêt : cliquer encore pour montrer':'Montrer aux Agents';
+ return `<button class="oeil ${st}" data-oeil="${esc(it.ref)}" aria-label="${lab} : ${t(it.titre)}" title="${lab}">${OEIL}</button>`;
+}
+const imgUrl=k=>(M.images[k]||{}).url||'';
+const imgTitre=k=>(M.images[k]||{}).titre||k;
+function itemImage(k){return {ref:'image:'+k,type:'image',titre:imgTitre(k).replace(/^\w/,c=>c.toUpperCase()),image:imgUrl(k),legende:(M.images[k]||{}).legende||'',texte:[]};}
+const LAB=l=>l.lx!=null?{lx:l.lx,ly:l.ly}:{};
+function itemLieu(id){const l=M.lieux[id];return {ref:'lieu:'+id,type:'lieu',titre:l.nom,sous:l.zone,image:l.image,texte:l.public,...(l.x!=null?{x:l.x,y:l.y,...LAB(l)}:{})};}
+const CARTE='./img/media/carte.webp';
+function itemCarte(){const pts=Object.entries(M.lieux).filter(([id,l])=>l.x!=null&&connu('lieu:'+id)).map(([id,l])=>({ref:'lieu:'+id,titre:l.nom,x:l.x,y:l.y,...LAB(l),q:l.type==='quartier'}));
+ return {ref:'carte:sprawl',type:'carte',titre:'Carte holographique · Tacoma et Puyallup',sous:'Transmission EVE',image:CARTE,points:pts,texte:[]};}
+// Carte : points cliquables. mode 'eve' : tous les lieux, inconnus en pointillés ; mode 'assets' : lieux connus seulement.
+function carteHTML(points,mode){
+ if(mode==='assets')points=points.map(p=>{const q=POS[p.ref.slice(5)];return q?{...p,x:q.x,y:q.y,lx:q.lx,ly:q.ly}:p;});
+ // Chaque lieu : un point et une étiquette. L'étiquette peut être déplacée (lx, ly) ; un trait néon la relie alors à son point.
+ const lab=p=>[p.lx!=null?p.lx:p.x,p.ly!=null?p.ly:Math.min(97,p.y+4.5)];
+ const liens=points.filter(p=>p.lx!=null).map(p=>`<line data-l="${esc(p.ref.slice(5))}" x1="${p.x}" y1="${p.y}" x2="${p.lx}" y2="${p.ly}"/>`).join('');
+ return `<div class="holo${mode==='edit'?' edit':''}${mode==='edit'&&aPlacer?' vise':''}"><img src="${CARTE}" alt="Carte holographique de Tacoma et Puyallup : Puget Sound à l’ouest, Commencement Bay et le port, la rivière Puyallup vers le sud-est, les Barrens volcaniques et le Rainier."><svg class="liens" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${liens}</svg>${points.map(p=>{
+  const st=(p.q?' q':'')+(mode==='edit'?' edit'+(p.connu?'':' inconnu'):mode==='eve'?(etat.montre&&etat.montre.ref===p.ref?' montre':choix===p.ref?' choix':'')+(p.connu?'':' inconnu'):'');
+  const id=p.ref.slice(5);
+  const attr=mode==='edit'?`data-pt="${esc(id)}"`:mode==='eve'?`data-oeil="${esc(p.ref)}"`:`data-voir="${esc(p.ref)}"`;
+  const [lx,ly]=lab(p);
+  return `<button class="pt${st}" style="left:${p.x}%;top:${p.y}%" ${attr} aria-label="${t(p.titre)}${mode==='eve'?(p.connu?' (connu)':' (inconnu des Agents)'):''}"><i></i></button><span class="lab${st}${p.lx!=null?' tire':''}" style="left:${lx}%;top:${ly}%" ${mode==='edit'?`data-lab="${esc(id)}" title="Glisser pour déplacer l’étiquette · double-clic pour la recoller au point"`:''}>${t(p.titre)}</span>`;}).join('')}</div>`;
+}
+function itemVisage(id){const v=M.visages[id];return {ref:'visage:'+id,type:'visage',titre:v.nom,sous:(v.meta?v.meta+' · ':'')+v.role,image:v.image,legende:v.legende||'',texte:[]};}
+
+async function montrer(it){
+ const pub={...it};delete pub.mjOnly;pub.ts=Date.now();
+ try{
+  await db.doc('public/etat').update({montre:pub});
+  await db.collection('carnet').doc(refId(it.ref)).set(pub);
+ }catch(e){alerte('Écriture refusée ('+(e.code||e)+')');}
+ if(/^(lieu|carte):/.test(it.ref))publierPositions();
+}
+async function refermer(){try{await db.doc('public/etat').update({montre:null});}catch(e){alerte('Écriture refusée ('+(e.code||e)+')');}}
+function alerte(m){const c=$('centre');c.insertAdjacentHTML('afterbegin',`<div class="alerte" role="alert">${esc(m)}</div>`);}
+
+// ---------- CONSOLE D'EVE : onglets ----------
+const NAV=[['chang','Supervision','réglages et sauvegarde'],['runs','Opérations','les chapitres'],['prediction','Prédiction','les livres du MJ'],['carnet','Datalog','ce qu’ont vu les Agents'],['equipe','Équipe','les six Agents'],['sprawl','Sprawl','carte, lieux, planques'],['visages','Contacts','alliés, cibles, PNJ'],['puissances','Factions','corpos, syndicats, gangs']];
+function nav(){$('nav').innerHTML=NAV.map(n=>`<button class="btn ${n[0]===onglet?'on':''}" data-nav="${n[0]}" aria-current="${n[0]===onglet}">${n[1]}<small>${n[2]}</small></button>`).join('')+`<div class="mini"><div class="rt">CONNEXION AUX AGENTS</div><div id="ecranmini"></div><button class="btn" id="liberermini" style="width:100%;margin-top:6px">Libérer<small>navigation libre</small></button></div>`;}
+$('nav').addEventListener('click',e=>{if(e.target.closest('#liberermini')){choix=null;refermer();return;}const b=e.target.closest('[data-nav]');if(!b)return;onglet=b.dataset.nav;choix=null;vueEve();$('centre').scrollTop=0;window.scrollTo(0,0);});
+
+function vueEve(){const nyF=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.nyv:null,nyV=nyF?document.activeElement.value:null;try{vueEve0();}finally{if(nyF){const f=document.querySelector(`[data-nyv="${CSS.escape(nyF)}"]`);if(f){f.value=nyV;f.focus();try{f.setSelectionRange(nyV.length,nyV.length);}catch(e){}}}}}
+function vueEve0(){if(onglet==='reglages'||onglet==='images')onglet='chang';if(onglet==='planque')onglet='sprawl';const rg=$('regie');if(rg.parentNode!==$('regieHold'))$('regieHold').appendChild(rg);const rgl=$('reglages');if(rgl.parentNode!==$('reglagesHold'))$('reglagesHold').appendChild(rgl);nav();ecran();ambiance();const f={chang:ongletChang,runs:ongletRuns,prediction:ongletPrediction,equipe:ongletEquipe,sprawl:ongletSprawl,visages:ongletVisages,puissances:ongletPuissances,planque:ongletPlanque,carnet:ongletCarnet,}[onglet];if(onglet==='chang'){$('centre').innerHTML=f();$('regieslot').appendChild(rg);const sl=$('reglageslot');if(sl)sl.appendChild(rgl);}else if(M)$('centre').innerHTML=f();else if(ecranAttente)$('centre').innerHTML=ecranAttente;qrs();}
+function ecran(){
+ const m=etat.montre;
+ $('ecran').innerHTML=m?`<span class="kick">MONTRÉ</span><b>${t(m.titre)}</b>${t(m.sous||'')}`:'<span class="kick">VEILLE</span><b>Navigation libre</b>';
+ $('liberer').disabled=!m;
+ const mi=$('ecranmini');if(mi){mi.innerHTML=m?`<span class="kick">MONTRÉ</span><b>${t(m.titre)}</b>`:'<span class="kick">VEILLE</span><b>Navigation libre</b>';$('liberermini').disabled=!m;}
+}
+function ambiance(){
+ if(!M)return;const sc=sceneCourante==='ouverture'?M.chapitre.ouverture:M.scenes[sceneCourante];
+ const a=sc&&sc.ambiance;
+ $('ambiance').innerHTML=a&&a.url?`Scène&nbsp;: <a href="${esc(a.url)}" target="_blank" rel="noopener">${t(a.titre)} ↗</a>`:'—';
+}
+
+const EVESOUS={"prediction": "Ce que sont ces livres et comment les ouvrir", "chang": "Comment fonctionne la console et comment régler la campagne : à lire avant la première session", "runs": "Comment mener le chapitre et lire les jets", "ouverture": "Comment lire le récit d’ouverture et gérer les agents absents", "equipe": "Fiches, QR et loyauté", "sprawl": "La carte, les lieux et les planques", "visages": "Les contacts, leurs niveaux et leur relation aux Agents", "puissances": "Les factions et leur relation aux Agents", "planque": "La base de l’équipe", "carnet": "Tout ce qu’ont vu les Agents, à retirer en cas d’erreur", "images": "Version de Shadowrun, guidage du MJ et banque d’images"};
+const eveBtn=(k,lab)=>`<button class="eveb" data-eve="${esc(k)}" aria-haspopup="dialog"><span class="eveb-ico" aria-hidden="true"><i></i>EVE</span><span class="eveb-txt"><b>Transmission d’EVE pour Johnson</b><small>${t(EVESOUS[k]||'Conseils, règles et lore de cette scène')}</small></span><span class="eveb-go" aria-hidden="true">Ouvrir ›</span></button>`;
+// Découpe le déroulé du livre : règles et lore partent dans la fenêtre d'EVE, le reste reste dans la scène.
+const estTitre=x=>/^[▣■]/.test(x)||(x.length<70&&!/^[▸—–-]/.test(x)&&!/[.:;!?»…]\s*$/.test(x));
+const VERS_REGLES=/AIDE-M[ÉE]MOIRE|R[ÈE]GLES/i, VERS_LORE=/[ÉE]chiquier|background complet|fiche contact|STATUT NARRATIF|LORE/i;
+function decouper(dev){
+ const out={scene:[],regles:[],lore:[]};let cur={titre:'',texte:[],dest:'scene'},bloc='scene';
+ const pousser=()=>{if(cur.titre||cur.texte.length)out[cur.dest].push({titre:cur.titre,texte:cur.texte});};
+ (dev||[]).forEach(x=>{
+  if(!estTitre(x)){cur.texte.push(x);return;}
+  const encadre=/^[▣■]/.test(x),titre=x.replace(/^[▣■]\s*/,'').replace(/^[^\p{L}\d«]+/u,'').trim();
+  let dest=VERS_REGLES.test(titre)?'regles':VERS_LORE.test(titre)?'lore':'scene';
+  if(encadre)bloc=dest;
+  else if(dest==='scene'&&bloc==='regles'&&!/^(Phase|Option|Partie|Déroulement|Développement|Conclusion|Conséquences)/.test(titre))dest='regles';
+  else if(dest==='scene')bloc='scene';
+  pousser();cur={titre,texte:[],dest};
+ });
+ pousser();return out;
+}
+// Correctifs du chapitre (scénario des six Agents) et jets suggérés, rangés dans mj/ch1-correctifs.
+function appliquerCorrectifs(c){
+ Object.entries(c.remplace||{}).forEach(([id,ch])=>{const sc=M.scenes[id];if(!sc)return;
+  Object.entries(ch).forEach(([champ,L])=>Object.entries(L).forEach(([idx,v])=>{const [a,b]=idx.split('.').map(Number);
+   if(b===undefined||isNaN(b)){if(sc[champ])sc[champ][a]=v;}else if(sc[champ]&&sc[champ][a]&&sc[champ][a].texte)sc[champ][a].texte[b]=v;}));});
+ Object.entries(c.jets||{}).forEach(([id,j])=>{if(M.scenes[id])M.scenes[id].jet=j;});
+ sansCritique(M.scenes);
+}
+// Protocole EVE ne connaît pas d’échec critique : un échec suffit.
+function sansCritique(o){if(Array.isArray(o)){o.forEach((v,i)=>{if(typeof v==='string')o[i]=critique(v);else if(v&&typeof v==='object')sansCritique(v);});}
+ else if(o&&typeof o==='object')Object.keys(o).forEach(k=>{const v=o[k];if(typeof v==='string')o[k]=critique(v);else if(v&&typeof v==='object')sansCritique(v);});}
+const critique=x=>x.replace(/([ÉéEe])checs? critiques?/g,(m,e)=>e+(m.includes('checs')?'checs':'chec'));
+const SEC={'Vigilance':['Tir','Pilotage'],'Ingénierie':['Pilotage','Matrice'],'Investigation':['Matrice','Social'],'Conjuration':['Social','Sorcellerie'],'Infiltration':['Sorcellerie','Athlétisme'],'Corps à corps':['Athlétisme','Tir']};
+function scoreAgent(a,comp){const st=a.stats||{};if(st[comp]!=null)return st[comp];const p=SEC[comp];return p?Math.floor(((st[p[0]]||0)+(st[p[1]]||0))/2):'?';}
+const prenom=a=>(a.nom||'').split(' ')[0];
+// ---------- Anarchy 2.0 : conversion des jets (non officielle) ----------
+const ANAPOOL={"jo": {"Armes à distance": [9, 11, "Pistolets"], "Athlétisme": [9, 11, "Course"], "Combat rapproché": [7, 9, "Mains nues"], "Perception": [5, 7, "Embuscades"], "Survie": [4, 6, "Forêts salish"], "Furtivité": [6, 6, ""], "Pilotage": [5, 5, ""], "_att": {"FOR": 5, "AGI": 4, "VOL": 2, "LOG": 2, "CHA": 2}}, "ines": {"Influence": [10, 12, "Négociation"], "Réseau": [9, 11, "Corporatistes"], "Perception": [6, 8, "Sociale"], "Armes à distance": [6, 8, "Pistolets"], "Électronique": [5, 5, ""], "Athlétisme": [4, 4, ""], "Combat rapproché": [4, 4, ""], "_att": {"FOR": 2, "AGI": 3, "VOL": 3, "LOG": 3, "CHA": 5}}, "kofi": {"Piratage": [9, 11, "Intrusion"], "Électronique": [8, 10, "Logiciels"], "Perception": [7, 9, "Matricielle"], "Ingénierie": [6, 6, ""], "Réseau": [5, 7, "Deckers"], "Pilotage": [5, 7, "Drones"], "Armes à distance": [4, 4, ""], "_att": {"FOR": 2, "AGI": 3, "VOL": 3, "LOG": 4, "CHA": 3}}, "mei": {"Sorcellerie": [10, 12, "Détection"], "Conjuration": [8, 10, "Esprits de l’air"], "Perception": [7, 9, "Astrale"], "Influence": [6, 8, "Enseignement"], "Survie": [6, 8, "Orientation"], "Athlétisme": [4, 4, ""], "Électronique": [5, 5, ""], "_att": {"FOR": 2, "AGI": 2, "VOL": 5, "LOG": 4, "CHA": 3}}, "sasha": {"Pilotage": [9, 11, "Aéronefs"], "Ingénierie": [7, 9, "Drones"], "Armes à distance": [7, 9, "Armes de véhicule"], "Perception": [7, 9, "Auditive"], "Furtivité": [6, 8, "Rues de Tacoma"], "Électronique": [6, 6, ""], "Survie": [5, 5, ""], "_att": {"FOR": 2, "AGI": 4, "VOL": 3, "LOG": 4, "CHA": 2}}, "malik": {"Combat rapproché": [9, 11, "Mains nues"], "Athlétisme": [10, 12, "Escalade"], "Furtivité": [7, 9, "Déplacement silencieux"], "Perception": [4, 6, "Physique"], "Survie": [3, 5, "Rues de Lagos"], "Armes à distance": [6, 6, ""], "Influence": [2, 4, "Intimidation"], "_att": {"FOR": 6, "AGI": 4, "VOL": 3, "LOG": 1, "CHA": 1}}};
+const CMAP={'Tir':'Armes à distance','Athlétisme':'Athlétisme','Initiative':'Perception','Pilotage':'Pilotage','Social':'Influence','Matrice':'Piratage','Sorcellerie':'Sorcellerie','Vigilance':'Perception','Ingénierie':'Ingénierie','Investigation':'Perception','Conjuration':'Conjuration','Infiltration':'Furtivité','Corps à corps':'Combat rapproché'};
+const ANA_ATT={'Armes à distance':'AGI','Athlétisme':'FOR','Perception':'LOG','Pilotage':'AGI','Influence':'CHA','Réseau':'CHA','Piratage':'LOG','Électronique':'LOG','Sorcellerie':'VOL','Ingénierie':'LOG','Conjuration':'VOL','Furtivité':'AGI','Combat rapproché':'AGI','Survie':'LOG'};
+const SUC={3:1,4:2,5:2,6:3,7:3,8:4,9:5,10:6,11:6,12:7};
+const anarchy=()=>!!(etat&&etat.regles==='anarchy');
+const diffLab=n=>n<=2?'facile':n===3?'moyen':n<=5?'difficile':n<=7?'ardu':'extrême';
+function reserveAna(id,sk){const p=ANAPOOL[id];if(!p)return null;if(p[sk])return p[sk];if(/Sorcellerie|Conjuration/.test(sk)&&!ANA_MAGES.includes(id))return [0,0,'non éveillé'];return [p._att[ANA_ATT[sk]]||0,0,''];}
+const ANA_MAGES=['mei','malik'];
+function convSeuil(x){if(typeof x!=='string')return x;
+ if(sr5()||sr6()){const L=sr5()?'SR5':'SR6';return x.replace(/le seuil du jet suggéré (baisse|monte) de 1/g,(m,v)=>`le seuil ${L} du jet suggéré ${v} de 1`)
+  .replace(/([Ss]euil)\s+(\d+)/g,(m,a,n)=>`${a} ${n} (${L}\u00a0: seuil ${SEUIL5[n]||Math.max(1,n-5)})`);}
+ if(!anarchy())return x;
+ return x.replace(/le seuil du jet suggéré (baisse|monte) de 1/g,(m,v)=>`il faut un succès de ${v==='baisse'?'moins':'plus'} au jet suggéré`)
+  .replace(/([Ss]euil)\s+(\d+)/g,(m,a,n)=>`${a} ${n} (Anarchy\u00a0: ${SUC[n]||Math.max(1,n-4)} succès)`);}
+const convT=v=>Array.isArray(v)?v.map(convSeuil):convSeuil(v);
+function jetAnaHTML(s){
+ const j=s.jet,sk=CMAP[j.competence]||j.competence,n=SUC[j.seuil]||Math.max(1,j.seuil-4);
+ const as=(j.assets||[]).map((id,k)=>{const a=equipe.find(x=>x.id===id);const r=reserveAna(id,sk);if(!a||!r)return '';
+  return `${k?'ou ':''}<b>${t(prenom(a))}</b> (${r[2]==='non éveillé'?'impossible, pas de Magie':`${r[0]}\u00a0dé${r[0]>1?'s':''}${r[2]?`, ${r[1]} en ${t(r[2].toLowerCase())}`:''}`})`;}).filter(Boolean).join(' ');
+ return `<div class="blk jet"><h3>Jet suggéré · ${t(sk)}, ${n}\u00a0succès (${diffLab(n)})</h3><p class="kick">Agent conseillé : ${as||'—'}</p><p>${t(convSeuil(j.contexte))}</p><div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><div class="ok"><b>Réussite</b><p>${t(convSeuil(j.reussite))}</p></div><div class="ko"><b>Échec</b><p>${t(convSeuil(j.echec))}</p></div></div><p class="aide" style="margin:8px 0 0">Anarchy 2.0 · réserve = attribut + compétence (+2 avec la spécialisation) ; 5 et 6 sont des succès. Le joueur peut remplacer des dés par des dés de risque. Équivalence Protocole EVE : seuil ${j.seuil}.</p></div>`;
+}
+// ---------- Shadowrun 5 : conversion des jets (non officielle) ----------
+const SR5POOL={"jo": {"Pistolets": [11, 13, "Semi-automatiques"], "Combat à mains nues": [9, 11, "Cyberimplants"], "Perception": [8, 10, "Visuelle"], "Course": [8, 8, ""], "Survie": [6, 8, "Forêt"], "Infiltration": [7, 7, ""], "Pilotage de véhicules terrestres": [7, 7, ""], "_att": {"CON": 6, "AGI": 5, "RÉA": 5, "FOR": 5, "VOL": 3, "LOG": 2, "INT": 4, "CHA": 2, "MAG": 0}}, "ines": {"Négociation": [12, 14, "Contrats"], "Étiquette": [11, 13, "Corporatiste"], "Escroquerie": [9, 9, ""], "Perception": [8, 10, "Sociale"], "Pistolets": [6, 6, ""], "Informatique": [5, 5, ""], "Gymnastique": [4, 4, ""], "_att": {"CON": 2, "AGI": 3, "RÉA": 3, "FOR": 2, "VOL": 4, "LOG": 3, "INT": 4, "CHA": 6, "MAG": 0}}, "kofi": {"Hacking": [12, 14, "Hôtes"], "Cybercombat": [11, 11, ""], "Guerre électronique": [10, 10, ""], "Informatique": [10, 12, "Recherche matricielle"], "Perception": [8, 8, ""], "Pilotage de drones": [6, 6, ""], "Pistolets": [5, 5, ""], "_att": {"CON": 3, "AGI": 3, "RÉA": 4, "FOR": 2, "VOL": 4, "LOG": 6, "INT": 5, "CHA": 3, "MAG": 0}}, "mei": {"Lancement de sorts": [12, 14, "Détection"], "Invocation": [10, 12, "Esprits de l’air"], "Contresort": [10, 10, ""], "Perception astrale": [8, 8, ""], "Bannissement": [9, 9, ""], "Arcanes": [8, 8, ""], "Premiers soins": [7, 7, ""], "_att": {"CON": 4, "AGI": 2, "RÉA": 3, "FOR": 3, "VOL": 6, "LOG": 5, "INT": 4, "CHA": 3, "MAG": 6}}, "sasha": {"Pilotage d’aéronefs": [11, 13, "Hélicoptères"], "Pilotage de véhicules terrestres": [9, 9, ""], "Armes de véhicules": [8, 8, ""], "Mécanique aéronautique": [8, 10, "Drones"], "Perception": [7, 9, "Auditive"], "Infiltration": [6, 8, "Urbaine"], "Pistolets": [6, 6, ""], "_att": {"CON": 3, "AGI": 4, "RÉA": 5, "FOR": 2, "VOL": 3, "LOG": 5, "INT": 4, "CHA": 2, "MAG": 0}}, "malik": {"Combat à mains nues": [11, 13, "Arts martiaux"], "Gymnastique": [9, 9, ""], "Infiltration": [9, 11, "Urbaine"], "Perception": [8, 8, ""], "Course": [11, 11, ""], "Intimidation": [3, 3, ""], "Pistolets": [7, 7, ""], "_att": {"CON": 8, "AGI": 5, "RÉA": 5, "FOR": 8, "VOL": 4, "LOG": 2, "INT": 4, "CHA": 1, "MAG": 5}}};
+const C5={'Tir':['Pistolets','Armes de véhicules'],'Athlétisme':['Gymnastique','Course'],'Initiative':['Perception'],'Pilotage':['Pilotage d’aéronefs','Pilotage de véhicules terrestres','Pilotage de drones'],'Social':['Négociation','Étiquette','Escroquerie','Intimidation'],'Matrice':['Hacking','Cybercombat'],'Sorcellerie':['Lancement de sorts'],'Vigilance':['Perception'],'Ingénierie':['Mécanique aéronautique','Informatique','Arcanes'],'Investigation':['Perception','Informatique'],'Conjuration':['Invocation'],'Infiltration':['Infiltration'],'Corps à corps':['Combat à mains nues']};
+const SEUIL5={3:1,4:1,5:1,6:2,7:2,8:3,9:4,10:4,11:5,12:6};
+const diff5=n=>n<=1?'facile':n===2?'moyen':n===3?'difficile':n===4?'très difficile':'extrême';
+const sr5=()=>!!(etat&&etat.regles==='sr5');
+const sr6=()=>!!(etat&&etat.regles==='sr6');
+const SR6POOL={"jo": {"Armes à feu": [11, 13, "Pistolets"], "Combat rapproché": [9, 11, "Mains nues"], "Perception": [8, 10, "Visuelle"], "Athlétisme": [8, 10, "Course"], "Plein air": [7, 9, "Forêt"], "Furtivité": [7, 7, ""], "Pilotage": [7, 9, "Véhicules terrestres"], "_att": {"CON": 6, "AGI": 5, "RÉA": 5, "FOR": 5, "VOL": 3, "LOG": 2, "INT": 4, "CHA": 2, "MAG": 0}}, "ines": {"Influence": [12, 14, "Négociation"], "Escroquerie": [10, 12, "Comédie"], "Perception": [8, 10, "Sociale"], "Armes à feu": [6, 8, "Pistolets"], "Électronique": [5, 5, ""], "Athlétisme": [4, 4, ""], "Combat rapproché": [4, 4, ""], "_att": {"CON": 2, "AGI": 3, "RÉA": 3, "FOR": 2, "VOL": 4, "LOG": 3, "INT": 4, "CHA": 6, "MAG": 0}}, "kofi": {"Piratage": [12, 14, "Hacking"], "Électronique": [11, 13, "Informatique"], "Perception": [8, 10, "Matricielle"], "Ingénierie": [8, 8, ""], "Pilotage": [6, 8, "Drones"], "Influence": [4, 4, ""], "Armes à feu": [5, 5, ""], "_att": {"CON": 3, "AGI": 3, "RÉA": 4, "FOR": 2, "VOL": 4, "LOG": 6, "INT": 5, "CHA": 3, "MAG": 0}}, "mei": {"Sorcellerie": [12, 14, "Lancement de sorts"], "Conjuration": [10, 12, "Invocation"], "Astral": [8, 10, "Signatures astrales"], "Biotech": [7, 9, "Premiers soins"], "Influence": [5, 5, ""], "Perception": [6, 6, ""], "Athlétisme": [3, 3, ""], "_att": {"CON": 4, "AGI": 2, "RÉA": 3, "FOR": 3, "VOL": 6, "LOG": 5, "INT": 4, "CHA": 3, "MAG": 6}}, "sasha": {"Pilotage": [11, 13, "Aéronefs"], "Ingénierie": [9, 11, "Armes de véhicules"], "Perception": [7, 9, "Auditive"], "Électronique": [7, 7, ""], "Furtivité": [6, 8, "Rues de Tacoma"], "Armes à feu": [6, 6, ""], "Plein air": [5, 5, ""], "_att": {"CON": 3, "AGI": 4, "RÉA": 5, "FOR": 2, "VOL": 3, "LOG": 5, "INT": 4, "CHA": 2, "MAG": 0}}, "malik": {"Combat rapproché": [11, 13, "Mains nues"], "Athlétisme": [9, 11, "Gymnastique"], "Furtivité": [9, 11, "Discrétion"], "Perception": [8, 8, ""], "Plein air": [6, 6, ""], "Influence": [2, 4, "Intimidation"], "Armes à feu": [7, 7, ""], "_att": {"CON": 8, "AGI": 5, "RÉA": 5, "FOR": 8, "VOL": 4, "LOG": 2, "INT": 4, "CHA": 1, "MAG": 5}}};
+const C6={'Tir':['Armes à feu','Ingénierie'],'Athlétisme':['Athlétisme'],'Initiative':['Perception'],'Pilotage':['Pilotage'],'Social':['Influence','Escroquerie'],'Matrice':['Piratage','Électronique'],'Sorcellerie':['Sorcellerie'],'Vigilance':['Perception'],'Ingénierie':['Ingénierie','Électronique','Biotech'],'Investigation':['Perception','Électronique'],'Conjuration':['Conjuration'],'Infiltration':['Furtivité'],'Corps à corps':['Combat rapproché']};
+function meilleur5(id,comp,POOL=SR5POOL,C=C5){const p=POOL[id];if(!p)return null;let best=null;(C[comp]||[comp]).forEach(n=>{if(p[n]&&(!best||p[n][0]>best[1][0]))best=[n,p[n]];});
+ if(best)return best;const n0=(C[comp]||[comp])[0];if(/Sorcellerie|Conjuration|Astral|Lancement|Invocation|Combat astral/.test(n0)&&!p._att.MAG)return [n0,[0,0,'non éveillé']];
+ return [n0+' par défaut',[Math.max(0,(p._att.AGI||1)-1),0,'']];}
+function jet5HTML(s,POOL=SR5POOL,C=C5,lab='Shadowrun 5'){
+ const j=s.jet,n=SEUIL5[j.seuil]||Math.max(1,j.seuil-5);let sk=(C[j.competence]||[j.competence])[0];
+ const as=(j.assets||[]).map((id,k)=>{const a=equipe.find(x=>x.id===id);const b=meilleur5(id,j.competence,POOL,C);if(!a||!b)return '';if(!k)sk=b[0];const r=b[1];
+  return `${k?'ou ':''}<b>${t(prenom(a))}</b> (${t(b[0])}\u00a0: ${r[2]==='non éveillé'?'impossible, pas de Magie':`${r[0]}\u00a0dé${r[0]>1?'s':''}${r[2]?`, ${r[1]} en ${t(r[2].toLowerCase())}`:''}`})`;}).filter(Boolean).join(' ');
+ return `<div class="blk jet"><h3>Jet suggéré · ${t(sk)}, seuil ${n} (${diff5(n)})</h3><p class="kick">Agent conseillé : ${as||'—'}</p><p>${t(convSeuil(j.contexte))}</p><div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><div class="ok"><b>Réussite</b><p>${t(convSeuil(j.reussite))}</p></div><div class="ko"><b>Échec</b><p>${t(convSeuil(j.echec))}</p></div></div><p class="aide" style="margin:8px 0 0">${lab} · réserve = attribut + compétence (+2 avec la spécialisation${lab==='Shadowrun 6'?', +3 avec l’expertise':''})${lab==='Shadowrun 5'?', succès limités par la limite de l’Agent':', l’Atout s’ajoute selon la situation'} ; 5 et 6 sont des succès. Équivalence Protocole EVE : seuil ${j.seuil}.</p></div>`;
+}
+// jauges de relation suggérées par le livre (le MJ applique à la main)
+const RELJ={
+ s1:{a:[['Les Agents se laissent arrêter',[['f','lonestar',-1]]],['Les Agents attaquent les gardes',[['f','lonestar',-2]]]]},
+ s2:{e:[['f','rusty',-1]],en:'le guetteur porte un blouson clouté'},
+ s3:{r:[['v','kumo',1],['f','yakuza',1]],rn:'Kumo négocie, l’équipe reste respectueuse',e:[['v','kumo',-1]],en:'l’équipe doit un service à Kumo',a:[['Un Agent défie Kumo ou humilie ses hommes',[['v','kumo',-1],['f','yakuza',-1]]]]},
+ s4:{r:[['v','lace',1]],rn:'l’Agent montre ce qu’il sait sans menacer',a:[['Un Agent menace Lace',[['v','lace',-1]]]]},
+ s5:{r:[['v','crank',1],['f','rusty',-1]],rn:'le hangar tient ; Ratchet s’en souviendra'},
+ s6:{r:[['f','vory',1]],rn:'la balise est rendue avec tact',a:[['L’équipe accuse Helga devant ses hommes',[['f','vory',-1],['v','helga',-1]]]]},
+ s7:{a:[['La Black Dream est livrée sans commentaire',[['v','nadia',1]]],['L’équipe juge Nadia ou lui fait la morale',[['v','nadia',-1]]]]},
+ s8:{r:[['v','bohr',1]],rn:'l’esprit est banni avec dignité'},
+ s9:{r:[['f','rusty',1],['v','grizz',1]],rn:'alliance sans bain de sang',e:[['f','rusty',-2]],en:'le Pearl est pris par la force'}};
+function relHTML(s){const R=RELJ[s.id];if(!R)return '';
+ const nom=(k,id)=>{const o=(k==='f'?M.puissances:M.visages)[id];return o?(o.nom||id).replace(/\s*\(.*\)$/,''):null;};
+ const chips=l=>l.map(([k,id,d])=>{const n=nom(k,id);if(!n)return '';const o=(k==='f'?M.puissances:M.visages)[id],v=o.relation||0;
+  return `<button class="rchip ${d>0?'up':'dn'}" data-rel="${k}:${esc(id)}" data-d="${d}" aria-label="${t(n)} : ${d>0?'+':'−'}${Math.abs(d)} (jauge actuelle ${v})">${t(n)} <b>${d>0?'+':'−'}${Math.abs(d)}</b><small>${k==='f'?'faction':'contact'} · ${v>0?'+':''}${v}</small></button>`;}).join('');
+ let h='';
+ if(R.r)h+=`<div class="rl"><span class="rq"><b>Réussite du jet</b> · ${t(R.rn||'')}</span>${chips(R.r)}</div>`;
+ if(R.e)h+=`<div class="rl"><span class="rq"><b>Échec du jet</b> · ${t(R.en||'')}</span>${chips(R.e)}</div>`;
+ (R.a||[]).forEach(([q,l])=>{h+=`<div class="rl"><span class="rq"><b>Si</b> ${t(q.charAt(0).toLowerCase()+q.slice(1))}</span>${chips(l)}</div>`;});
+ return `<div class="blk relbox"><h3>Jauges de relation</h3><p class="aide" style="margin:0 0 4px">Cliquez pour appliquer, quand la scène le justifie. Un seul cran par scène, sauf coup d’éclat. Les jauges se règlent aussi à la main dans Contacts et Factions.</p>${h}</div>`;}
+function jetHTML(s){
+ const j=s.jet;if(!j)return '';
+ if(anarchy())return jetAnaHTML(s);
+ if(sr5())return jet5HTML(s);
+ if(sr6())return jet5HTML(s,SR6POOL,C6,'Shadowrun 6');
+ const as=(j.assets||[]).map((id,k)=>{const a=equipe.find(x=>x.id===id);return a?`${k?'ou ':''}<b>${t(prenom(a))}</b> (${t(j.competence)} ${scoreAgent(a,j.competence)})`:'';}).filter(Boolean).join(' ');
+ return `<div class="blk jet"><h3>Jet suggéré · ${t(j.competence)}, seuil ${j.seuil}</h3><p class="kick">Agent conseillé : ${as||'—'}</p><p>${t(j.contexte)}</p><div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><div class="ok"><b>Réussite</b><p>${t(j.reussite)}</p></div><div class="ko"><b>Échec</b><p>${t(j.echec)}</p></div></div></div>`;
+}
+// ---------- matériel des Agents : étapes du scénario, fiches des joueurs à jour ----------
+const etapesCour=()=>(etat&&typeof etat.etapes==='string')?etat.etapes:(window.EVE_ETAPES?EVE_ETAPES.lire():'');
+function materielHTML(sc){const E=window.EVE_ETAPES;if(!E)return '';const c=etapesCour();
+ const L=E.ETAPES.filter(x=>!sc||x.scene===sc);if(!L.length)return '';
+ return `<div class="blk"><h3>Matériel des Agents${sc?'':' · fiches des joueurs'}</h3><p class="aide" style="margin:0 0 8px">${sc?'Quand les Agents en ressortent, cochez l’étape&nbsp;: les fiches des joueurs se mettent à jour.':'Au réveil, chrome, armes et focus sont inactifs. Cochez chaque étape franchie&nbsp;: les fiches des joueurs se mettent à jour d’elles-mêmes.'+(STOCKAGE_LOCAL?' Hors ligne, faites rescanner le QR téléphones&nbsp;: il emporte l’état du matériel.':'')}</p><div style="display:flex;flex-wrap:wrap;gap:8px">${L.map(x=>`<button class="btn${c.includes(x.c)?' on':''}" data-etape="${x.c}" aria-pressed="${c.includes(x.c)}">${c.includes(x.c)?'✓ ':''}${t(x.lieu)}<small>${t(x.quoi)}</small></button>`).join('')}${STOCKAGE_LOCAL?'<button class="btn" data-qrmaj="1">Remontrer le QR téléphones<small>à rescanner après chaque étape</small></button>':''}</div></div>`;}
+async function sauverNuyens(){try{await db.doc('mj/equipe').set({items:equipeMJ});}catch(e){alerte('Nuyens non enregistrés ('+(e.code||e)+')');}}
+// saisie des nuyens : gardée à chaque frappe, enregistrée après une pause, et le champ survit aux mises à jour de l'écran
+let nyTimer=null;
+document.addEventListener('input',e=>{const f=e.target.closest&&e.target.closest('[data-nyv]');if(!f)return;const id=f.dataset.nyv;const m=equipeMJ[id]=equipeMJ[id]||{};
+ if(f.value!=='')m.nuyens=Math.max(0,Math.round(+f.value||0));clearTimeout(nyTimer);nyTimer=setTimeout(sauverNuyens,700);});
+document.addEventListener('change',e=>{const f=e.target.closest&&e.target.closest('[data-nyv]');if(!f)return;const id=f.dataset.nyv;const m=equipeMJ[id]=equipeMJ[id]||{};m.nuyens=Math.max(0,Math.round(+f.value||0));f.value=m.nuyens;clearTimeout(nyTimer);sauverNuyens();});
+async function basculerEtape(c){const E=window.EVE_ETAPES;if(!E)return;let v=etapesCour();v=E.norm(v.includes(c)?v.replace(c,''):v+c);
+ etat.etapes=v;E.ecrire(v);vueEve();if(STOCKAGE_LOCAL||!db)return;try{await db.doc('public/etat').update({etapes:v});}catch(e){alerte('Écriture refusée ('+(e.code||e)+')');}}
+function qrMaj(){const E=window.EVE_ETAPES;if(!E)return;const c=etapesCour();
+ const u=STOCKAGE_LOCAL?new URL('./fiche.html#maj-'+c,location.href).href:URL_ARTEFACT+'#maj-'+c;
+ ouvrirFen('Mise à jour des fiches',`<div id="qrmaj" style="background:#fff;padding:12px;width:max-content;margin:0 auto"></div><p class="aide" style="text-align:center;margin-top:10px">Chaque joueur scanne ce QR&nbsp;: sa fiche enregistre l’état du matériel, puis se rouvre.<br>${t(E.ETAPES.map(x=>(c.includes(x.c)?'✓ ':'✗ ')+x.court).join(' · '))}</p>`);
+ try{new QRCode($('qrmaj'),{text:u,width:260,height:260,colorDark:'#000000',colorLight:'#ffffff'});}catch(e){$('qrmaj').textContent=u;}}
+function repartitionHTML(){
+ if(!M)return '';const nom=id=>id==='prologue'?'Prologue':id==='epilogue'?'Épilogue':'Scène '+M.scenes[id].num;
+ const L=equipe.map(a=>{const pr=[],re=[];M.chapitre.ordre.forEach(id=>{const j=M.scenes[id]&&M.scenes[id].jet;if(!j)return;const k=(j.assets||[]).indexOf(a.id);if(k===0)pr.push(nom(id));else if(k>0)re.push(nom(id));});
+  return `<tr><td>${t(prenom(a))}</td><td>${t(pr.join(', ')||'—')}</td><td>${t(re.join(', ')||'—')}</td></tr>`;}).join('');
+ return L?`<details><summary>Répartition des jets suggérés</summary><div><p>Un jet par scène. Chaque Agent est conseillé trois ou quatre fois, en premier choix ou en remplaçant, pour que chaque joueur lance les dés à son tour.</p><table class="jets"><thead><tr><th>Agent</th><th>Premier choix</th><th>Remplaçant</th></tr></thead><tbody>${L}</tbody></table></div></details>`:'';
+}
+function lienPlus(url,ico,titre,sous){return `<a class="lienplus" href="${esc(url)}" target="_blank" rel="noopener"><span class="lp-ico" aria-hidden="true">${ico}</span><span class="lp-txt"><b>${t(titre)}</b><small>${t(sous)} (nouvel onglet)</small></span><span class="lp-go" aria-hidden="true">↗</span></a>`;}
+function banqueHTML(){
+ if(!M)return '';const par={};Object.entries(M.images).forEach(([k,v])=>{if(v.casier!=='perso')(par[v.casier]=par[v.casier]||[]).push(k);});
+ const NOMS={lieux:'Lieux',visages:'Visages',scenes:'Scènes',cartes:'Cartes et plans',novela:'Novela'};
+ const perso=Object.keys(M.images).filter(k=>M.images[k].casier==='perso');
+ const ajout=`<div class="blk ajimg"><h3>Vos images</h3><p class="aide" style="margin:0 0 8px">Ajoutez vos propres images (plans, portraits, ambiances) : elles rejoignent ce casier et se montrent à l’œil comme les autres. ${STOCKAGE_LOCAL?'Cette copie de la console les garde dans ce navigateur, sur cet ordinateur.':'Elles sont enregistrées dans la console, invisibles des Agents tant que vous ne les montrez pas.'}</p>
+ <div class="ligne"><label class="btn"><input type="file" id="ajimg" accept="image/*" multiple style="position:absolute;opacity:0;width:1px;height:1px">Ajouter des images<small>JPG, PNG, WebP · plusieurs à la fois</small></label><span class="aide" id="ajimgmsg" role="status"></span></div>
+ ${perso.length?`<div class="vignettes">${perso.map(k=>{const it=itemImage(k);return `<div class="vig"><div class="vimg"><img src="${esc(it.image)}" alt="${t(it.titre)}" loading="lazy">${oeil(it)}</div><small>${t(it.titre)}</small><button class="legbtn${M.images[k]&&M.images[k].legende?' ok':''}" data-leg="image:${esc(k)}" title="${t((M.images[k]||{}).legende||'Ajouter une légende publique')}">${(M.images[k]||{}).legende?'✎ légende':'+ légende'}</button><button class="btn sup" data-supimg="${esc(k)}" aria-label="Retirer ${t(it.titre)} de vos images">Retirer</button></div>`;}).join('')}</div>`:''}</div>`;
+ return ajout+Object.entries(par).map(([c,ks])=>`<details class="casier"><summary>${t(NOMS[c]||c)} <span class="nb">${ks.length}</span></summary><div class="banque">${vignettes(ks)}</div></details>`).join('');
+}
+// ---------- Images du MJ ----------
+// Dans claude.ai : fichier envoyé dans la console (assets), référence dans mj/images.
+// Copie autonome (GitHub, sans runtime) : image réduite rangée dans IndexedDB, sur ce navigateur.
+const STOCKAGE_LOCAL=!!window.__LOCAL||!(window.claude&&window.claude.use);
+const IDB=()=>new Promise((ok,ko)=>{const r=indexedDB.open('parasite-eve',1);r.onupgradeneeded=()=>r.result.createObjectStore('images');r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error);});
+async function idb(mode,fn){const b=await IDB();return new Promise((ok,ko)=>{const tx=b.transaction('images',mode);const r=fn(tx.objectStore('images'));tx.oncomplete=()=>ok(r&&r.result);tx.onerror=()=>ko(tx.error);});}
+async function imagesLocales(){if(!window.indexedDB)return {};try{const b=await IDB();return await new Promise(ok=>{const o={};const c=b.transaction('images').objectStore('images').openCursor();c.onsuccess=()=>{const k=c.result;if(!k)return ok(o);o[k.key]=k.value;k.continue();};c.onerror=()=>ok(o);});}catch(e){return {};}}
+async function reduire(f){const bm=await createImageBitmap(f);const k=Math.min(1,2000/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+ return await new Promise(ok=>c.toBlob(b=>ok(b),'image/webp',.85));}
+const versData=b=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b);});
+async function ajouterImages(files){
+ const msg=$('ajimgmsg');let n=0;
+ for(const f of files){if(!/^image\//.test(f.type))continue;
+  if(msg)msg.textContent=`Envoi de ${f.name}…`;
+  try{const b=await reduire(f).catch(()=>f);
+   const titre=f.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ');
+   const k='perso/'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+   if(STOCKAGE_LOCAL){const url=await versData(b);const v={url,casier:'perso',titre};await idb('readwrite',st=>st.put(v,k));M.images[k]=v;}
+   else{const as=await claude.use('assets');if(!as)throw new Error('envoi de fichiers indisponible');const r=await as.upload(b);
+    M.images[k]={url:r.url,id:r.id,casier:'perso',titre};await sauverUn('mj/images',M.images,k);}
+   n++;}catch(e){if(msg)msg.textContent=`Échec pour ${f.name} : ${e.message||e}`;vueEve();return;}}
+ vueEve();const m2=$('ajimgmsg');if(m2)m2.textContent=n?`${n} image${n>1?'s':''} ajoutée${n>1?'s':''}.`:'Aucune image reconnue.';
+}
+async function retirerImage(k){const v=M.images[k];if(!v||v.casier!=='perso')return;delete M.images[k];vueEve();
+ try{if(STOCKAGE_LOCAL)await idb('readwrite',st=>st.delete(k));else{const d=await db.doc('mj/images').get();const base=d.exists?JSON.parse(JSON.stringify(d.data().items||{})):{};delete base[k];await db.doc('mj/images').set({items:base});if(v.id){const as=await claude.use('assets');if(as)as.delete(v.id).catch(()=>{});}}}catch(e){alerte('Suppression refusée');}}
+function editerLegende(cle){const [k,id]=cle.split(/:(.+)/);const o=k==='image'?M.images[id]:M.visages[id];if(!o)return;
+ const titre=k==='image'?imgTitre(id):o.nom,img=k==='image'?imgUrl(id):o.image;
+ ouvrirFen('Légende publique',`<div class="legedit">${img?`<img src="${esc(img)}" alt="">`:''}<div><h3 style="margin:0 0 6px">${t(titre)}</h3><p class="aide" style="margin:0 0 8px">Elle s’affiche sous l’image, sur l’écran et les téléphones des joueurs, quand vous la montrez. Une ou deux phrases, sans secret.</p><textarea id="legtxt" rows="4" style="width:100%;box-sizing:border-box;background:transparent;border:1px solid var(--line);color:inherit;font:15px/1.45 'Barlow',sans-serif;padding:8px">${esc(o.legende||'')}</textarea><div class="ligne" style="margin-top:8px"><button class="btn on" data-legsave="${esc(cle)}">Enregistrer</button></div></div></div>`);
+ setTimeout(()=>{const x=$('legtxt');if(x)x.focus();},50);}
+async function sauverLegende(cle){const [k,id]=cle.split(/:(.+)/);const v=($('legtxt').value||'').trim().replace(/\s+/g,' ');const o=k==='image'?M.images[id]:M.visages[id];if(!o)return;
+ o.legende=v;$('fen').close();vueEve();
+ try{if(k==='image'){if(STOCKAGE_LOCAL&&o.casier==='perso')await idb('readwrite',st=>st.put(o,id));else await sauverUn('mj/images',M.images,id);}
+  else await sauverUn('mj/visages',M.visages,id);}catch(e){alerte('Légende non enregistrée ('+(e.code||e)+')');}}
+// enregistre un seul élément d'une collection, par-dessus la version de la base (qui peut avoir changé ailleurs)
+async function sauverUn(chemin,src,id){try{const d=await db.doc(chemin).get();const base=d.exists?JSON.parse(JSON.stringify(d.data().items||{})):{};base[id]=Object.assign({},base[id]||{},src[id]);src[id]=JSON.parse(JSON.stringify(base[id]));Object.keys(base).forEach(k=>{if(k!==id)src[k]=base[k];});await db.doc(chemin).set({items:base});}catch(e){alerte('Sauvegarde refusée ('+(e.code||e)+')');}}
+function editerFaction(id){const p=M.puissances[id];if(!p)return;
+ const champ=(lab,idc,val,rows,aide)=>`<label style="display:block;margin:0 0 10px;font-size:13px;color:var(--dim)">${lab}${aide?` <small>${aide}</small>`:''}<textarea id="${idc}" rows="${rows}" style="display:block;width:100%;box-sizing:border-box;margin-top:4px;background:transparent;border:1px solid var(--line);color:inherit;font:15px/1.45 'Barlow',sans-serif;padding:8px">${esc(val)}</textarea></label>`;
+ ouvrirFen('Faction · '+p.nom,champ('Présentation pour les Agents','fa_public',p.public||'',3,'(montrée avec l’œil)')+champ('Ce qu’EVE sait (pour Johnson)','fa_lore',parasTexte(p.lore).join('\n\n'),10,'(un paragraphe par ligne vide)')+`<button class="btn on" data-facsave="${esc(id)}">Enregistrer</button>`);}
+async function sauverFaction(id){const p=M.puissances[id];if(!p)return;
+ p.public=$('fa_public').value.trim();delete p.note;p.lore=$('fa_lore').value.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+ $('fen').close();vueEve();
+ try{const d=await db.doc('mj/puissances').get();const base=d.exists?JSON.parse(JSON.stringify(d.data().items||{})):{};base[id]=p;Object.keys(base).forEach(k=>{if(k!==id)M.puissances[k]=base[k];});await db.doc('mj/puissances').set({items:base});vueEve();}catch(e){alerte('Faction non enregistrée ('+(e.code||e)+')');}}
+function ouvrirFen(kick,html){$('fenkick').textContent=kick;$('fencorps').innerHTML=html;const d=$('fen');try{d.showModal();}catch(e){d.setAttribute('open','');}setTimeout(()=>$('fenfermer').focus(),0);}
+$('fenfermer').onclick=()=>$('fen').close();
+$('fen').addEventListener('click',e=>{const fs=e.target.closest('[data-facsave]');if(fs){sauverFaction(fs.dataset.facsave);return;}const ls=e.target.closest('[data-legsave]');if(ls){sauverLegende(ls.dataset.legsave);return;}if(e.target===$('fen'))$('fen').close();if(e.target.closest('#fenouvrir')){const w=window.open(lienRunners,'assets-eve','popup=yes,width=1280,height=800,left=80,top=60');if(!w){const b=e.target.closest('#fenouvrir');b.querySelector('small').textContent='Fenêtre bloquée par le navigateur : utilisez « Copier le lien » ci-dessous';}return;}if(e.target.closest('#fencopier')){navigator.clipboard.writeText(lienRunners).then(()=>{e.target.closest('#fencopier').innerHTML='Lien copié<small>collez-le dans la fenêtre</small>';}).catch(()=>{});}});
+$('bconnex').onclick=()=>ouvrirFen('EVE · CONNEXION AUX AGENTS',`<h2 id="fentitre">Afficher l’écran des Agents au vidéoprojecteur</h2>
+ <ol><li><b>Branchez le vidéoprojecteur</b>, puis <b>étendez l’écran</b> (au lieu de le dupliquer) :<br>Windows : <kbd>Windows</kbd> + <kbd>P</kbd>, puis « Étendre ».<br>Mac : Réglages Système › Écrans, puis choisissez « Étendre » plutôt que « Recopier ».</li>
+ <li><b>Ouvrez la fenêtre des Agents</b> avec le bouton ci-dessous : elle s’ouvre dans une nouvelle fenêtre du navigateur, séparée de celle-ci.</li>
+ <li><b>Faites glisser cette fenêtre</b> vers la droite, jusqu’à ce qu’elle passe sur l’écran du vidéoprojecteur.</li>
+ <li><b>Passez-la en plein écran</b> : <kbd>F11</kbd> sous Windows, <kbd>Ctrl</kbd> + <kbd>Cmd</kbd> + <kbd>F</kbd> sur Mac.</li>
+ <li><b>Gardez cette console sur votre écran.</b> Tout ce que vous montrez avec l’œil apparaît aussitôt chez les Agents.</li></ol>
+ <button class="lienplus" id="fenouvrir" style="width:100%;text-align:left;font:inherit"><span class="lp-ico" aria-hidden="true">▶</span><span class="lp-txt"><b>Ouvrir la fenêtre des Agents</b><small>Nouvelle fenêtre, à faire glisser sur le vidéoprojecteur</small></span><span class="lp-go" aria-hidden="true">⧉</span></button>
+ <button class="btn" id="fencopier" style="width:100%;max-width:520px">Copier le lien<small>si la fenêtre ne s’ouvre pas</small></button>`);
+$('bqr').onclick=()=>{ouvrirFen('EVE · LIAISON TÉLÉPHONES',`<h2 id="fentitre">Connecter les téléphones des joueurs</h2><p>Les joueurs scannent ce code avec l’appareil photo de leur téléphone : ils suivent la partie et relisent le Datalog à tout moment.</p><div class="grandqr" id="grandqr"></div><p class="aide">Chaque Agent a aussi son propre QR, dans l’onglet Équipe, pour ouvrir sa fiche personnelle.</p>`);
+ try{new QRCode($('grandqr'),{text:lienTel(),width:280,height:280,colorDark:'#000000',colorLight:'#ffffff'});}catch(e){$('grandqr').outerHTML=`<p>Le QR n’a pas pu se charger. Lien : ${t(lienRunners)}</p>`;}};
+function ongletChang(){
+ return `<div class="kick">CANAL PRIVÉ · M. JOHNSON · ACCRÉDITATION OMEGA</div><h1 style="font-size:34px;text-transform:uppercase;margin:2px 0 12px"><span class="surligne">Centre de supervision</span></h1>${eveBtn('chang','lire d’abord')}
+ <div class="blk mj" style="max-width:860px"><h3>Qui parle ?</h3><p>Vous incarnez <b>M. Johnson</b>. Son vrai nom était Ryan Chang, commandant EVO. Mais Mitsuhama l’a placé sous zéro-zone, comme les Agents : pour le monde, Ryan Chang est mort, et ce nom ne doit plus jamais être prononcé. Devant les Agents, il est Johnson, l’homme qui les guide depuis qu’ils sont sortis de la tour. Avant le Soy-Joy, il leur demande de l’oublier.</p><p>EVE vous parle à l’oreille à travers cette console. Le bandeau « Transmission d’EVE », sous le titre de chaque onglet et de chaque scène, ouvre ses messages : mode d’emploi, conseils, règles et approfondissements.</p><p>Rien de ce qui s’affiche ici n’apparaît sur l’écran des Agents, sauf ce que vous montrez avec l’œil.</p></div>
+ <h2 class="sect">Pendant la partie</h2><div id="regieslot"></div>
+ <h2 class="sect">Paramètres de la campagne</h2><div id="reglageslot"></div>
+ <h2 class="sect">Sauvegarde de la campagne</h2><div class="blk" style="max-width:860px"><p style="margin:0 0 10px">Un fichier <b>.json</b> garde tout l’état de la campagne : scènes et textes modifiés, contacts et jauges de relation, factions, lieux et positions sur la carte, nuyens, fiches de l’équipe, Datalog, images ajoutées, ce qui est montré aux Agents. Sauvegardez à la fin de chaque session.</p>
+ <div class="ligne"><button class="btn on" data-sauvegarde>Sauvegarder<small>télécharger le fichier .json</small></button>${STOCKAGE_LOCAL?'<button class="btn" data-reinit>Repartir de zéro<small>effacer la campagne de cet ordinateur</small></button>':''}<label class="btn">Restaurer<small>depuis un fichier .json</small><input type="file" accept="application/json,.json" data-restaure style="position:absolute;opacity:0;width:1px;height:1px"></label><span class="aide" id="svmsg" role="status"></span></div>
+ <p class="aide" style="margin:10px 0 0">Les images restent hébergées dans la console : le fichier garde leurs adresses, pas les images elles-mêmes. Restaurer remplace l’état actuel de la console par celui du fichier.</p></div>
+ <h2 class="sect">Banque d’images</h2><p class="aide" style="margin:0 0 10px">Toutes les images de la campagne, rangées par casier. Chacune peut être montrée à l’œil, même hors scène.</p>${banqueHTML()}`;
+}
+
+let EVEDATA={};
+// Mode d'emploi pour Chang : EVE explique pas à pas, avec les icônes à cliquer. Pas de secret ici.
+const OEIL_EXPLIC='L’œil fonctionne en deux clics. Premier clic : [oeil] devient [oeil1] et clignote. Rien n’est encore montré, tu peux changer d’avis. Deuxième clic : [oeil2]. C’est affiché chez les Agents, et ça rejoint leur Datalog. Pour retirer de leur écran, reclique sur [oeil2], ou clique sur [liberer] en bas de la barre de gauche.';
+const GUIDE={
+ chang:['Bienvenue, Johnson. Cette page est ton poste de commandement. Ce que tu vois ici, les Agents ne le voient pas : ils ne voient que ce que tu leur montres avec l’œil [oeil].',
+  OEIL_EXPLIC,
+  'Avant la partie, clique en haut à droite sur [connexion] et suis les étapes : l’écran des Agents doit s’afficher en plein écran sur le vidéoprojecteur. Si des joueurs veulent suivre sur leur téléphone, clique sur [qr] et laisse-les scanner le code.',
+  'Dans « Paramètres de la campagne », choisis ton guidage. Tu débutes ? Garde « Débutant » : je t’explique chaque étape, comme maintenant. Tu as l’habitude de mener ? Choisis « Expérimenté » : j’irai à l’essentiel.',
+  'Dans « Pendant la partie », tu trouves l’ambiance sonore de la scène et les génériques. Ouvre-les dans un autre onglet et baisse le son : ils accompagnent ta voix, ils ne la couvrent pas.',
+  'Imprime les six fiches A4 des Agents. Au début de la première session, chaque joueur en choisit une. Ensuite, ouvre l’onglet [runs] et commence par l’Ouverture.',
+  'Partout, le bandeau [eve] sous un titre t’ouvre mes conseils pour la page où tu te trouves.'],
+ runs:['Cet onglet contient le chapitre en cours, découpé en scènes. Elles sont groupées par session d’environ trois heures.',
+  'Clique sur le nom d’une scène pour l’ouvrir. Commence par l’Ouverture, puis le Prologue, puis les scènes dans l’ordre.',
+  'Dans chaque scène, de haut en bas : le lieu et l’heure, l’encadré « Connexion aux Agents » à lire à voix haute, les images, le jet suggéré, puis le déroulé détaillé à déplier.',
+  OEIL_EXPLIC,
+  'Le tableau « Répartition des jets suggérés », en haut, te dit quel Agent lance les dés à quelle scène. Jette un œil avant chaque session : personne ne doit être oublié.',
+  'Les seuils : 5 ou 6, c’est ordinaire ; 7 ou 8, une vraie épreuve ; 9 et plus, un exploit. Si un joueur a une bonne idée, baisse le seuil d’un cran. C’est toi qui décides.'],
+ scene:['Lance d’abord l’ambiance de la scène : onglet Johnson, bloc « Ambiance ». Garde le son bas.',
+  'Lis à voix haute l’encadré « Connexion aux Agents ». En commençant, clique deux fois sur son œil, [oeil1] puis [oeil2] : le texte s’affiche aussi chez les Agents.',
+  'Montre les images au bon moment, chacune avec son œil. Une seule image à la fois : la précédente disparaît quand tu en montres une nouvelle.',
+  'Demande aux joueurs ce que font leurs Agents. Pour savoir ce qui se passe ensuite, déplie « Déroulé de la scène ». Pour faire parler un personnage, regarde sa fiche dans l’onglet Contacts.',
+  'Le moment venu, fais faire le jet suggéré (le cadre vert-jaune). Annonce la compétence et le seuil. L’Agent conseillé lance autant de dés à six faces que sa compétence. Chaque 5 ou 6 est un succès, chaque 1 en annule un. Score final = compétence + succès restants. Si le score atteint le seuil, c’est réussi : lis la conséquence prévue. Sinon, lis l’échec.',
+  'Quand la scène est finie, clique sur [liberer] pour vider l’écran des Agents, puis ouvre la scène suivante dans la liste.'],
+ ouverture:['Fais d’abord choisir les Agents sur les fiches imprimées. Note qui joue qui.',
+  'Lance le générique « Parasite Eve » depuis l’onglet Johnson. Quand la musique s’éteint, commence.',
+  'Le récit a trois parties. Pour chacune : clique deux fois sur son œil, [oeil1] puis [oeil2], puis lis à voix haute. Le texte s’affiche chez les Agents pendant que tu lis.',
+  'Les ◈ ◈ ◈ marquent le passage d’un Agent à un autre : fais une pause de deux secondes, et regarde le joueur concerné.',
+  'Pendant la Partie I, montre la photo d’équipe avec son œil, au moment où les Agents se retrouvent dans l’ascenseur.',
+  'Compte vingt à vingt-cinq minutes. À la fin, clique sur [liberer], puis ouvre le Prologue.'],
+ carnet:['Le Datalog, c’est la mémoire des Agents : tout ce que tu leur montres avec l’œil s’y range automatiquement, du plus récent au plus ancien.',
+  'Les joueurs le relisent dans leur onglet Datalog, sur l’écran ou sur leur téléphone. Très utile quand quelqu’un demande : « C’était quoi, déjà, le nom de ce bar ? »',
+  'Tu as montré quelque chose par erreur ? Clique sur [retirer]. Le bouton te demande de confirmer : reclique dans les quatre secondes.',
+  'Tu peux remontrer un élément ancien directement ici, avec son œil [oeil].'],
+ equipe:['Voici les six Agents. La loyauté envers EVO et le secret de chacun ne sont visibles que de toi.',
+  'Pour présenter un Agent à la table, clique deux fois sur son œil, [oeil1] puis [oeil2] : sa fiche s’affiche en grand chez les Agents.',
+  'Chaque Agent a deux pages. La première, son dossier public (portrait, histoire, voix), tous les joueurs la voient dans leur onglet Équipe. La seconde ne s’ouvre qu’avec son QR personnel : connexion matricielle par l’implant rétinien, puis son secret et sa fiche interactive, déjà remplie (compétences, Atouts, nuyens, points de vie).',
+  'Montre chaque QR à son seul joueur, sur ton écran ou ta tablette, jamais à l’écran des Agents : quiconque le scanne lit le secret. Le QR est sous la fiche de chaque Agent, ici.',
+  'Ne révèle pas les secrets d’un coup. Glisse un indice quand l’histoire s’y prête, et laisse le joueur décider s’il en parle aux autres.'],
+ sprawl:['En haut, la carte holographique de Tacoma et de Puyallup. Chaque point est un lieu du chapitre.',
+  'Un point en pointillés est un lieu que les Agents ne connaissent pas encore. Un point plein, ils l’ont déjà vu.',
+  'Un point se clique comme un œil : premier clic, il clignote ; deuxième clic, la fiche du lieu s’affiche chez les Agents, et le point devient plein.',
+  'L’œil [oeil] à côté du titre « Carte holographique » projette toute la carte, avec seulement les lieux déjà connus. Idéal quand les Agents préparent un trajet.',
+  'En bas, les planques de l’équipe : le Condor, l’Atelier, le Pearl. Le bouton « Ouvrir le plan interactif » ouvre leur plan détaillé dans un nouvel onglet.'],
+ visages:['Voici tous les personnages du chapitre, avec leur rôle et leur niveau.',
+  'Le niveau sert à tout : c’est le seuil pour les toucher ou les convaincre, leurs points de vie et leurs dégâts. Amateur 3, Sbire 4, Antagoniste 6, Pro 8, Élite 9, Terreur 12.',
+  'Quand un contact entre en scène, montre son portrait avec l’œil, puis donne-lui une voix. Sa fiche détaillée, sous la grille, te dit ce qu’il veut et ce qu’il cache.',
+  'Chaque contact a aussi une jauge de relation, de −2 (ennemi) à +2 (allié), qui part de 0. Après chaque rencontre, clique sur − ou + selon la façon dont les Agents l’ont traité.',
+  'La jauge donne un bonus ou un malus d’interaction : ajoute sa valeur au score final de tout jet pour convaincre, négocier, obtenir une information ou un service auprès de ce contact. À +2, un Agent gagne 2 points ; à −2, il en perd 2.',
+  'Sers-toi aussi de la jauge pour jouer le contact : à −1, il ment ou monte ses prix ; à +2, il rend service sans qu’on le lui demande, et prend des risques pour eux.'],
+ puissances:['Voici les factions qui pèsent sur Tacoma : corporations, syndicats, gangs. Chacune a une jauge de relation avec les Agents, de −2 à +2.',
+  'À −2, la faction est ennemie ; à 0, elle est neutre ; à +2, c’est une alliée. Entre les deux : Méfiante (−1), Bienveillante (+1).',
+  'Bonus ou malus d’interaction : ajoute la valeur de la jauge au score final de tout jet pour traiter avec un membre de cette faction (négocier, convaincre, obtenir une aide). Il s’ajoute à celui du contact : un contact Allié (+2) dans une faction Méfiante (−1) donne +1.',
+  'Après chaque scène, demande-toi : les Agents ont-ils aidé, gêné ou trahi cette faction ? Clique sur − ou + pour déplacer la jauge d’un cran. Un seul cran par scène, sauf coup d’éclat.',
+  'À −2, la faction passe à l’action contre eux au run suivant : une descente, un contrat sur leur tête. À +2, elle leur ouvre une porte : un équipement, une information, une protection.',
+  'Tu peux montrer une faction aux Agents avec l’œil : ils ne verront que ce qui est public.']
+};
+const ICONES={oeil:`<span class="ico oeil">${OEIL}</span>`,oeil1:`<span class="ico oeil choix">${OEIL}</span>`,oeil2:`<span class="ico oeil montre">${OEIL}</span>`,
+ liberer:'<span class="ico mbtn">Libérer</span>',connexion:'<span class="ico mbtn">Connexion aux Agents</span>',qr:'<span class="ico mbtn">QR</span>',retirer:'<span class="ico mbtn">Retirer</span>',
+ runs:'<span class="ico mbtn">Opérations</span>',eve:'<span class="ico mbadge">● EVE</span>'};
+const icones=h=>h.replace(/\[(oeil1|oeil2|oeil|liberer|connexion|qr|retirer|runs|eve)\]/g,(m,k)=>ICONES[k]);
+const etapes=L=>`<ol class="pas">${L.map(x=>`<li>${icones(t(x))}</li>`).join('')}</ol>`;
+function ouvrirEve(k){
+ const E=EVEDATA[k]||{},sc=M&&M.scenes[k];
+ const titres={runs:'Les chapitres',ouverture:'Le dernier jour de votre vie',equipe:'L’équipe',sprawl:'Le sprawl',visages:'Les contacts',puissances:'Les factions',planque:'Les planques',carnet:'Le datalog',images:'La banque d’images',chang:'Le centre de supervision'};
+ const titre=sc?(k==='prologue'?'Prologue':k==='epilogue'?'Épilogue':'Scène '+sc.num)+' · '+sc.titre:(titres[k]||'');
+ const cons=[...(E.conseils||[])];if(sc)(sc.conseils||[]).forEach(c=>cons.push(...c));
+ const D=sc?decouper(sc.dev):{regles:[],lore:[]};const sect=L=>L.map(x=>(x.titre?`<p class="kick" style="margin-top:12px">${t(x.titre)}</p>`:'')+paras(x.texte)).join('');
+ let appro=paras(E.approfondir||[])+sect(D.lore);if(sc)(sc.lore||[]).forEach(l=>appro+=`<p class="kick" style="margin-top:12px">${t(l.titre.replace(/^\W+/,''))}</p>${paras(l.texte)}`);
+ const regl=sect(D.regles);
+ const xp=niveau==='expert';
+ const G=GUIDE[k]||(sc?GUIDE.scene:null);
+ const bG=G?`<details${xp?'':' open'}><summary>Mode d’emploi · pas à pas</summary><div>${etapes(G)}</div></details>`:'';
+ const bC=cons.length?`<details${xp?'':' open'}><summary>${sc?'Conseils pour cette scène':k==='ouverture'?'Conseils pour ce récit':'Conseils d’EVE'}</summary><div>${icones(paras(cons))}</div></details>`:'';
+ const bA=appro?`<details${xp?' open':''}><summary>Approfondissements</summary><div>${appro}</div></details>`:'';
+ const bR=regl?`<details${xp?'':' open'}><summary>Règles · aide-mémoire</summary><div>${regl}</div></details>`:'';
+ $('evecorps').innerHTML=`<h2 id="evetitre">${t(titre)}</h2>${(xp?bA+bR+bC+bG:bG+bC+bR+bA)||'<p class="vide">EVE n’a rien à ajouter ici.</p>'}${E.murmure?`<p class="murmure">${t(E.murmure)}</p>`:''}`;
+ const d=$('evebox');try{d.showModal();}catch(e){d.setAttribute('open','');}
+ setTimeout(()=>$('evefermer').focus(),0);
+}
+$('evefermer').onclick=()=>$('evebox').close();
+$('evebox').addEventListener('click',e=>{if(e.target===$('evebox'))$('evebox').close();});
+// ---------- PARCOURS PAS À PAS · première partie (Session 1) ----------
+// Le MJ avance d'étape en étape ; chaque étape dit quoi faire et offre les boutons utiles. L'écran des Agents suit (bandeau d'étape).
+let pasN=0;try{pasN=+localStorage.getItem('eve-pas')||0;}catch(e){}
+let parcoursXp=false; // MJ expérimenté : parcours replié par défaut
+let parcoursVu=true;try{parcoursVu=localStorage.getItem('eve-parcours')!=='non';}catch(e){}
+const joues=()=>(etat&&Array.isArray(etat.joues))?etat.joues:[];
+function etapesParcours(){
+ if(!M)return [];
+ const S1=(M.chapitre.sessions[0]||{scenes:[]}).scenes, O=M.chapitre.ouverture, parties=O.parties||(PROLOGUE&&PROLOGUE.parties)||[];
+ const L=[];
+ L.push({id:'prep',titre:'Avant la partie',faire:['Ouvrez la fenêtre des Agents et faites-la glisser sur le vidéoprojecteur.','Lancez la musique d’ambiance « Parasite Eve » pendant que les joueurs s’installent.'],actions:[['connex','Connexion aux Agents','écran du vidéoprojecteur']]});
+ L.push({id:'accueil',titre:'Accueil des joueurs',faire:['Projetez l’accueil : les joueurs scannent le QR téléphones pour suivre la partie sur leur téléphone.','Montrez ce QR depuis le bouton du haut si besoin.'],actions:[['accueil','Projeter l’accueil','écran des Agents'],['qrtel','QR téléphones','à scanner']]});
+ L.push({id:'choix',titre:'Choix des Agents',faire:['Projetez les six Agents : chacun lit les dossiers publics et choisit le sien.','Cochez ci-dessous les Agents choisis. Les autres seront blessés pendant la fuite (le récit d’ouverture le dit).'],actions:[['choix','Projeter les six Agents','dossiers publics']],agents:true});
+ L.push({id:'qr',titre:'Les QR personnels',faire:['Chaque joueur scanne SON QR personnel sur votre écran, pas au vidéoprojecteur : il ouvre sa fiche et son secret.','Les fiches imprimées A4 portent le même QR, si vous les avez.'],qr:true});
+ parties.forEach((p,i)=>L.push({id:'ouv'+i,titre:'Récit d’ouverture · '+p.titre,faire:['Lisez ce passage à voix haute, lumière baissée. Chaque Agent choisi a son moment.',...(p.encart?['Encart : lisez la ligne de chaque Agent que personne n’a choisi.']:[])],actions:[['lecture:ch1-ouverture-'+(i+1),'Projeter le texte','pendant votre lecture']],encart:p.encart||null,partie:i}));
+ S1.filter(id=>id!=='ouverture'&&M.scenes[id]).forEach(id=>{const s=M.scenes[id],j=s.jet,nom=id==='prologue'?'Prologue':'Scène '+s.num;
+  const ac=[];
+  if(s.images.length)ac.push(['image:'+s.images[0],'Projeter l’image',imgTitre(s.images[0])]);
+  if(s.alire.length)ac.push([`lecture:${id}-0`,'Projeter le texte','« Connexion aux Agents »']);
+  if(s.eve&&s.eve.length)ac.push([`eve:${id}`,'Message d’EVE','si les Agents hésitent']);
+  if(s.transmissions.length)ac.push([`transmission:${id}-0`,'Transmission','en fin de scène']);
+  const faire=['Projetez l’image, puis lisez le texte à voix haute.','Laissez les joueurs agir : le déroulé complet est sous ce guide (bouton « Ouvrir la scène »).'];
+  if(j)faire.push(`Jet suggéré : ${j.competence}, seuil ${j.seuil}${j.assets&&j.assets.length?' · '+j.assets.map(a=>{const x=equipe.find(e=>e.id===a);return x?prenom(x):a;}).join(', sinon '):''}.`);
+  (s.secrets||[]).forEach(x=>{const ag=equipe.find(e=>prenom(e).toLowerCase()===x.agent.toLowerCase());const J=joues();faire.push(J.length&&ag&&!J.includes(ag.id)?`Secret de ${x.agent} : ${x.agent} n’est pas joué(e), passez.`:`Secret à effleurer : ${x.agent} (encadré dans la scène).`);});
+  if(s.transmissions.length)faire.push('En fin de scène, projetez la transmission : c’est pour les joueurs, pas pour les Agents.');
+  L.push({id,titre:nom+' · '+s.titre,faire,actions:ac,scene:id});});
+ L.push({id:'fin',titre:'Fin de la session 1',faire:['Projetez l’écran de fin, puis lancez « Obey » pour le générique.','Notez les relations qui ont bougé (onglet Contacts) : elles se retrouvent à la session 2.'],actions:[['fin','Projeter la fin de session','écran des Agents']]});
+ return L;
+}
+function itemPas(id){
+ if(id==='accueil')return {ref:'pas:accueil',type:'pas',titre:'Parasite EVE',sous:'Chapitre I · Les fantômes de Tacoma',texte:['Bienvenue, Agents.','Scannez le QR du meneur avec l’appareil photo de votre téléphone : vous suivrez la partie et relirez le Datalog à tout moment.']};
+ if(id==='choix')return {ref:'pas:choix',type:'choix',titre:'Choisissez votre Agent',sous:'Six dossiers EVO · un par joueur',pris:joues()};
+ if(id==='fin')return {ref:'pas:fin',type:'pas',titre:'Fin de la session 1',sous:'L’Évasion',texte:['Vous avez quitté les Docks. Vous êtes vivants.','EVE veille. À la prochaine session.']};
+ return null;
+}
+function parcoursHTML(){
+ const L=etapesParcours();if(!L.length)return '';
+ if(niveau==='expert'?!parcoursXp:!parcoursVu)return `<div class="ligne" style="margin:0 0 12px"><button class="btn" data-pasvoir="1">Parcours pas à pas<small>première partie, étape ${pasN+1}/${L.length}</small></button></div>`;
+ pasN=Math.max(0,Math.min(pasN,L.length-1));const e=L[pasN];
+ const enc=e.encart?(()=>{const J=joues();if(!J.length)return '<p class="aide">Cochez d’abord les Agents choisis (étape « Choix des Agents »).</p>';
+   const abs=equipe.filter(a=>!J.includes(a.id));if(!abs.length)return '<p class="aide">Tous les Agents sont joués : rien à lire dans l’encart.</p>';
+   const lignes=e.encart.texte.filter(x=>abs.some(a=>x.startsWith(prenom(a))));return `<div class="blk mj" style="margin:8px 0 0"><h3>À lire pour ${abs.map(a=>t(prenom(a))).join(', ')}</h3>${paras(lignes.length?lignes:e.encart.texte)}</div>`;})():'';
+ const ag=e.agents?`<div class="pasag">${equipe.map(a=>`<button class="btn${joues().includes(a.id)?' on':''}" data-joue="${esc(a.id)}" aria-pressed="${joues().includes(a.id)}">${joues().includes(a.id)?'✓ ':''}${t(prenom(a))}<small>${t((a.sous||'').split(' · ').slice(0,2).join(' · '))}</small><small style="opacity:.75">${joues().includes(a.id)?'choisi':'libre'}</small></button>`).join('')}</div>`:'';
+ const qr=e.qr?`<div class="grid2" style="margin-top:8px">${equipe.filter(a=>joues().includes(a.id)).map(a=>`<div>${qrBox(a.id)}</div>`).join('')||'<p class="aide">Aucun Agent coché pour l’instant.</p>'}</div>`:'';
+ const ac=(e.actions||[]).map(([k,lab,sous])=>`<button class="btn${(etat.montre&&(etat.montre.ref===k||etat.montre.ref==='pas:'+k))?' on':''}" data-pasact="${esc(k)}">${t(lab)}<small>${t(sous)}</small></button>`).join('')+(e.scene?`<button class="btn" data-scene="${esc(e.scene)}" data-pasouvre="1">Ouvrir la scène<small>déroulé complet</small></button>`:'');
+ return `<div class="blk parcours"><div class="pashead"><span class="kick">PREMIÈRE PARTIE · PAS À PAS · ÉTAPE ${pasN+1}/${L.length}</span><button class="lienmini" data-pasvoir="0">masquer</button></div>
+ <div class="pasbarre">${L.map((x,i)=>`<button class="${i===pasN?'on':i<pasN?'fait':''}" data-pasn="${i}" title="${t(x.titre)}" aria-label="Étape ${i+1} : ${t(x.titre)}"></button>`).join('')}</div>
+ <h3 style="margin:8px 0 6px">${t(e.titre)}</h3><ol class="pas">${e.faire.map(x=>`<li>${t(x)}</li>`).join('')}</ol>${ag}${qr}${enc}
+ <div class="ligne" style="margin-top:10px">${ac}</div>
+ <div class="ligne pasnav"><button class="btn" data-pasn="${pasN-1}" ${pasN?'':'disabled'}>‹ Étape précédente<small>${pasN?t(L[pasN-1].titre):'début du parcours'}</small></button><button class="btn on" data-pasn="${pasN+1}" ${pasN<L.length-1?'':'disabled'}>Étape suivante ›<small>${pasN<L.length-1?t(L[pasN+1].titre):''}</small></button></div></div>`;
+}
+async function allerPas(n){const L=etapesParcours();pasN=Math.max(0,Math.min(n,L.length-1));try{localStorage.setItem('eve-pas',pasN);}catch(e){}
+ const e=L[pasN];if(e.scene){sceneCourante=e.scene;}else if(/^ouv/.test(e.id)){sceneCourante='ouverture';}
+ vueEve();try{await db.doc('public/etat').update({pas:{n:pasN+1,total:L.length,titre:e.titre}});}catch(x){}}
+async function actionPas(k){
+ if(k==='connex'){$('bconnex').click();return;}
+ if(k==='qrtel'){$('bqr').click();return;}
+ const p=itemPas(k);if(p){if(etat.montre&&etat.montre.ref===p.ref){await refermer();}else await montrer(p);return;}
+ let it=items.get(k);
+ if(!it&&k.startsWith('image:'))it=itemImage(k.slice(6));
+ if(!it){vueEve();it=items.get(k);}
+ if(!it){alerte('Élément introuvable : ouvrez la scène.');return;}
+ if(etat.montre&&etat.montre.ref===it.ref)await refermer();else await montrer(it);
+}
+async function basculerJoue(id){const J=joues().slice();const i=J.indexOf(id);if(i<0)J.push(id);else J.splice(i,1);etat.joues=J;vueEve();
+ try{await db.doc('public/etat').update({joues:J});if(etat.montre&&etat.montre.ref==='pas:choix')await montrer(itemPas('choix'));}catch(e){alerte('Écriture refusée ('+(e.code||e)+')');}}
+// écran des Agents : grille du choix des Agents
+function rendreChoix(it){const P=it.pris||[];
+ return `<div class="panneau" style="padding:14px"><div class="kick">${t(it.sous||'')}</div><h2>${t(it.titre)}</h2><div class="choixag">${equipe.map(a=>`<div class="cag${P.includes(a.id)?' pris':''}"><img src="${esc(a.image)}" alt=""><div><b>${t(a.nom)}</b><span>${t(a.tags||'')}</span>${P.includes(a.id)?'<i>CHOISI</i>':''}</div></div>`).join('')}</div></div>`;}
+function rendrePas(it){return `<div class="panneau lecture fiche accueil"><div class="kick">${t(it.sous||'')}</div><h2 class="brandbig">${it.titre==='Parasite EVE'?'PARASITE<b>//</b>EVE':t(it.titre)}</h2>${paras(it.texte||[])}</div>`;}
+
+function ongletRuns(){
+ const C=M.chapitre;
+ const nomSc=id=>id==='ouverture'?'Ouverture':id==='prologue'?'Prologue':id==='epilogue'?'Épilogue':'Scène '+M.scenes[id].num;
+ let h=`<div class="kick">CHAPITRE ${t(C.numero)}</div><h1 style="font-size:34px;text-transform:uppercase;margin:2px 0 12px"><span class="surligne">${t(C.titre)}</span></h1>${eveBtn('runs')}
+ ${parcoursHTML()}<details><summary>Résumé et livre du MJ</summary><div>${paras(C.synopsis)}<p>${C.pdf?`<a href="${esc(C.pdf)}" target="_blank" rel="noopener">Ouvrir le chapitre complet (PDF) ↗</a>`:'PDF du chapitre&nbsp;: bientôt disponible.'}</p></div></details>${repartitionHTML()}${materielHTML()}`;
+ h+=C.sessions.map(s=>`<div class="sess">${t(s.titre)}</div><div class="scenes">${s.scenes.map(id=>`<button class="btn ${id===sceneCourante?'on':''}" data-scene="${id}">${nomSc(id)}<small>${t(id==='ouverture'?C.ouverture.titre:M.scenes[id].titre)}</small></button>`).join('')}</div>`).join('');
+ return h+(sceneCourante==='ouverture'?vueOuverture():vueScene(M.scenes[sceneCourante]));
+}
+function vignettes(keys){return `<div class="vignettes">${keys.map(k=>{const it=itemImage(k);return `<div class="vig${/^visages\//.test(k)||(M.images[k]||{}).casier==='visages'?' portrait':''}"><div class="vimg"><img src="${esc(it.image)}" alt="${t(it.titre)}" loading="lazy">${oeil(it)}</div><small>${t(it.titre)}</small><button class="legbtn${M.images[k]&&M.images[k].legende?' ok':''}" data-leg="image:${esc(k)}" title="${t((M.images[k]||{}).legende||'Ajouter une légende publique')}">${(M.images[k]||{}).legende?'✎ légende':'+ légende'}</button></div>`;}).join('')}</div>`;}
+function vueOuverture(){
+ const O=M.chapitre.ouverture;
+ let h=`<h2 style="font-size:28px;text-transform:uppercase;margin:6px 0 12px">${t(O.titre)}</h2>${eveBtn('ouverture')}
+ <div class="blk">${vignettes(O.images)}</div>`;
+ const parties=O.parties||(PROLOGUE&&PROLOGUE.parties);
+ if(!parties&&!O.texte)return h+`<div class="blk"><p class="kick">Chargement du récit d’ouverture…</p></div>`;
+ if(!parties){const it={ref:'lecture:ch1-ouverture',type:'lecture',titre:O.titre,sous:'Récit d’ouverture',texte:O.texte};
+  return h+`<div class="blk lirebox"><h3>Connexion aux Agents${oeil(it)}</h3>${paras(O.texte)}</div>`;}
+ if(O.note&&O.note.length)h+=`<div class="blk mj"><h3>EVE à Johnson · invisible aux Agents</h3>${paras(O.note)}</div>`;
+ parties.forEach((p,i)=>{const it={ref:`lecture:ch1-ouverture-${i+1}`,type:'lecture',titre:p.titre,sous:O.titre,texte:p.texte,diapo:true,imgs:novImgs(i,p.texte),defimg:O.images&&O.images[0]?imgUrl(O.images[0]):''};
+  const S=novSlides(p.texte),montre=etat.montre&&etat.montre.ref===it.ref,pg=montre?Math.min(etat.montre.page||0,S.length-1):0;
+  h+=`<div class="blk lirebox"><h3>Connexion aux Agents · ${t(p.titre)}${oeil(it)}</h3>${montre?`<div class="novctl" style="margin:0 0 12px"><div class="ligne"><button class="btn" data-novpage="${pg-1}" ${pg<=0?'disabled':''}>‹ Précédent<small>paragraphe</small></button><span class="novn" role="status">${pg+1} / ${S.length}</span><button class="btn" data-novpage="${pg+1}" ${pg>=S.length-1?'disabled':''}>Suivant ›<small>paragraphe</small></button></div><p class="aide">Le vidéoprojecteur affiche un paragraphe à la fois, avec son image. Les joueurs peuvent aussi faire glisser le texte sur leur téléphone ; ces boutons ramènent tous les écrans au paragraphe choisi.</p></div>`:''}${paras(p.texte)}</div>`;
+  const nb=S.filter(x=>M.images[novKey(i,x.i)]).length;
+  h+=`<details class="casier novimgs"><summary>Images de la novela · ${t(p.titre)} <span class="nb">${nb}/${S.length}</span></summary><p class="aide" style="margin:8px 0 0">Une image par paragraphe, au format 16:9. Un paragraphe sans image reprend celle du précédent. « Copier le prompt » prépare la demande pour votre générateur d’images.</p><div class="novgrid">`+
+   S.map((x,k)=>{const im=M.images[novKey(i,x.i)];return `<div class="novrow"><div class="novth">${im?`<img src="${esc(im.url)}" alt="Image du paragraphe ${k+1}">`:'<span aria-hidden="true">—</span>'}</div><div class="novtx"><b>§ ${k+1}</b>${t(x.x.slice(0,140))}${x.x.length>140?'…':''}</div><div class="novact"><label class="btn">${im?'Remplacer':'Téléverser'}<small>image ${k+1}</small><input type="file" accept="image/*" data-novela="${novKey(i,x.i)}" data-novtitre="${esc(p.titre+' · § '+(k+1))}" style="position:absolute;opacity:0;width:1px;height:1px"></label><button class="btn" data-novprompt="${i}:${x.i}">Copier le prompt<small>générateur d’images</small></button></div></div>`;}).join('')+`</div></details>`;
+  if(p.encart)h+=`<div class="blk mj"><h3>EVE à Johnson · ${t(p.encart.titre)}</h3>${paras(p.encart.texte)}</div>`;});
+ return h;
+}
+function vueScene(s){
+ let h=`<div class="kick">${t(s.lieu)}</div><h2 style="font-size:30px;text-transform:uppercase;margin:4px 0 6px">${t(s.titre)}</h2>${eveBtn(s.id)}`;
+ if(s.infos.length)h+=`<div class="blk mj"><h3>EVE à Johnson · invisible aux Agents</h3>${paras(s.infos)}</div>`;
+ if(s.images.length)h+=`<div class="blk"><h3>Images</h3>${vignettes(s.images)}</div>`;
+ s.alire.forEach((a,i)=>{const it={ref:`lecture:${s.id}-${i}`,type:'lecture',titre:a.titre||s.titre,sous:s.lieu.replace(/^Lieu\s*:\s*/,''),texte:a.texte,image:s.images[0]?imgUrl(s.images[0]):''};
+  h+=`<div class="blk lirebox"><h3>Connexion aux Agents${a.titre?' · '+t(a.titre):''}${oeil(it)}</h3>${paras(a.texte)}</div>`;});
+ if(s.lieux.length||s.visages.length){
+  h+=`<div class="blk"><h3>Lieux et contacts</h3><div class="grid2">`+
+   s.lieux.map(id=>{const l=M.lieux[id];return `<div class="vis"><img src="${esc(l.image)}" alt=""><div><b>${t(l.nom)}</b><span>${t(l.zone)}</span></div>${oeil(itemLieu(id))}</div>`;}).join('')+
+   s.visages.filter(id=>M.visages[id]).map(id=>{const v=M.visages[id];return `<div class="vis">${v.image?`<img src="${esc(v.image)}" alt="">`:'<div class="ph">à venir</div>'}<div><b>${t(v.nom)}</b><span>${v.meta?t(v.meta)+' · ':''}${t(v.role)}${v.niveau?` · Niveau ${v.niveau}`:''}</span></div>${oeil(itemVisage(id))}</div>`;}).join('')+`</div></div>`;}
+ if(s.jet)h+=jetHTML(s);
+ else if(s.tests&&s.tests.length)h+=`<div class="blk"><h3>Jets · ${anarchy()?'Anarchy 2.0':sr5()?'Shadowrun 5':sr6()?'Shadowrun 6':'Protocole EVE'}</h3><table class="jets"><thead><tr><th>Compétence</th><th>${anarchy()?'Succès':sr5()?'Seuil SR5':sr6()?'Seuil SR6':'Seuil'}</th><th>Situation</th></tr></thead><tbody>${s.tests.map(x=>`<tr><td>${t(anarchy()?(CMAP[x.competence]||x.competence):sr5()?((C5[x.competence]||[x.competence])[0]):sr6()?((C6[x.competence]||[x.competence])[0]):x.competence)}</td><td class="s">${anarchy()?(SUC[x.seuil]||x.seuil):(sr5()||sr6())?(SEUIL5[x.seuil]||x.seuil):x.seuil}</td><td>${t(convSeuil(x.contexte.length>220?x.contexte.slice(0,220)+'…':x.contexte))}</td></tr>`).join('')}</tbody></table></div>`;
+ h+=relHTML(s);
+ if(s.eve&&s.eve.length){const it={ref:`eve:${s.id}`,type:'lecture',titre:'Message d’EVE',sous:'Commlink jetable · canal chiffré',texte:[...s.eve,'— EVE']};
+  h+=`<div class="blk evemsg"><h3>EVE aux Agents · message sur le commlink${oeil(it)}</h3>${paras(s.eve)}<p class="aide" style="margin:6px 0 0">À montrer quand les Agents hésitent ou arrivent quelque part&nbsp;: EVE a tout préparé, c’est rassurant, pas inquiétant.</p></div>`;}
+ (s.secrets||[]).forEach(x=>h+=`<div class="blk mj"><h3>🔒 Secret effleuré · ${t(x.agent)}</h3>${paras(x.texte)}<p class="aide" style="margin:6px 0 0">${t(x.note||'')}</p></div>`);
+ h+=materielHTML(s.id);
+ s.transmissions.forEach((tr,i)=>{const it={ref:`transmission:${s.id}-${i}`,type:'transmission',titre:tr.titre,sous:'Transmission interceptée',lignes:tr.lignes};
+  h+=`<div class="blk"><h3>${t(tr.titre)}${oeil(it)}</h3>${tr.url?lienPlus(tr.url,'▶','Lancer la transmission animée','Plein écran, à projeter pour la table'):''}<details><summary>Lire la transmission</summary><div>${rendreTerminal(it)}</div></details></div>`;});
+ if(s.liens.length)h+=`<div class="blk"><h3>Outils de la scène</h3>${s.liens.map(l=>lienPlus(l.url,'▶',l.titre,'S’ouvre dans un nouvel onglet')).join('')}</div>`;
+ const xp=niveau==='expert',op=xp?' open':'';
+ const D=decouper(s.dev);
+ if(D.scene.length)h+=`<details${op}><summary>Déroulé de la scène</summary><div>${M.chapitre.pdf?lienPlus(M.chapitre.pdf,'▤','Lire le chapitre complet en PDF','Le livre du MJ, avec tous les détails de la scène'):''}${D.scene.map(x=>(x.titre?`<p class="kick" style="margin-top:12px">${t(x.titre)}</p>`:'')+paras(convT(x.texte))).join('')}</div></details>`;
+ s.pnj.forEach(p=>h+=`<details${op}><summary>${t(p.titre.replace(/^\W+/,''))}</summary><div>${paras(p.texte)}</div></details>`);
+ if(s.conseils.length||s.lore.length||D.regles.length||D.lore.length)h+=`<p class="aide">Conseils, règles et lore de cette scène : bandeau « Transmission d’EVE » sous le titre.</p>`;
+ return h;
+}
+function ongletEquipe(){
+ if(!equipe.length)return '<h1 style="font-size:30px;text-transform:uppercase">Équipe</h1><p class="vide">Aucun agent dans la base.</p>';
+ return `<h1 style="font-size:30px;text-transform:uppercase;margin-bottom:6px">Équipe</h1>${eveBtn('equipe')}<p style="color:var(--dim);margin:0 0 12px">Deux niveaux&nbsp;: le dossier public (portrait, histoire, voix) est visible de toute la table dans l’onglet Équipe des Agents&nbsp;; le QR personnel ouvre, sur le seul téléphone du joueur, une connexion matricielle vers son secret et sa fiche${anarchy()?' Anarchy 2.0':sr5()?' Shadowrun 5':sr6()?' Shadowrun 6':' interactive'}. La loyauté reste ici.</p><div class="blk caisse"><h3>Verser à l’équipe</h3><div class="ligne"><input type="number" id="nyMontant" min="0" step="100" inputmode="numeric" placeholder="Montant" aria-label="Montant en nuyens"><b style="color:var(--acid)">¥</b><select id="nyMode" aria-label="Répartition"><option value="chacun">à chacun</option><option value="partage">à partager entre les ${equipe.length}</option></select><button class="btn on" data-caisse="1">Verser<small>paiement, prime</small></button><button class="btn" data-caisse="-1">Prélever<small>péage, dépense commune</small></button></div><p class="aide" id="nyMsg" style="margin:8px 0 0">Total de l’équipe&nbsp;: ${equipe.reduce((n,a)=>n+((equipeMJ[a.id]||{}).nuyens??500),0).toLocaleString('fr-FR')}&nbsp;¥</p></div>`+equipe.map(a=>{const m=equipeMJ[a.id]||{};
+  const it={ref:'agent:'+a.id,type:'agent',...a};delete it.id;
+  return `<div class="blk" style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px"><img src="${esc(a.image)}" alt="" style="width:120px;height:180px;object-fit:cover"><div><h3>${t(a.nom)}${oeil(it)}</h3><div class="kick">${t(a.sous)}</div><p style="font-size:14px;color:var(--dim);margin:4px 0">${t(a.tags)}</p><div class="ny"><span>NUYENS</span><button class="btn pm" data-ny="${esc(a.id)}" data-d="-100" aria-label="Retirer 100 nuyens à ${t(prenom(a))}">−</button><input type="number" step="50" inputmode="numeric" value="${m.nuyens??500}" data-nyv="${esc(a.id)}" aria-label="Nuyens de ${t(prenom(a))}"><b>¥</b><button class="btn pm" data-ny="${esc(a.id)}" data-d="100" aria-label="Ajouter 100 nuyens à ${t(prenom(a))}">+</button></div>${m.loyaute?`<div class="rt" style="margin-top:6px">LOYAUTÉ EVO · ${m.loyaute}/10</div><div class="loy">${Array.from({length:10},(_,i)=>`<i class="${i<m.loyaute?'f':''}"></i>`).join('')}</div>`:''}${m.secret?`<div class="blk mj" style="margin:6px 0 0"><h3>Secret · pour le joueur seul</h3><p>${t(m.secret)}</p></div>`:''}${qrBox(a.id)}${anarchy()?lienPlus('./anarchy-'+a.id+'.html#mj','▤','Fiche Anarchy 2.0','La fiche A4 que voit le joueur, sans son secret'):sr5()?lienPlus('./sr5-'+a.id+'.html#mj','▤','Fiche Shadowrun 5','La fiche A4 que voit le joueur, sans son secret'):sr6()?lienPlus('./sr6-'+a.id+'.html#mj','▤','Fiche Shadowrun 6','La fiche A4 que voit le joueur, sans son secret'):''}<details style="margin-top:8px"><summary>Fiche complète${anarchy()||sr5()||sr6()?' (Protocole EVE)':''}</summary><div>${paras(a.hist)}<p><b>Voix</b>&nbsp;: ${t(a.voix)}</p><p style="font-style:italic">«&nbsp;${t(a.cit)}&nbsp;»</p>${statsHTML(a)}<p><b>Chrome</b>&nbsp;: ${t(a.chrome)}<br><b>Atout suggéré</b>&nbsp;: ${t(a.atout)}</p></div></details></div></div>`;}).join('');
+}
+function ongletSprawl(){
+ const pts=Object.entries(M.lieux).filter(([,l])=>l.x!=null).map(([id,l])=>{reg(itemLieu(id));return {ref:'lieu:'+id,titre:l.nom,x:l.x,y:l.y,...LAB(l),q:l.type==='quartier',connu:connu('lieu:'+id)};});
+ return `<h1 style="font-size:30px;text-transform:uppercase;margin-bottom:12px">Sprawl</h1>${eveBtn('sprawl')}
+ <div class="blk"><h3>Carte holographique${deplacer?'':oeil(itemCarte())}<button class="btn${deplacer?' on':''}" data-depl style="margin-left:auto;font-size:13px">${deplacer?'Terminer':'Déplacer les lieux'}<small>${deplacer?'positions enregistrées':'mode édition de la carte'}</small></button></h3>${deplacer?carteHTML(Object.entries(M.lieux).filter(([,l])=>l.x!=null).map(([id,l])=>({ref:'lieu:'+id,titre:l.nom,x:l.x,y:l.y,...LAB(l),q:l.type==='quartier',connu:connu('lieu:'+id)})),'edit')+(()=>{const np=Object.entries(M.lieux).filter(([,l])=>l.x==null);return np.length?`<div class="aplacer"><span>Lieux pas encore sur la carte&nbsp;:</span>${np.map(([id,l])=>`<button class="btn${aPlacer===id?' on':''}" data-placer="${esc(id)}">${t(l.nom)}</button>`).join('')}</div>`:'';})()+`<p class="aide">Mode édition&nbsp;: faites glisser un point pour le déplacer. Faites glisser son nom pour l’écarter&nbsp;: un trait néon le relie alors au point, et un double-clic sur le nom le recolle. Tout est enregistré dès que vous lâchez. Pour un lieu absent de la carte, cliquez son nom ci-dessus, puis l’endroit voulu sur la carte. Rien n’est montré aux Agents pendant l’édition&nbsp;; si la carte est déjà projetée, remontrez-la pour mettre à jour les points.</p>`:`${carteHTML(pts,'eve')}${ficheLieuHTML()}<p class="aide">Cliquez un point pour ouvrir sa fiche sous la carte, puis encore pour le montrer, comme avec l’œil. En pointillés : lieux encore inconnus des Agents. L’œil du titre montre la carte avec les seuls lieux connus. Un lieu mal placé&nbsp;? Bouton «&nbsp;Déplacer les lieux&nbsp;».</p>`}</div><div class="ligne" style="margin:0 0 10px"><button class="btn" data-lieunouveau="lieu">+ Ajouter un lieu<small>visuel et description</small></button><button class="btn" data-lieunouveau="quartier">+ Ajouter un quartier<small>Downtown, Fife, Port…</small></button></div>${editLieu==='nouveau'?ficheLieuHTML():''}<div class="grid2">`+Object.entries(M.lieux).sort(([,a],[,b])=>(a.type==='quartier')-(b.type==='quartier')).map(([id,l])=>`<div class="vis paysage${l.type==='quartier'?' quartier':''}" data-lieu="${esc(id)}" style="cursor:pointer">${l.image?`<img src="${esc(l.image)}" alt="">`:'<div class="ph">visuel<br>à venir</div>'}<div><b>${t(l.nom)}</b><span>${l.type==='quartier'?'Quartier · ':''}${t(l.zone||'')}${l.x==null?' · pas encore sur la carte':''}${connu('lieu:'+id)?' · connu':''}</span></div>${oeil(itemLieu(id))}</div>`).join('')+`</div>`+planquesHTML();
+}
+const connu=ref=>carnet.some(c=>c.ref===ref);
+// ---------- fiche d’un lieu, sous la carte ----------
+let editLieu=null; // id du lieu en cours de modification, ou 'nouveau'
+let nouveauType='lieu';
+const parasTexte=v=>(Array.isArray(v)?v:v?[v]:[]);
+function ficheLieuHTML(){
+ const nv=editLieu==='nouveau';const id=nv?null:(choix&&choix.startsWith('lieu:')?choix.slice(5):null);
+ if(!nv&&!id)return '';const l=nv?{nom:'',zone:'',public:[],lore:[],type:nouveauType}:M.lieux[id];if(!l)return '';
+ const ed=nv||editLieu===id;const ref='lieu:'+id;
+ const img=l.image?`<img src="${esc(l.image)}" alt="">`:'<div class="ph">Visuel à venir</div>';
+ const tele=`<label class="btn petit"><input type="file" accept="image/*" data-imglieu="${esc(id||'')}" style="position:absolute;opacity:0;width:1px;height:1px">${l.image?'Changer le visuel':'Téléverser un visuel'}</label>`;
+ if(ed)return `<div class="blk fichelieu edit" id="fichelieu"><h3>${nv?(l.type==='quartier'?'Nouveau quartier':'Nouveau lieu'):'Modifier · '+t(l.nom)}</h3>
+  <label>Nom<input id="fl_nom" value="${esc(l.nom)}" placeholder="${l.type==='quartier'?'Old Tacoma (Downtown)':'Le Soy-Joy'}"></label>
+  <label>Zone, sous-titre<input id="fl_zone" value="${esc(l.zone||'')}" placeholder="Centre historique de Tacoma"></label>
+  <label>Type<select id="fl_type"><option value="lieu"${l.type!=='quartier'?' selected':''}>Lieu</option><option value="quartier"${l.type==='quartier'?' selected':''}>Quartier</option></select></label>
+  <label>Connexion aux Agents <small>(montré avec l’œil ; un paragraphe par ligne vide)</small><textarea id="fl_public" rows="5">${esc(parasTexte(l.public).join('\n\n'))}</textarea></label>
+  <label>Pour le MJ · lore et place dans la campagne<textarea id="fl_lore" rows="6">${esc(parasTexte(l.lore).join('\n\n'))}</textarea></label>
+  <div class="ligne"><button class="btn on" data-lieusave="${esc(id||'nouveau')}">Enregistrer${nv?'<small>puis placez-le sur la carte</small>':''}</button><button class="btn" data-lieuannule="1">Annuler</button>${!nv&&l.perso?`<button class="btn" data-lieusuppr="${esc(id)}" style="margin-left:auto">Supprimer</button>`:''}</div></div>`;
+ return `<div class="blk fichelieu" id="fichelieu"><div class="flimg">${img}${tele}</div><div class="fltxt"><div class="kick">${l.type==='quartier'?'Quartier':'Lieu'}${l.zone?' · '+t(l.zone):''}</div><h2>${t(l.nom)}</h2>
+  ${parasTexte(l.public).length?`<p class="fltit">Connexion aux Agents</p>${paras(parasTexte(l.public))}`:''}
+  ${parasTexte(l.lore).length?`<p class="fltit">Pour le MJ</p>${paras(parasTexte(l.lore))}`:'<p class="aide">Pas encore de description pour le MJ&nbsp;: bouton «&nbsp;Modifier&nbsp;».</p>'}
+  <div class="ligne" style="margin-top:10px">${l.x!=null?`<button class="btn on" data-oeil="${esc(ref)}">${etat.montre&&etat.montre.ref===ref?'Retirer de l’écran':'Montrer aux Agents'}<small>${connu(ref)?'déjà connu':'le rend connu'}</small></button>`:`<button class="btn on" data-placerlieu="${esc(id)}">Placer sur la carte</button>`}<button class="btn" data-lieuedit="${esc(id)}">Modifier<small>textes</small></button><button class="btn" data-lieufermer="1">Fermer</button></div></div></div>`;
+}
+async function televerserLieu(id,f){const l=M.lieux[id];if(!l||!f)return;
+ try{const b=await reduire(f).catch(()=>f);
+  if(STOCKAGE_LOCAL)l.image=await versData(b);
+  else{const as=await claude.use('assets');if(!as)throw new Error('envoi indisponible');const r=await as.upload(b);l.image=r.url;l.imageId=r.id;}
+  vueEve();await sauverLieux(id);}catch(e){alerte('Visuel non envoyé ('+(e.message||e)+')');}}
+// fiche de jeu uniforme (MJ expérimenté seulement)
+function ficheJeu(v){const j=v.jeu,r=v.relation||0;
+ return `<div class="fjeu"><div class="fjl"><b>Niveau</b><span>${t(j.niveau||'—')}</span></div><div class="fjl"><b>Veut</b><span>${t(j.veut)}</span></div><div class="fjl"><b>Cache</b><span>${t(j.cache)}</span></div><div class="fjl"><b>Offre</b><span>${t(j.offre)}</span></div>
+ <div class="fjr">${[-2,-1,0,1,2].map(n=>`<div class="${n===r?'on':''}"><b>${n>0?'+':''}${n}</b><span>${t((j.reac||{})[String(n)]||'')}</span></div>`).join('')}</div></div>`;}
+function ongletVisages(){
+ const titreFiche=x=>/^[A-ZÀ-ÖØ-Ý«»’'\s.\-—]+$/.test(x)&&x.length<60;
+ const nomScene=id=>!id||!M.scenes[id]?'':id==='prologue'?'Prologue':id==='epilogue'?'Épilogue':'Scène '+M.scenes[id].num;
+ return `<h1 style="font-size:30px;text-transform:uppercase;margin-bottom:12px">Contacts</h1>${eveBtn('visages')}<div class="contacts">`+Object.entries(M.visages).map(([id,v])=>{
+  const f=(Array.isArray(v.fiche)?v.fiche:[]).filter((x,i)=>!(i===0&&titreFiche(x)));
+  return `<article class="contact"><div class="ctop">${v.image?`<img src="${esc(v.image)}" alt="">`:'<div class="ph">portrait<br>à venir</div>'}<div class="cid"><b>${t(v.nom)}</b><span class="cmeta">${[v.meta,v.role].filter(Boolean).map(t).join(' · ')}</span><span class="ctags">${v.niveau?`<i>Niveau ${v.niveau}</i>`:''}${nomScene(v.scene)?`<i>${t(nomScene(v.scene))}</i>`:''}${connu('visage:'+id)?'<i class="on">connu des Agents</i>':''}</span></div>${oeil(itemVisage(id))}</div><p class="cleg">${v.legende?`<span>Légende publique&nbsp;: ${t(v.legende)}</span>`:'<span class="vide">Pas de légende publique pour le portrait.</span>'}<button class="legbtn${v.legende?' ok':''}" data-leg="visage:${esc(id)}">${v.legende?'✎ modifier':'+ légende'}</button></p>${jauge('c',id,v,v.nom)}${niveau==='expert'&&v.jeu?ficheJeu(v):''}<details class="cfiche"><summary>Fiche · ${t(v.nom.replace(/\s*«.*?»\s*/g,' ').trim())}</summary><div>${f.length?parasF(f):'<p class="vide">Fiche à venir.</p>'}</div></details></article>`;}).join('')+'</div>';
+}
+const REL={'-2':'Ennemi','-1':'Méfiant','0':'Neutre','1':'Bienveillant','2':'Allié'};
+function jauge(k,id,o,nom){const v=Math.max(-2,Math.min(2,o.relation||0));
+ return `<div class="rel"><div class="rt"><span>RELATION <b class="${v<0?'neg':v>0?'pos':''}">${v>0?'+':''}${v} ${t(REL[v])}</b></span><span>interactions <b class="${v<0?'neg':v>0?'pos':''}">${v>0?'+':v<0?'−':'±'}${Math.abs(v)}</b></span></div>
+ <div class="ligne"><button class="btn pm" data-rel="${k}:${esc(id)}" data-d="-1" aria-label="Dégrader la relation avec ${t(nom)}">−</button>
+ <div class="jg" role="img" aria-label="Relation ${v} sur une échelle de moins 2 à plus 2">${[-2,-1,0,1,2].map(c=>`<i class="${c===0?'z':''}${c<0&&v<=c?' n':''}${c>0&&v>=c?' p':''}${c===0&&v===0?' on':''}"></i>`).join('')}</div>
+ <button class="btn pm" data-rel="${k}:${esc(id)}" data-d="1" aria-label="Améliorer la relation avec ${t(nom)}">+</button></div></div>`;}
+const PRED=[
+ {n:1,titre:'Les Fantômes de Tacoma',p:87.4,pdf:'./livres/Parasite_EVE_Chapitre1_v2.6.pdf',info:'Livre du MJ · v2.6 · 91 pages · PDF'},
+ {n:2,titre:'Roméo doit mourir',p:71.2},
+ {n:3,titre:'L’Artefact de Glow City',p:58.9},
+ {n:4,titre:'La Reine des Profondeurs',p:44.6},
+ {n:5,titre:'Le Réveil du Prophète',p:31.0},
+ {n:6,titre:'La Voix de la Mère',p:19.8}];
+const ROM=['','I','II','III','IV','V','VI','VII'];
+function ongletPrediction(){
+ const pc=v=>v.toFixed(1).replace('.',',')+'\u00a0%';
+ return `<h1 style="font-size:30px;text-transform:uppercase;margin-bottom:12px">Prédiction</h1>${eveBtn('prediction')}
+ <p class="aide" style="max-width:760px">Chaque livre est une trajectoire calculée par EVE&nbsp;: ce qui arrivera aux Agents si personne ne dévie. La probabilité baisse à mesure que l’horizon s’éloigne. Cliquez sur une couverture pour ouvrir le livre du MJ dans un nouvel onglet.</p>
+ <div class="pred">`+PRED.map(c=>{
+  const ok=!!c.pdf, tag=ok?'a':'div';
+  return `<${tag} class="pcard ${ok?'ok':'calc'}" ${ok?`href="${esc(c.pdf)}" target="_blank" rel="noopener" aria-label="Ouvrir le livre du chapitre ${ROM[c.n]}, ${esc(c.titre)} (PDF, nouvel onglet)"`:`aria-label="Chapitre ${ROM[c.n]}, ${esc(c.titre)} : calcul en cours"`}>
+   <img src="./img/couv/ch${c.n}.jpg" alt="Couverture du chapitre ${ROM[c.n]}, ${esc(c.titre)}" loading="lazy">${ok?'<span class="kpgo">OUVRIR ↗</span>':''}
+   <div class="kpmeta"><div class="kpn">Trajectoire ${String(c.n).padStart(2,'0')} · Chapitre ${ROM[c.n]}</div><div class="kpt">${t(c.titre)}</div>
+   <div class="kpbar" role="img" aria-label="Probabilité ${pc(c.p)}"><i style="width:${c.p}%"></i></div>
+   <div class="kpp"><span>${ok?'probabilité':'convergence'}</span><b>${pc(c.p)}</b></div>
+   <div class="kpn" style="margin-top:6px">${ok?t(c.info):'révision du livre attendue'}</div></div></${tag}>`;}).join('')+`</div>`;
+}
+const parasF=a=>paras(a).replace(/<p>((?:[A-ZÀ-Ý][\wÀ-ÿ’'-]*)(?: [\wÀ-ÿ’'-]+){0,2})(\s?:|\.)(\s)/g,'<p><b>$1$2</b>$3');
+function ongletPuissances(){
+ return `<h1 style="font-size:30px;text-transform:uppercase;margin-bottom:12px">Factions</h1>${eveBtn('puissances')}<div class="grid2">`+Object.entries(M.puissances).map(([id,p])=>{
+  const emb=`./img/emblemes/${id}.webp`;const it={ref:'puissance:'+id,type:'puissance',titre:p.nom,sous:'Faction',image:emb,texte:p.public?[p.public]:[]};
+  return `<div class="blk" style="margin:0"><div class="embl"><img class="esocle" src="./img/emblemes/socle.webp" alt="" aria-hidden="true"><img class="eholo" src="./img/emblemes/${id}-holo.webp" data-zoom="${emb}" alt="Emblème holographique de ${t(p.nom)}" onerror="this.closest('.embl').remove()"></div><h3>${t(p.nom)}${oeil(it)}</h3><p style="font-size:14px">${t(p.public||'—')}</p>
+  ${jauge('f',id,p,p.nom)}<details class="cfiche"><summary>Ce que je sais · ${t(p.nom)}</summary><div>${parasTexte(p.lore).length?parasF(parasTexte(p.lore)):'<p class="vide">Je n’ai encore rien à te dire sur eux.</p>'}<button class="legbtn" data-faction="${esc(id)}">✎ modifier le dossier et la présentation</button></div></details></div>`;}).join('')+`</div>`;
+}
+function planquesHTML(){
+ return `<h2 class="sect">Planques de l’équipe</h2><div class="grid2">`+M.planque.map(p=>{const it={ref:'planque:'+p.id,type:'planque',titre:p.nom,sous:'Planque',image:p.image,texte:p.public};
+  return `<div class="blk" style="margin:0"><img src="${esc(p.image)}" alt="" style="width:100%;height:150px;object-fit:cover;display:block;margin-bottom:8px"><h3>${t(p.nom)}${oeil(it)}</h3>${paras(p.public)}${p.lien?lienPlus(p.lien,'⌖','Ouvrir le plan interactif','Pour explorer les lieux pièce par pièce'):''}</div>`;}).join('')+`</div>`;
+}
+function ongletPlanque(){return ongletSprawl();}
+
+const TYPES={lieu:'Lieu',visage:'Contact',lecture:'Récit',transmission:'Transmission',image:'Image',agent:'Agent',carte:'Carte',planque:'Planque'};
+function ongletCarnet(){
+ const L=[...carnet].sort((a,b)=>(b.ts||0)-(a.ts||0));
+ const h=ts=>ts?new Date(ts).toLocaleString('fr-FR',{weekday:'short',hour:'2-digit',minute:'2-digit'}):'';
+ return `<h1 style="font-size:30px;text-transform:uppercase;margin-bottom:6px">Datalog</h1>${eveBtn('carnet')}<p class="aide" style="margin:0 0 12px">Tout ce que les Agents ont vu, du plus récent au plus ancien. Ils peuvent le relire librement sur leur écran.</p>`+
+ (L.length?`<div class="cgrid">${L.map(c=>`<article class="cn"><div class="th${c.type==='visage'||c.type==='agent'?' portrait':''}">${c.image?`<img src="${esc(c.image)}" alt="" loading="lazy">`:`<div class="ph">${t(TYPES[c.type]||'Texte')}</div>`}<span class="badge">${t(TYPES[c.type]||c.type)}</span></div><div class="corps"><b>${t(c.titre)}</b>${c.sous?`<span>${t(c.sous)}</span>`:''}<small>${t(h(c.ts))}</small></div><div class="act">${oeil(reg({...c}))}<button class="btn" data-oublier="${esc(c.ref)}">Retirer<small>du datalog</small></button></div></article>`).join('')}</div>`:'<p class="vide">Rien n’a encore été montré.</p>');
+}
+
+function ongletReglages(){
+ const par={};Object.entries(M.images).forEach(([k,v])=>(par[v.casier]=par[v.casier]||[]).push(k));
+ const NOMS={lieux:'Lieux',visages:'Visages',scenes:'Scènes',cartes:'Cartes et plans',novela:'Novela'};
+ return `<div class="kick">CAMPAGNE</div><h1 style="font-size:34px;text-transform:uppercase;margin:2px 0 12px"><span class="surligne">Réglages</span></h1>${eveBtn('images')}
+ <div id="reglageslot"></div>
+ <h2 style="font-size:24px;text-transform:uppercase;margin:22px 0 4px">Banque d’images</h2><p class="aide" style="margin:0 0 12px">Toutes les images de la campagne, rangées par casier. Chacune peut être montrée à l’œil, même hors scène.</p>`+
+ Object.entries(par).map(([c,ks])=>`<details class="casier" open><summary>${t(NOMS[c]||c)} <span class="nb">${ks.length}</span></summary><div class="banque">${vignettes(ks)}</div></details>`).join('');
+}
+
+
+$('centre').addEventListener('change',e=>{if(e.target.id==='ajimg'&&e.target.files.length)ajouterImages([...e.target.files]);if(e.target.dataset&&e.target.dataset.imglieu&&e.target.files.length)televerserLieu(e.target.dataset.imglieu,e.target.files[0]);});
+// Enregistre seulement les lieux modifiés ici, par-dessus la version de la base : un autre onglet, ou Claude, a pu en changer d'autres.
+async function sauverLieux(...ids){
+ try{let base={};if(!STOCKAGE_LOCAL){const d=await db.doc('mj/lieux').get();base=d.exists?JSON.parse(JSON.stringify(d.data().items||{})):{};}
+  ids.forEach(id=>{if(M.lieux[id])base[id]=M.lieux[id];else delete base[id];});
+  Object.keys(base).forEach(id=>{if(!ids.includes(id))M.lieux[id]=base[id];});Object.keys(M.lieux).forEach(id=>{if(!base[id])delete M.lieux[id];});
+  await db.doc('mj/lieux').set({items:base});if(!glisse)vueEve();}
+ catch(err){alerte('Lieu non enregistré ('+(err.code||err)+')');}publierPositions();}
+// positions des lieux déjà montrés, lues en direct par l'écran des Agents (sinon il garde celles du moment où le lieu a été montré)
+async function publierPositions(){if(!M||!db)return;const items={};Object.entries(M.lieux).forEach(([id,l])=>{if(l.x!=null&&connu('lieu:'+id))items[id]={x:l.x,y:l.y,...LAB(l)};});
+ try{await db.doc('public/positions').set({items});}catch(e){}}
+// Glisser un lieu sur la carte (mode édition du Sprawl)
+$('centre').addEventListener('pointerdown',e=>{
+ const p=e.target.closest('.holo.edit .pt, .holo.edit .lab');if(!p)return;e.preventDefault();
+ const h=p.parentNode,estLab=p.classList.contains('lab'),id=estLab?p.dataset.lab:p.dataset.pt,l=M.lieux[id];if(!l)return;
+ p.setPointerCapture(e.pointerId);p.classList.add('tenu');glisse=true;
+ const ligne=()=>{let ln=h.querySelector(`svg.liens line[data-l="${CSS.escape(id)}"]`);if(!ln){ln=document.createElementNS('http://www.w3.org/2000/svg','line');ln.dataset.l=id;h.querySelector('svg.liens').appendChild(ln);}return ln;};
+ const etiq=h.querySelector(`.lab[data-lab="${CSS.escape(id)}"]`);
+ const pos=ev=>{const r=h.getBoundingClientRect();return [Math.max(0,Math.min(100,(ev.clientX-r.left)/r.width*100)),Math.max(0,Math.min(100,(ev.clientY-r.top)/r.height*100))];};
+ let x=l.x,y=l.y,lx=l.lx,ly=l.ly;
+ const mv=ev=>{const [a,b]=pos(ev);
+  if(estLab){lx=a;ly=b;p.style.left=a+'%';p.style.top=b+'%';p.classList.add('tire');const ln=ligne();ln.setAttribute('x1',x);ln.setAttribute('y1',y);ln.setAttribute('x2',a);ln.setAttribute('y2',b);}
+  else{x=a;y=b;p.style.left=a+'%';p.style.top=b+'%';
+   if(lx!=null){const ln=ligne();ln.setAttribute('x1',a);ln.setAttribute('y1',b);}
+   else if(etiq){etiq.style.left=a+'%';etiq.style.top=Math.min(97,b+4.5)+'%';}}};
+ const up=ev=>{p.removeEventListener('pointermove',mv);p.removeEventListener('pointerup',up);p.removeEventListener('pointercancel',up);p.classList.remove('tenu');
+  mv(ev);if(estLab){l.lx=+lx.toFixed(1);l.ly=+ly.toFixed(1);}else{l.x=+x.toFixed(1);l.y=+y.toFixed(1);}glisse=false;if(aRefaire){aRefaire=false;afficher();}sauverLieux(id);};
+ p.addEventListener('pointermove',mv);p.addEventListener('pointerup',up);p.addEventListener('pointercancel',up);
+});
+// Double-clic sur une étiquette : elle revient sous son point, sans trait.
+$('centre').addEventListener('dblclick',e=>{const b=e.target.closest('.holo.edit .lab');if(!b)return;const l=M.lieux[b.dataset.lab];if(!l||l.lx==null)return;delete l.lx;delete l.ly;vueEve();sauverLieux(b.dataset.lab);});
+// Pendant le glisser, le relâchement produit aussi un clic : il ne fait rien sur un point en édition.
+$('centre').addEventListener('click',async e=>{
+ const ev=e.target.closest('[data-eve]');if(ev){ouvrirEve(ev.dataset.eve);return;}
+ const fc=e.target.closest('[data-faction]');if(fc){editerFaction(fc.dataset.faction);return;}
+ const pn=e.target.closest('[data-pasn]');if(pn){allerPas(+pn.dataset.pasn);return;}
+ const pv=e.target.closest('[data-pasvoir]');if(pv){if(niveau==='expert'){parcoursXp=pv.dataset.pasvoir==='1';vueEve();return;}parcoursVu=pv.dataset.pasvoir==='1';try{localStorage.setItem('eve-parcours',parcoursVu?'oui':'non');}catch(x){}vueEve();return;}
+ const pa=e.target.closest('[data-pasact]');if(pa){actionPas(pa.dataset.pasact);return;}
+ const jo=e.target.closest('[data-joue]');if(jo){basculerJoue(jo.dataset.joue);return;}
+ const lg=e.target.closest('[data-leg]');if(lg){editerLegende(lg.dataset.leg);return;}
+ const lz=e.target.closest('[data-lieu]');if(lz&&!e.target.closest('[data-oeil],.oeil')){choix='lieu:'+lz.dataset.lieu;editLieu=null;vueEve();const f=$('fichelieu');if(f)f.scrollIntoView({behavior:'smooth',block:'center'});return;}
+ if(e.target.closest('[data-lieufermer]')){choix=null;editLieu=null;vueEve();return;}
+ const le=e.target.closest('[data-lieuedit]');if(le){editLieu=le.dataset.lieuedit;vueEve();return;}
+ if(e.target.closest('[data-lieuannule]')){editLieu=null;vueEve();return;}
+ const ln=e.target.closest('[data-lieunouveau]');if(ln){editLieu='nouveau';nouveauType=ln.dataset.lieunouveau;choix=null;vueEve();const f=$('fichelieu');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});$('fl_nom').focus();}return;}
+ const pl=e.target.closest('[data-placerlieu]');if(pl){deplacer=true;aPlacer=pl.dataset.placerlieu;choix=null;vueEve();window.scrollTo({top:0,behavior:'smooth'});return;}
+ const ls=e.target.closest('[data-lieusave]');if(ls){const nom=$('fl_nom').value.trim();if(!nom){$('fl_nom').focus();return;}
+  const decoupe=v=>v.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+  let id=ls.dataset.lieusave;const nv=id==='nouveau';
+  if(nv){id=nom.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'lieu';while(M.lieux[id])id+='-2';M.lieux[id]={image:'',x:null,y:null,perso:true};}
+  Object.assign(M.lieux[id],{nom,zone:$('fl_zone').value.trim(),type:$('fl_type').value,public:decoupe($('fl_public').value),lore:decoupe($('fl_lore').value)});
+  editLieu=null;if(nv){deplacer=true;aPlacer=id;choix=null;}else choix='lieu:'+id;vueEve();await sauverLieux(id);return;}
+ const lsu=e.target.closest('[data-lieusuppr]');if(lsu){if(!confirmer(lsu))return;const sid=lsu.dataset.lieusuppr;delete M.lieux[sid];editLieu=null;choix=null;vueEve();await sauverLieux(sid);return;}
+ const cs=e.target.closest('[data-caisse]');if(cs){const n=Math.round(+$('nyMontant').value||0);if(n<=0){$('nyMsg').textContent='Indiquez un montant.';return;}
+  const part=$('nyMode').value==='partage'?Math.floor(n/equipe.length):n,sg=+cs.dataset.caisse;
+  equipe.forEach(a=>{const m=equipeMJ[a.id]=equipeMJ[a.id]||{};m.nuyens=Math.max(0,(m.nuyens??500)+sg*part);});
+  await sauverNuyens();vueEve();$('nyMsg').textContent=`${sg>0?'Versé':'Prélevé'}\u00a0: ${part.toLocaleString('fr-FR')}\u00a0¥ ${sg>0?'à':'sur'} chacun des ${equipe.length} Agents.`;return;}
+ const ny=e.target.closest('[data-ny]');if(ny){const id=ny.dataset.ny;const m=equipeMJ[id]=equipeMJ[id]||{};m.nuyens=Math.max(0,(m.nuyens??500)+(+ny.dataset.d));const f=document.querySelector(`[data-nyv="${CSS.escape(id)}"]`);if(f)f.value=m.nuyens;sauverNuyens();return;}
+ const et=e.target.closest('[data-etape]');if(et){basculerEtape(et.dataset.etape);return;}
+ if(e.target.closest('[data-qrmaj]')){$('bqr').click();return;}
+ if(aPlacer&&e.target.matches('.holo.edit img')){const r=e.target.getBoundingClientRect();const pid=aPlacer,l=M.lieux[aPlacer];l.x=+((e.clientX-r.left)/r.width*100).toFixed(1);l.y=+((e.clientY-r.top)/r.height*100).toFixed(1);aPlacer=null;vueEve();sauverLieux(pid);return;}
+ const b=e.target.closest('[data-oeil],[data-scene],[data-horl],[data-rel],[data-oublier],[data-install],[data-depl],[data-placer],[data-supimg]');if(!b)return;
+ if(b.dataset.supimg){if(!b.dataset.ok){b.dataset.ok='1';b.textContent='Confirmer';setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent='Retirer';}},4000);return;}retirerImage(b.dataset.supimg);return;}
+ if(b.dataset.depl!==undefined){deplacer=!deplacer;aPlacer=null;choix=null;vueEve();return;}
+ if(b.dataset.placer){aPlacer=aPlacer===b.dataset.placer?null:b.dataset.placer;vueEve();return;}
+ if(b.dataset.rel){const [k,id]=b.dataset.rel.split(':');const src=k==='f'?M.puissances:M.visages;const o=src[id];if(!o)return;o.relation=Math.max(-2,Math.min(2,(o.relation||0)+(+b.dataset.d)));vueEve();
+  await sauverUn(k==='f'?'mj/puissances':'mj/visages',src,id);return;}
+ if(b.dataset.scene){sceneCourante=b.dataset.scene;choix=null;vueEve();return;}
+ if(b.dataset.install!==undefined){installer(b);return;}
+ if(b.dataset.oublier){if(!confirmer(b))return;try{await db.collection('carnet').doc(refId(b.dataset.oublier)).delete();}catch(err){alerte('Suppression refusée');}return;}
+ if(b.dataset.horl){const p=M.puissances[b.dataset.horl];p.horloge=Math.max(0,Math.min(p.max,p.horloge+(+b.dataset.d)));vueEve();
+  await sauverUn('mj/puissances',M.puissances,b.dataset.horl);return;}
+ const ref=b.dataset.oeil,it=items.get(ref);if(!it)return;
+ if(etat.montre&&etat.montre.ref===ref){choix=null;await refermer();return;}
+ if(choix!==ref){choix=ref;vueEve();return;}
+ choix=null;await montrer(it);
+});
+function confirmer(b){if(b.dataset.ok)return true;b.dataset.ok='1';b.innerHTML='Confirmer<small>retirer du datalog</small>';setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.innerHTML='Retirer<small>du datalog</small>';}},4000);return false;}
+function majNiveau(){$('nivdeb').classList.toggle('on',niveau!=='expert');$('nivxp').classList.toggle('on',niveau==='expert');$('nivdeb').setAttribute('aria-pressed',niveau!=='expert');$('nivxp').setAttribute('aria-pressed',niveau==='expert');}
+function setNiveau(n){niveau=n;try{localStorage.setItem('eve-niveau',n);}catch(e){}majNiveau();vueEve();}
+function majRegles(){const v=(etat&&etat.regles)||'eve';[['regeve','eve'],['regana','anarchy'],['regsr5','sr5'],['regsr6','sr6']].forEach(([id,k])=>{$(id).classList.toggle('on',v===k);$(id).setAttribute('aria-pressed',v===k);});}
+async function setRegles(v){try{await db.doc('public/etat').update({regles:v});}catch(e){alerte('Écriture refusée ('+(e.code||e)+')');}}
+$('regeve').onclick=()=>setRegles('eve');$('regana').onclick=()=>setRegles('anarchy');$('regsr5').onclick=()=>setRegles('sr5');$('regsr6').onclick=()=>setRegles('sr6');
+$('nivdeb').onclick=()=>setNiveau('debutant');$('nivxp').onclick=()=>setNiveau('expert');majNiveau();
+$('liberer').onclick=()=>{choix=null;refermer();};
+async function majSync(d){const v=Math.max(0,Math.min(100,(etat.synchro|0)+d));try{await db.doc('public/etat').update({synchro:v});}catch(e){alerte('Écriture refusée');}}
+$('syncm').onclick=()=>majSync(-5);$('syncm1').onclick=()=>majSync(-1);$('syncp1').onclick=()=>majSync(1);$('syncp').onclick=()=>majSync(5);
+const lienRunners=URL_ARTEFACT+'#runners';
+// QR unique des téléphones. Copie GitHub (sans base partagée) : il emporte aussi l'état du matériel, lu ensuite par les fiches du téléphone.
+const lienTel=()=>STOCKAGE_LOCAL?new URL('./index.html#runners-maj-'+etapesCour(),location.href).href:lienRunners;
+{const m=(location.hash||'').match(/^#runners-maj-([a-z]*)$/);if(m&&window.EVE_ETAPES)EVE_ETAPES.ecrire(m[1]);}
+$('lienrun').textContent=lienRunners;
+$('copier').onclick=async()=>{try{await navigator.clipboard.writeText(lienRunners);$('copier').innerHTML='Lien copié<small>collez-le dans un nouvel onglet</small>';}catch(e){$('copier').innerHTML='Copie bloquée<small>sélectionnez le lien ci-dessous</small>';}};
+try{new QRCode($('qr'),{text:lienRunners,width:150,height:150,colorDark:'#000000',colorLight:'#ffffff'});}catch(e){$('qr').classList.add('hidden');}
+
+// ---------- installation du chapitre 1 (une seule fois, par le propriétaire) ----------
+async function installer(b){
+ b.disabled=true;const msg=$('installmsg');
+ try{
+  const r=await fetch('./seed/ch1.json');if(!r.ok)throw new Error('fichier absent');const S=await r.json();
+  const ops=[['mj/images',{items:S.images}],['mj/ch1',S.chapitre],['mj/visages',{items:S.visages}],['mj/lieux',{items:S.lieux}],['mj/puissances',{items:S.puissances}],['mj/planque',{items:S.planque}]];
+  for(const id of Object.keys(S.scenes))ops.push(['mj/ch1-'+id,S.scenes[id]]);
+  if(S.correctifs)ops.push(['mj/ch1-correctifs',S.correctifs]);
+  let n=0;for(const [p,d] of ops){await db.doc(p).set(d);n++;msg.textContent=`Écriture ${n}/${ops.length + 2}…`;}
+  const e=await db.doc('public/etat').get();
+  if(!e.exists)await db.doc('public/etat').set({synchro:0,montre:null,chapitre:'ch1',chapitreTitre:'Chapitre I · Les fantômes de Tacoma'});
+  await db.doc('mj/meta').set({version:S.version,livre:S.livre||'',installe:Date.now()});
+  msg.textContent='Chapitre 1 installé.';await chargerMJ();
+ }catch(err){msg.textContent='Installation impossible : '+(err.code||err.message||err);b.disabled=false;}
+}
+
+async function chargerMJ(){
+ const meta=await db.doc('mj/meta').get();
+ if(!meta.exists){
+  if(meta.metadata&&meta.metadata.fromCache){ecranAttente='<p class="vide">Lecture de la base…</p>';$('centre').innerHTML=ecranAttente;setTimeout(chargerMJ,1500);return;}
+  ecranAttente=`<div class="blk" style="max-width:640px"><h3>Première ouverture</h3><p>La console est vide. Installez le contenu du chapitre&nbsp;1 (scènes, lieux, visages, images) dans la base partagée. Les secrets restent lisibles par vous seul.</p><button class="btn on" data-install>Installer<small>le chapitre 1</small></button><p id="installmsg" class="kick" style="margin-top:10px"></p></div>`;$('centre').innerHTML=ecranAttente;return;}
+ // mise à jour unique : métatypes corrigés (Johnson ork, Bohr et Crank nains)
+ if(!(meta.data()||{}).metatypes){try{const P=[['Humain, la quarantaine, cheveux gris coupés ras, corps mince et nerveux','Nain, la quarantaine, crâne rasé et barbe grise, corps trapu et nerveux'],['Bohr (mage hermétique humain)','Bohr (mage hermétique nain)'],['Humain, début de la cinquantaine, cheveux gris coupés courts','Nain, début de la cinquantaine, cheveux gris noués, barbe taillée'],['38 ans mais en paraît 50.','Ork, 38 ans, mais en paraît 50.'],['Âge : 43 ans. Métatype : Humain.','Âge : 43 ans. Métatype : Nain.'],['Âge : 52 ans. Métatype : Humain.','Âge : 52 ans. Métatype : Nain.'],['en paraît 50. Métatype : Humain.','en paraît 50. Métatype : Ork.'],['Ork (à confirmer)','Ork']].map(([a,b])=>[new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/ /g,'[\\s\\u00a0]+'),'g'),b]);
+  const R=x=>typeof x==='string'?P.reduce((s,[a,b])=>s.replace(a,b),x):Array.isArray(x)?x.map(R):(x&&typeof x==='object')?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,R(v)])):x;
+  for(const id of ['ch1-s3','ch1-s5','ch1-s8','visages']){const d=await db.doc('mj/'+id).get();if(!d.exists)continue;const a=JSON.stringify(d.data()),b=R(JSON.parse(a));if(id==='visages'&&b.items){for(const [k,m] of [['chang','Ork'],['bohr','Nain'],['crank','Nain']])if(b.items[k])b.items[k].meta=m;}if(JSON.stringify(b)!==a)await db.doc('mj/'+id).set(b);}
+  await db.doc('mj/meta').update({metatypes:1});}catch(e){alerte('Correction des métatypes impossible ('+(e.code||e.message||e)+')');}}
+ // mise à jour unique : « Assets » devient « Agents » dans tous les textes de la base
+ if(!(meta.data()||{}).agents){try{const R=x=>typeof x==='string'?x.replace(/\bAssets\b/g,'Agents').replace(/\bAsset\b/g,'Agent').replace(/\bASSETS\b/g,'AGENTS').replace(/\bASSET\b/g,'AGENT'):Array.isArray(x)?x.map(R):(x&&typeof x==='object')?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,R(v)])):x;
+  for(const id of ['ch1','ch1-prologue','ch1-s1','ch1-s2','ch1-s3','ch1-s4','ch1-s5','ch1-s6','ch1-s7','ch1-s8','ch1-s9','ch1-epilogue','ch1-correctifs','eve','visages','lieux','puissances','planque','images','equipe']){const d=await db.doc('mj/'+id).get();if(!d.exists)continue;const a=JSON.stringify(d.data()),b=R(JSON.parse(a));if(JSON.stringify(b)!==a)await db.doc('mj/'+id).set(b);}
+  await db.doc('mj/meta').update({agents:1});}catch(e){alerte('Mise à jour « Agents » impossible ('+(e.code||e.message||e)+')');}}
+ // mise à jour unique : texte des scènes repris du livre v2.1 (source de vérité), correctifs par index retirés
+ if((meta.data()||{}).livre!=='2.2'){try{const r=await fetch('./data/ch1-livre-v2.json');if(r.ok){const V=await r.json();
+  for(const [id,f] of Object.entries(V.scenes)){const d=await db.doc('mj/ch1-'+id).get();if(d.exists)await db.doc('mj/ch1-'+id).set(Object.assign(JSON.parse(JSON.stringify(d.data())),f));}
+  const c=await db.doc('mj/ch1-correctifs').get();if(c.exists){const cd=JSON.parse(JSON.stringify(c.data()));await db.doc('mj/ch1-correctifs').set({jets:cd.jets||{},remplace:{},version:'livre '+V.livre});}
+  await db.doc('mj/meta').update({livre:V.livre});}}catch(e){alerte('Mise à jour du texte des scènes impossible ('+(e.code||e.message||e)+')');}}
+ try{const qe=await db.doc('mj/equipe').get();equipeMJ=qe.exists?JSON.parse(JSON.stringify(qe.data().items||{})):{};}catch(e){}
+ try{const qv=await db.doc('mj/eve').get();EVEDATA=qv.exists?JSON.parse(JSON.stringify(qv.data().items||{})):{};}catch(e){}
+ const ids=['images','ch1','visages','lieux','puissances','planque'];
+ const snaps=await Promise.all(ids.map(i=>db.doc('mj/'+i).get()));
+ const d=Object.fromEntries(ids.map((i,k)=>[i,snaps[k].exists?snaps[k].data():{}]));
+ const C=d.ch1;
+ const sc=await Promise.all(C.ordre.map(id=>db.doc('mj/ch1-'+id).get()));
+ const cp=o=>JSON.parse(JSON.stringify(o));
+ M={images:cp(d.images.items||{}),chapitre:cp(C),visages:JSON.parse(JSON.stringify(d.visages.items||{})),lieux:cp(d.lieux.items||{}),puissances:JSON.parse(JSON.stringify(d.puissances.items||{})),planque:cp(d.planque.items||[]),scenes:Object.fromEntries(C.ordre.map((id,k)=>[id,cp(sc[k].data())]))};
+ try{const qc=await db.doc('mj/ch1-correctifs').get();if(qc.exists)appliquerCorrectifs(cp(qc.data()));}catch(e){}
+ if(STOCKAGE_LOCAL)Object.assign(M.images,await imagesLocales());
+ vueEve();
+}
+
+// ---------- démarrage ----------
+function mode(){return /^#runners/.test(location.hash)||!owner?'runners':'eve';}
+let glisse=false,aRefaire=false;
+function afficher(){if(glisse){aRefaire=true;return;}
+ const m=mode();$('runners').classList.toggle('hidden',m!=='runners');$('eve').classList.toggle('hidden',m!=='eve');$('hautbtns').classList.toggle('hidden',m!=='eve');
+ $('soustitre').textContent=m==='eve'?'EVE · CANAL PRIVÉ DE M. JOHNSON':(etat.chapitreTitre||'');$('spoiler').classList.toggle('hidden',m!=='eve');$('verpied').classList.toggle('hidden',m!=='eve');
+ entete();majRegles();m==='eve'?vueEve():vueRunners();
+}
+window.addEventListener('hashchange',afficher);
+entete();
+(async()=>{
+ const minuteur=setTimeout(()=>{$('soustitre').textContent='Base injoignable : êtes-vous connecté à claude.ai ?';},10000);
+ [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+ if(!db){clearTimeout(minuteur);$('soustitre').textContent='Base indisponible : connectez-vous à claude.ai pour suivre la partie.';$('runners').classList.remove('hidden');return;}
+ owner=user?((await user.isOwner())??false):false;
+ db.doc('public/etat').onSnapshot(s=>{clearTimeout(minuteur);etat=s.exists?{...s.data()}:{synchro:0,montre:null};afficher();},e=>{$('soustitre').textContent='Lecture impossible ('+e.code+')';});
+ db.collection('carnet').onSnapshot(q=>{carnet=q.docs.map(d=>d.data());afficher();},()=>{});
+ db.doc('public/positions').onSnapshot(d=>{POS=d.exists?(d.data().items||{}):{};afficher();},()=>{});
+ db.collection('equipe').orderBy('ordre').onSnapshot(q=>{equipe=q.docs.map(d=>({id:d.id,...d.data()}));afficher();},()=>{});
+ afficher();
+ if(owner)chargerMJ();
+})();
+// ---------- novela : un paragraphe par diapositive, une image par paragraphe ----------
+const NOVSTYLE='Illustration cinématographique au format 16:9, univers cyberpunk Shadowrun en 2080 à Seattle, réalisme photographique, lumière froide et blanche de l’arcologie EVO contrastant avec la pluie et les néons de la conurb, palette sombre bleu acier, grain léger, sans aucun texte ni logo. Scène à illustrer : ';
+const novKey=(pi,i)=>`novela/${pi+1}-${i}`;
+function novSlides(T){const S=[];let kick='';(T||[]).forEach((x,i)=>{if(/^\d\d:\d\d( · .*)?$/.test(x)){kick=x;return;}if(x==='◈ ◈ ◈')return;S.push({i,x,kick});kick='';});return S;}
+function novImgs(pi,T){const o={};novSlides(T).forEach(x=>{const v=M&&M.images[novKey(pi,x.i)];if(v&&v.url)o[x.i]=v.url;});return o;}
+function rendreDiapo(it){const S=novSlides(it.texte);let last=it.defimg||'';
+ const sl=S.map((s,k)=>{const u=(it.imgs||{})[s.i]||last;last=u;const x=s.x.startsWith('§ ')?`<p class="ital">${t(s.x.slice(2))}</p>`:`<p>${t(s.x)}</p>`;
+  return `<section class="dslide" aria-roledescription="diapositive" aria-label="Paragraphe ${k+1} sur ${S.length}"><div class="dimg">${u?`<img src="${esc(u)}" alt="" draggable="false">`:'<div class="dvide"></div>'}</div><div class="dtxt">${s.kick?`<p class="heure">${t(s.kick)}</p>`:''}${x}</div></section>`;}).join('');
+ return `<div class="diapo" data-ref="${esc(it.ref)}" data-page="${+it.page||0}" data-n="${S.length}"><div class="dhead">${it.sous?`<div class="kick">${t(it.sous)}</div>`:''}<h2>${t(it.titre||'')}</h2></div>
+ <div class="dtrack" tabindex="0" aria-label="Récit : faites glisser ou utilisez les flèches pour lire la suite">${sl}</div>
+ <div class="dnav"><button class="btn" data-dp="-1" aria-label="Paragraphe précédent">‹</button><div class="dprog" aria-hidden="true"><i></i></div><span class="dnum" role="status">1 / ${S.length}</span><button class="btn" data-dp="1" aria-label="Paragraphe suivant">›</button><button class="btn dson" data-son aria-pressed="${sonOn()}" title="Son de transmission">${sonOn()?'♪ son':'♪ muet'}</button></div></div>`;}
+const DIAPO={};
+function initDiapo(){const d=document.querySelector('#runners .diapo');if(!d)return;const tr=d.querySelector('.dtrack'),n=+d.dataset.n,ref=d.dataset.ref,mj=+d.dataset.page||0;
+ const st=DIAPO[ref]||(DIAPO[ref]={loc:mj,mj});if(st.mj!==mj){st.mj=mj;if(st.loc!==mj)bip();st.loc=mj;}
+ const maj=k=>{st.loc=k;d.querySelector('.dnum').textContent=`${k+1} / ${n}`;d.querySelector('.dprog i').style.width=((k+1)/n*100)+'%';d.querySelector('[data-dp="-1"]').disabled=k<=0;d.querySelector('[data-dp="1"]').disabled=k>=n-1;};
+ const go=(k,doux)=>{k=Math.max(0,Math.min(n-1,k));if(doux&&k!==st.loc)bip();tr.scrollTo({left:k*tr.clientWidth,behavior:doux?'smooth':'auto'});maj(k);};
+ requestAnimationFrame(()=>go(st.loc,false));
+ tr.addEventListener('scroll',()=>{if(x0!=null)return;clearTimeout(tr._t);tr._t=setTimeout(()=>maj(Math.round(tr.scrollLeft/tr.clientWidth)),90);});
+ d.querySelectorAll('[data-dp]').forEach(b=>b.onclick=()=>go(st.loc+(+b.dataset.dp),true));
+ tr.onkeydown=e=>{if(e.key==='ArrowRight'){go(st.loc+1,true);e.preventDefault();}else if(e.key==='ArrowLeft'){go(st.loc-1,true);e.preventDefault();}};
+ let x0=null,s0=0,k0=0;
+ tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;x0=e.clientX;s0=tr.scrollLeft;k0=st.loc;tr.style.scrollSnapType='none';tr.style.cursor='grabbing';try{tr.setPointerCapture(e.pointerId);}catch(_){}});
+ tr.addEventListener('pointermove',e=>{if(x0!=null)tr.scrollLeft=s0-(e.clientX-x0);});
+ const fin=e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;tr.style.scrollSnapType='';tr.style.cursor='';go(k0+(dx<-50?1:dx>50?-1:0),true);};
+ tr.addEventListener('pointerup',fin);tr.addEventListener('pointercancel',fin);
+ window.onresize=()=>go(st.loc,false);
+ const sb=d.querySelector('[data-son]');if(sb)sb.onclick=()=>{const v=!sonOn();try{localStorage.setItem('eve-son',v?'1':'0');}catch(e){}sb.setAttribute('aria-pressed',v);sb.textContent=v?'♪ son':'♪ muet';if(v)bip();};}
+document.addEventListener('keydown',e=>{if(!location.hash.startsWith('#runners')||e.target.closest('input,textarea,.dtrack'))return;const d=document.querySelector('#runners .diapo');if(!d)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const b=d.querySelector(`[data-dp="${e.key==='ArrowRight'?1:-1}"]`);if(b&&!b.disabled)b.click();e.preventDefault();}});
+async function televerserNovela(k,titre,f){if(!f)return;
+ try{const b=await reduire(f).catch(()=>f);
+  if(STOCKAGE_LOCAL){const url=await versData(b);const v={url,casier:'novela',titre:'Novela · '+titre};await idb('readwrite',st=>st.put(v,k));M.images[k]=v;}
+  else{const as=await claude.use('assets');if(!as)throw new Error('envoi indisponible');const r=await as.upload(b);M.images[k]={url:r.url,id:r.id,casier:'novela',titre:'Novela · '+titre};await sauverUn('mj/images',M.images,k);}
+  vueEve();}catch(e){alerte('Image non envoyée ('+(e.message||e)+')');}}
+document.addEventListener('change',e=>{const i=e.target.closest('input[data-novela]');if(i&&i.files&&i.files[0])televerserNovela(i.dataset.novela,i.dataset.novtitre||'',i.files[0]);});
+document.addEventListener('click',async e=>{
+ const pg=e.target.closest('[data-novpage]');
+ if(pg&&etat.montre){const n=+pg.dataset.novpage;try{await db.doc('public/etat').update({montre:{...etat.montre,page:n}});}catch(err){alerte('Écriture refusée ('+(err.code||err)+')');}return;}
+ const pr=e.target.closest('[data-novprompt]');
+ if(pr){const [pi,i]=pr.dataset.novprompt.split(':').map(Number);const O=M.chapitre.ouverture,P=O.parties||(PROLOGUE&&PROLOGUE.parties)||[];const x=((P[pi]||{}).texte||[])[i]||'';
+  try{await navigator.clipboard.writeText(NOVSTYLE+x);const sm=pr.querySelector('small');if(sm){sm.textContent='copié ✓';setTimeout(()=>{sm.textContent='générateur d’images';},1800);}}catch(err){alerte('Copie impossible : sélectionnez le texte à la main.');}}
+});
+
+// ---------- sauvegarde et restauration (.json) ----------
+async function idsMJ(){const C=await db.doc('mj/ch1').get();const ordre=C.exists?(C.data().ordre||[]):[];return ['meta','equipe','eve','images','ch1','visages','lieux','puissances','planque','ch1-correctifs',...ordre.map(o=>'ch1-'+o)];}
+async function sauvegarder(){const msg=$('svmsg');try{if(msg)msg.textContent='Préparation…';
+ const out={format:'parasite-eve-console',version:1,date:new Date().toISOString(),mj:{},public:{},equipe:[],carnet:[]};
+ for(const id of await idsMJ()){const d=await db.doc('mj/'+id).get();if(d.exists)out.mj[id]=JSON.parse(JSON.stringify(d.data()));}
+ for(const id of ['etat','positions']){const d=await db.doc('public/'+id).get();if(d.exists)out.public[id]=JSON.parse(JSON.stringify(d.data()));}
+ out.equipe=JSON.parse(JSON.stringify(equipe));out.carnet=JSON.parse(JSON.stringify(carnet)).map(c=>({...c,_id:refId(c.ref||'')}));
+ const nom=`parasite-eve-sauvegarde-${new Date().toISOString().slice(0,16).replace(/[T:]/g,'-')}.json`;
+ const texte=JSON.stringify(out,null,1);let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;}catch(e){}
+ if(dl){await dl.save({filename:nom,data:texte});}
+ else{const url=URL.createObjectURL(new Blob([texte],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);}
+ if(msg)msg.textContent=`Sauvegarde prête : ${nom}`;}catch(e){if(msg)msg.textContent='';alerte('Sauvegarde impossible ('+(e.message||e)+')');}}
+let SVFICHIER=null;
+async function lireSauvegarde(f){try{const o=JSON.parse(await f.text());if(o.format!=='parasite-eve-console'||!o.mj)throw new Error('ce fichier n’est pas une sauvegarde de la console');SVFICHIER=o;
+ const d=new Date(o.date);ouvrirFen('EVE · RESTAURATION',`<h2 id="fentitre">Restaurer la sauvegarde du ${d.toLocaleDateString('fr-FR')} à ${d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})} ?</h2><p>${Object.keys(o.mj).length} dossiers du MJ, ${o.equipe.length} Agents, ${o.carnet.length} éléments du Datalog.</p><p><b>L’état actuel de la console sera remplacé</b> par celui du fichier, pour vous comme pour les Agents. Faites d’abord une sauvegarde de l’état actuel si vous voulez pouvoir y revenir.</p><div class="ligne"><button class="btn on" data-restaurer>Restaurer<small>remplacer l’état actuel</small></button><button class="btn" data-annulersv>Annuler<small>ne rien changer</small></button></div>`);}
+ catch(e){alerte('Restauration impossible ('+(e.message||e)+')');}}
+async function restaurer(){const o=SVFICHIER;if(!o)return;$('fen').close();const msg=$('svmsg');
+ try{if(msg)msg.textContent='Restauration…';
+  for(const [id,data] of Object.entries(o.mj))await db.doc('mj/'+id).set(data);
+  for(const [id,data] of Object.entries(o.public||{}))await db.doc('public/'+id).set(data);
+  for(const a of o.equipe||[]){const {id,...r}=a;if(id)await db.collection('equipe').doc(id).set(r);}
+  const garder=new Set((o.carnet||[]).map(c=>c._id));
+  for(const c of carnet){const id=refId(c.ref||'');if(!garder.has(id))try{await db.collection('carnet').doc(id).delete();}catch(e){}}
+  for(const c of o.carnet||[]){const {_id,...r}=c;if(_id)await db.collection('carnet').doc(_id).set(r);}
+  SVFICHIER=null;await chargerMJ();const m2=$('svmsg');if(m2)m2.textContent='Sauvegarde restaurée.';}
+ catch(e){alerte('Restauration interrompue ('+(e.code||e.message||e)+')');}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-reinit]')){if(confirm('Effacer toute la campagne enregistrée dans ce navigateur et repartir du chapitre 1 neuf ? Pensez à sauvegarder avant.'))window.reinitialiserBaseLocale&&window.reinitialiserBaseLocale();return;}if(e.target.closest('[data-sauvegarde]'))sauvegarder();else if(e.target.closest('[data-restaurer]'))restaurer();else if(e.target.closest('[data-annulersv]')){SVFICHIER=null;$('fen').close();}});
+document.addEventListener('change',e=>{const i=e.target.closest('input[data-restaure]');if(i&&i.files&&i.files[0]){lireSauvegarde(i.files[0]);i.value='';}});
+// ---------- son de transmission (novela) ----------
+let AC=null;const sonOn=()=>{try{return localStorage.getItem('eve-son')==='1';}catch(e){return false;}};
+function bip(){if(!sonOn())return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t0=AC.currentTime;
+ const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.setValueAtTime(1400,t0);o.frequency.exponentialRampToValueAtTime(2600,t0+.06);o.frequency.setValueAtTime(900,t0+.08);
+ g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.05,t0+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+.16);
+ const n=AC.createBufferSource(),b=AC.createBuffer(1,AC.sampleRate*.12,AC.sampleRate),dd=b.getChannelData(0);for(let i=0;i<dd.length;i++)dd[i]=(Math.random()*2-1)*(1-i/dd.length);n.buffer=b;
+ const fl=AC.createBiquadFilter();fl.type='bandpass';fl.frequency.value=3200;const gn=AC.createGain();gn.gain.value=.025;
+ o.connect(g).connect(AC.destination);n.connect(fl).connect(gn).connect(AC.destination);o.start(t0);o.stop(t0+.18);n.start(t0+.02);}catch(e){}}
+
+}
+
+// ---------- zoom MJ : cliquer une image l'ouvre en grand (rien ne part sur l'écran des Agents) ----------
+(function(){const d=document.createElement('dialog');d.id='zoom';d.setAttribute('aria-label','Image agrandie');d.innerHTML='<button class="xclose zx" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button><img alt=""><p></p>';document.body.appendChild(d);
+ const fermer=()=>{try{d.close();}catch(e){d.removeAttribute('open');}};
+ d.addEventListener('click',fermer);
+ document.addEventListener('click',e=>{const im=e.target.closest('#centre img');if(!im||im.closest('a,button,.holo,.pcard'))return;if(location.hash.startsWith('#runners'))return;
+  e.preventDefault();e.stopPropagation();const z=d.querySelector('img');z.src=im.dataset.zoom||im.currentSrc||im.src;z.alt=im.alt||'';
+  const blk=im.closest('.vis,.contact,.vig,.lieu,.blk');const nm=blk&&blk.querySelector('.cid b,.vis > div > b'),kw=blk&&blk.querySelector('.cmeta,.vis > div > span');const lg=blk&&blk.querySelector('.cleg span:not(.vide),.leg,figcaption');const leg=(nm&&kw)?nm.textContent.trim()+' — '+kw.textContent.trim():lg?lg.textContent:(im.alt||'');
+  d.querySelector('p').textContent=leg.replace(/^Légende publique\s*:\s*/,'');try{d.showModal();}catch(err){d.setAttribute('open','');}},true);
+
+
+})();
+</script>
+</body>
+</html>
