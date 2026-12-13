@@ -957,7 +957,7 @@ function rendrePas(it){return `<div class="panneau lecture fiche accueil"><div c
 function ongletRuns(){
  const C=M.chapitre;
  const nomSc=id=>id==='ouverture'?'Ouverture':id==='prologue'?'Prologue':id==='epilogue'?'Épilogue':'Scène '+M.scenes[id].num;
- let h=`<div class="kick">CHAPITRE ${t(C.numero)}</div><h1 style="font-size:34px;text-transform:uppercase;margin:2px 0 12px"><span class="surligne">${t(C.titre)}</span></h1>${eveBtn('runs')}${edBtn('chapitre','modifier le titre, le résumé et les sessions')}
+ let h=`<div class="kick">CHAPITRE ${t(C.numero)}</div><h1 style="font-size:34px;text-transform:uppercase;margin:2px 0 12px"><span class="surligne">${t(C.titre)}</span></h1>${eveBtn('runs')}
  ${parcoursHTML()}<details><summary>Résumé et livre du MJ</summary><div>${paras(C.synopsis)}<p>${C.pdf?`<a href="${esc(C.pdf)}" target="_blank" rel="noopener">Lire le chapitre complet ›</a>`:'PDF du chapitre&nbsp;: bientôt disponible.'}</p></div></details>${materielHTML()}`;
  h+=C.sessions.map(s=>`<div class="sess">${t(s.titre)}</div><div class="scenes">${s.scenes.map(id=>`<button class="btn ${id===sceneCourante?'on':''}" data-scene="${id}">${nomSc(id)}<small>${t(id==='ouverture'?C.ouverture.titre:M.scenes[id].titre)}</small></button>`).join('')}</div>`).join('');
  return h+(sceneCourante==='ouverture'?vueOuverture():vueScene(M.scenes[sceneCourante]));
