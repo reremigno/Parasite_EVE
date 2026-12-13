@@ -143,7 +143,7 @@ body.night .f-hex.chosen .v{color:#ff9de8}
 .dsec textarea,.dsec input{width:100%;background:#0a1120;border:1px solid var(--ui-line);border-radius:10px;
   color:#e6f6ff;font-family:'Share Tech Mono',monospace;font-size:15px;padding:12px;line-height:1.55;resize:vertical}
 .dsec textarea:focus,.dsec input:focus{outline:none;border-color:var(--ui-acc);box-shadow:0 0 0 3px rgba(0,216,255,.12)}
-.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dgrid{grid-template-columns:1fr!important;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 h2.dtitle{font-size:12px;letter-spacing:6px;color:var(--ui-mag);text-transform:uppercase;
   max-width:760px;margin:0 auto 16px;padding-bottom:8px;border-bottom:1px solid var(--ui-line)}
 
@@ -284,12 +284,13 @@ h2.dtitle{font-size:12px;letter-spacing:6px;color:var(--ui-mag);text-transform:u
     <div class="dsec"><div class="dlbl">Équipement &amp; possessions</div><textarea id="d_equip" rows="6" placeholder="Armure portée, commlink, véhicule, medikit, focus…"></textarea></div>
     <div class="dsec dgrid">
       <div><div class="dlbl">Crédits (¥)</div><input id="d_credits" inputmode="numeric" placeholder="0"></div>
-      <div><div class="dlbl">Réputation</div><input id="d_reputation" inputmode="numeric" placeholder="0"></div>
-    </div>
+          </div>
     <div class="dsec"><div class="dlbl">Atouts — détail narratif</div><textarea id="d_atouts" rows="5" placeholder="Nature des implants, provenance, cicatrices, coût de maintenance…"></textarea></div>
     <div class="dsec"><div class="dlbl">Traumas persistants</div><textarea id="d_trauma" rows="3" placeholder="−1 dé permanent sur une compétence liée à la blessure…"></textarea></div>
-    <div class="dsec"><div class="dlbl">Notes de session</div><textarea id="d_notes" rows="8" placeholder=""></textarea></div>
+    <div class="dsec"><div class="dlbl">Notes personnelles</div><textarea id="d_notes" rows="10" placeholder="Ce que vous voulez retenir : noms, dettes, promesses, soupçons… Ces notes restent sur ce téléphone."></textarea></div>
   </section>
+
+  <section id="pg-entre" class="page" style="background:#05080f"><div id="entrebox"></div></section>
 
   <section id="pg-secret" class="page">
     <h2 class="dtitle">Canal chiffré · données personnelles</h2>
@@ -304,6 +305,7 @@ h2.dtitle{font-size:12px;letter-spacing:6px;color:var(--ui-mag);text-transform:u
   <button data-p="pg-secret" id="navsecret" hidden><span class="ic">◆</span>Secret</button>
   <button data-p="pg-portrait"><span class="ic">▣</span>Portrait</button>
   <button data-p="pg-dossier"><span class="ic">▤</span>Dossier</button>
+  <button data-p="pg-entre" id="naventre" hidden><span class="ic">◇</span>Intermède</button>
   <button id="btnmenu"><span class="ic">⋯</span>Menu</button>
 </nav>
 
@@ -338,6 +340,7 @@ h2.dtitle{font-size:12px;letter-spacing:6px;color:var(--ui-mag);text-transform:u
   <a href="./index.html#runners" style="margin-top:18px;color:#7cf5e1;font-size:14px;align-self:flex-start">‹ Retour à la console</a>
 </div>
 
+<script src="./intermedes.js"></script>
 <script src="./etapes.js"></script>
 <div id="majv" hidden></div>
 <script>
@@ -693,15 +696,10 @@ function showPortrait(){
   const n=document.getElementById(id);
   n.addEventListener('input',()=>{ S[id]=n.value; save(); });
 });
-(function(){
-  const r=document.getElementById('d_reputation');
-  r.addEventListener('input',()=>{ S.reputation=r.value.replace(/[^0-9]/g,''); r.value=S.reputation; save(); render(); });
-})();
 function fillDossier(){
   ['d_histo','d_contacts','d_equip','d_credits','d_atouts','d_trauma','d_notes'].forEach(id=>{
     document.getElementById(id).value=S[id]||'';
   });
-  document.getElementById('d_reputation').value=(S.reputation===undefined?'':S.reputation);
 }
 
 /* ── Navigation ──────────────────────────────────────────────────── */
@@ -862,6 +860,7 @@ function applyAll(){
   fillDossier(); showPortrait(); render(); fit();
 }
 load();
+(function(){ if(!PRETIRES[PJ]||!window.EVE_INTER) return; document.getElementById('naventre').hidden=false; window.EVE_INTER.monter(document.getElementById('entrebox'),PJ); })();
 (function(){ const p=PRETIRES[PJ]; if(!p||S._init) return;
   S.nom=p.nom; S.sous=p.sous; Object.assign(S,p.stats);
   S.anarchy=1; S.reputation=0; S.d_credits='0';
