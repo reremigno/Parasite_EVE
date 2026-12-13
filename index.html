@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Parasite EVE · console</title>
 <meta name="claude:search" content="Console de campagne pour une table de jeu de rôle cyberpunk : une vue meneur qui montre lieux, visages, textes et transmissions, et une vue joueurs reliée en direct pour le vidéoprojecteur et les téléphones. Aspect terminal sombre, jauge de synchronisation, datalog des découvertes.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Barlow:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./fonts/fonts.css">
 <style>
 /* VOICE terminal corpo froid et précis · IDEA l'écran tête haute d'un runner branché sur la Matrice d'EVE
    PICTURE la scène montrée, plein cadre, coins de visée · COLOUR graphite #0a0c0d, vert-jaune acide #d4ff3f (boutons), vert d'eau #7cf5e1 (langue du jeu), rouge #ff4b3e (danger seul)
@@ -389,11 +389,12 @@ details>div p{margin:0 0 8px}
  </div>
 </div>
 
-<div class="verpied hidden" id="verpied" aria-hidden="true">Console v056 · copie GitHub · 12 déc. 2026</div>
+<div class="verpied hidden" id="verpied" aria-hidden="true">Console v058 · édition autonome · 13 déc. 2026</div>
 <dialog id="fen" aria-labelledby="fentitre"><header><span id="fenkick">EVE · CONNEXION</span><button class="xclose" id="fenfermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="fencorps"></div></dialog>
 <dialog id="evebox" aria-labelledby="evetitre"><header><span>TRANSMISSION · EVE → M. JOHNSON</span><button class="xclose" id="evefermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="evecorps"></div></dialog>
+<script src="./data/donnees.js"></script>
 <script src="./base-locale.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="./lib/qrcode.min.js"></script>
 <script src="./etapes.js"></script>
 <script>
 if(/^#fiche-[a-z]+(\.[0-9a-f]+)?$/.test(location.hash)||/^#maj-[a-z]*$/.test(location.hash))location.replace('./fiche.html'+location.hash);
@@ -806,8 +807,8 @@ const GUIDE={
   'La jauge donne un bonus ou un malus d’interaction : ajoute sa valeur au score final de tout jet pour convaincre, négocier, obtenir une information ou un service auprès de ce contact. À +2, un Agent gagne 2 points ; à −2, il en perd 2.',
   'Sers-toi aussi de la jauge pour jouer le contact : à −1, il ment ou monte ses prix ; à +2, il rend service sans qu’on le lui demande, et prend des risques pour eux.'],
  puissances:['Voici les factions qui pèsent sur Tacoma : corporations, syndicats, gangs. Chacune a une jauge de relation avec les Agents, de −2 à +2.',
-  'À −2, la faction est ennemie ; à 0, elle est neutre ; à +2, c’est une alliée. Entre les deux : Méfiante (−1), Bienveillante (+1).',
-  'Bonus ou malus d’interaction : ajoute la valeur de la jauge au score final de tout jet pour traiter avec un membre de cette faction (négocier, convaincre, obtenir une aide). Il s’ajoute à celui du contact : un contact Allié (+2) dans une faction Méfiante (−1) donne +1.',
+  'À −2, la faction traque les Agents ; à −1, elle les surveille ; à 0, elle les ignore ; à +1, elle les tolère et peut fermer les yeux ; à +2, elle les protège.',
+  'Bonus ou malus d’interaction : ajoute la valeur de la jauge au score final de tout jet pour traiter avec un membre de cette faction (négocier, convaincre, obtenir une aide). Il s’ajoute à celui du contact : un contact Allié (+2) dans une faction qui surveille les Agents (−1) donne +1.',
   'Après chaque scène, demande-toi : les Agents ont-ils aidé, gêné ou trahi cette faction ? Clique sur − ou + pour déplacer la jauge d’un cran. Un seul cran par scène, sauf coup d’éclat.',
   'À −2, la faction passe à l’action contre eux au run suivant : une descente, un contrat sur leur tête. À +2, elle leur ouvre une porte : un équipement, une information, une protection.',
   'Tu peux montrer une faction aux Agents avec l’œil : ils ne verront que ce qui est public.']
@@ -1013,8 +1014,9 @@ function ongletVisages(){
   return `<article class="contact"><div class="ctop">${v.image?`<img src="${esc(v.image)}" alt="">`:'<div class="ph">portrait<br>à venir</div>'}<div class="cid"><b>${t(v.nom)}</b><span class="cmeta">${[v.meta,v.role].filter(Boolean).map(t).join(' · ')}</span><span class="ctags">${v.niveau?`<i>Niveau ${v.niveau}</i>`:''}${nomScene(v.scene)?`<i>${t(nomScene(v.scene))}</i>`:''}${connu('visage:'+id)?'<i class="on">connu des Agents</i>':''}</span></div>${oeil(itemVisage(id))}</div><p class="cleg">${v.legende?`<span>Légende publique&nbsp;: ${t(v.legende)}</span>`:'<span class="vide">Pas de légende publique pour le portrait.</span>'}<button class="legbtn${v.legende?' ok':''}" data-leg="visage:${esc(id)}">${v.legende?'✎ modifier':'+ légende'}</button></p>${jauge('c',id,v,v.nom)}${niveau==='expert'&&v.jeu?ficheJeu(v):''}<details class="cfiche"><summary>Fiche · ${t(v.nom.replace(/\s*«.*?»\s*/g,' ').trim())}</summary><div>${f.length?parasF(f):'<p class="vide">Fiche à venir.</p>'}</div></details></article>`;}).join('')+'</div>';
 }
 const REL={'-2':'Ennemi','-1':'Méfiant','0':'Neutre','1':'Bienveillant','2':'Allié'};
+const RELF={'-2':'Agents traqués','-1':'Agents surveillés','0':'Agents ignorés','1':'Agents tolérés','2':'Agents protégés'};
 function jauge(k,id,o,nom){const v=Math.max(-2,Math.min(2,o.relation||0));
- return `<div class="rel"><div class="rt"><span>RELATION <b class="${v<0?'neg':v>0?'pos':''}">${v>0?'+':''}${v} ${t(REL[v])}</b></span><span>interactions <b class="${v<0?'neg':v>0?'pos':''}">${v>0?'+':v<0?'−':'±'}${Math.abs(v)}</b></span></div>
+ return `<div class="rel"><div class="rt"><span>RELATION <b class="${v<0?'neg':v>0?'pos':''}">${v>0?'+':''}${v} · ${t((k==='f'?RELF:REL)[v])}</b></span><span>interactions <b class="${v<0?'neg':v>0?'pos':''}">${v>0?'+':v<0?'−':'±'}${Math.abs(v)}</b></span></div>
  <div class="ligne"><button class="btn pm" data-rel="${k}:${esc(id)}" data-d="-1" aria-label="Dégrader la relation avec ${t(nom)}">−</button>
  <div class="jg" role="img" aria-label="Relation ${v} sur une échelle de moins 2 à plus 2">${[-2,-1,0,1,2].map(c=>`<i class="${c===0?'z':''}${c<0&&v<=c?' n':''}${c>0&&v>=c?' p':''}${c===0&&v===0?' on':''}"></i>`).join('')}</div>
  <button class="btn pm" data-rel="${k}:${esc(id)}" data-d="1" aria-label="Améliorer la relation avec ${t(nom)}">+</button></div></div>`;}
@@ -1225,10 +1227,10 @@ function afficher(){if(glisse){aRefaire=true;return;}
 window.addEventListener('hashchange',afficher);
 entete();
 (async()=>{
- const minuteur=setTimeout(()=>{$('soustitre').textContent='Base injoignable : êtes-vous connecté à claude.ai ?';},10000);
+ const minuteur=setTimeout(()=>{$('soustitre').textContent='Chargement de la campagne impossible : rechargez la page.';},10000);
  [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
  if(!db){clearTimeout(minuteur);$('soustitre').textContent='Base indisponible : connectez-vous à claude.ai pour suivre la partie.';$('runners').classList.remove('hidden');return;}
- owner=user?((await user.isOwner())??false):false;
+ owner=user?(((await user.isOwner())??false)||((user.canEdit?await user.canEdit():false)??false)):false;
  db.doc('public/etat').onSnapshot(s=>{clearTimeout(minuteur);etat=s.exists?{...s.data()}:{synchro:0,montre:null};afficher();},e=>{$('soustitre').textContent='Lecture impossible ('+e.code+')';});
  db.collection('carnet').onSnapshot(q=>{carnet=q.docs.map(d=>d.data());afficher();},()=>{});
  db.doc('public/positions').onSnapshot(d=>{POS=d.exists?(d.data().items||{}):{};afficher();},()=>{});

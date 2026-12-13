@@ -8,7 +8,11 @@
  const lire=()=>{try{return JSON.parse(localStorage.getItem(CLE)||'null');}catch(e){return null;}};
  const ecrire=()=>{try{localStorage.setItem(CLE,JSON.stringify(D));}catch(e){console.warn('Sauvegarde locale impossible',e);}};
  const cp=o=>o===undefined?undefined:JSON.parse(JSON.stringify(o));
- const pret=(async()=>{D=lire();if(!D){const r=await fetch('./data/base.json');D=await r.json();ecrire();}})();
+ // données embarquées (data/donnees.js) : la console s'ouvre aussi d'un double-clic, sans serveur ni connexion
+ const DON=window.EVE_DONNEES||{}, fetch0=window.fetch?window.fetch.bind(window):null;
+ const cle=u=>{try{const p=new URL(u,location.href).pathname;const m=p.match(/(data\/[^/]+\.json|seed\/[^/]+\.json)$/);return m?'./'+m[1]:null;}catch(e){return null;}};
+ window.fetch=(u,o)=>{const k=typeof u==='string'?cle(u):null;if(k&&DON[k]!==undefined)return Promise.resolve(new Response(JSON.stringify(DON[k]),{status:200,headers:{'Content-Type':'application/json'}}));return fetch0?fetch0(u,o):Promise.reject(new Error('hors ligne'));};
+ const pret=(async()=>{D=lire();if(!D){D=JSON.parse(JSON.stringify(DON['./data/base.json']||{}));ecrire();}})();
  const prevenir=(p,loin)=>{Object.keys(L).forEach(k=>{if(k===p||p.startsWith(k+'/'))L[k].forEach(f=>f());});if(!loin&&canal)canal.postMessage(p);};
  if(canal)canal.onmessage=e=>{D=lire()||D;prevenir(e.data,true);};
  window.addEventListener('storage',e=>{if(e.key===CLE){D=lire()||D;Object.values(L).forEach(a=>a.forEach(f=>f()));}});
