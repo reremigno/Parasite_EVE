@@ -344,7 +344,7 @@ details>div p{margin:0 0 8px}
    <div class="rt">GUIDAGE DU MJ</div><p style="margin:4px 0 8px">Selon votre expérience de meneur.</p>
    <div class="ligne" role="group" aria-label="Niveau du meneur">
     <button class="btn" id="nivdeb" style="flex:1">Débutant<small>EVE guide pas à pas</small></button>
-    <button class="btn" id="nivxp" style="flex:1">Expérimenté<small>l’essentiel, le lore d’abord</small></button>
+    <button class="btn" id="nivxp" style="flex:1">Expérimenté<small>le lore d’abord, textes modifiables</small></button>
    </div>
    <p class="aide">Débutant : les transmissions d’EVE s’ouvrent sur les conseils pas à pas. Expérimenté : EVE commence par les approfondissements, et le déroulé et les fiches des scènes sont dépliés d’emblée.</p>
   </div>
@@ -1385,7 +1385,7 @@ function edCible(c){const src={doc:c.doc,item:c.item==null?null:c.item},o=c.obj|
 const edGet=async p=>{const d=await db.doc(p).get();return d.exists?JSON.parse(JSON.stringify(d.data())):{};};
 function edSet(o,p,v){let r=o;for(let i=0;i<p.length-1;i++){const k=p[i];if(r[k]==null||typeof r[k]!=='object')r[k]=typeof p[i+1]==='number'?[]:{};r=r[k];}r[p[p.length-1]]=v;}
 function edHas(o,p){let r=o;for(const k of p){if(r==null||typeof r!=='object'||!(k in r))return false;r=r[k];}return true;}
-async function ouvrirEdit(cle){if(!M)return;const [k,id]=cle.split(/:(.+)/);const C=[],seeds=[];let titre='';
+async function ouvrirEdit(cle){if(!M||niveau!=='expert')return;const [k,id]=cle.split(/:(.+)/);const C=[],seeds=[];let titre='';
  try{
  if(k==='chapitre'){titre='Chapitre '+(M.chapitre.numero||'');C.push({doc:'mj/ch1',obj:await edGet('mj/ch1'),keys:['titre','synopsis','sessions']});}
  else if(k==='ouverture'){const d=await edGet('mj/ch1'),O=d.ouverture||{};if(!O.parties&&PROLOGUE&&PROLOGUE.parties){O.parties=JSON.parse(JSON.stringify(PROLOGUE.parties));seeds.push({doc:'mj/ch1',item:null,path:['ouverture','parties'],value:O.parties});}
@@ -1423,7 +1423,7 @@ function edApres(doc,data){const cp=o=>JSON.parse(JSON.stringify(o||{}));
  else if(/^mj\/ch1-/.test(doc)){const id=doc.slice(7);const j=M.scenes[id]&&M.scenes[id].jet;M.scenes[id]=cp(data);if(j)M.scenes[id].jet=j;sansCritique(M.scenes[id]);}
  else if(doc==='mj/eve')EVEDATA=cp(data.items);else if(doc==='mj/equipe')equipeMJ=cp(data.items);
  else if(doc==='public/intermedes'&&window.EVE_INTER)EVE_INTER.appliquer(data);}
-const edBtn=(cle,lab)=>`<button class="legbtn edbtn" data-edit="${esc(cle)}">✎ ${lab||'modifier les textes'}</button>`;
+const edBtn=(cle,lab)=>niveau!=='expert'?'':`<button class="legbtn edbtn" data-edit="${esc(cle)}">✎ ${lab||'modifier les textes'}</button>`;
 
 }
 
