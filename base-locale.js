@@ -12,7 +12,14 @@
  const DON=window.EVE_DONNEES||{}, fetch0=window.fetch?window.fetch.bind(window):null;
  const cle=u=>{try{const p=new URL(u,location.href).pathname;const m=p.match(/(data\/[^/]+\.json|seed\/[^/]+\.json)$/);return m?'./'+m[1]:null;}catch(e){return null;}};
  window.fetch=(u,o)=>{const k=typeof u==='string'?cle(u):null;if(k&&DON[k]!==undefined)return Promise.resolve(new Response(JSON.stringify(DON[k]),{status:200,headers:{'Content-Type':'application/json'}}));return fetch0?fetch0(u,o):Promise.reject(new Error('hors ligne'));};
- const pret=(async()=>{D=lire();if(!D){D=JSON.parse(JSON.stringify(DON['./data/base.json']||{}));ecrire();}})();
+ window.__EVE_BASE_OK=()=>complete(D);
+ // la campagne est toujours complète : si le navigateur n'a rien (ou une base incomplète), on repart des données embarquées
+ const complete=d=>!!(d&&d['mj/meta']&&d['mj/ch1']&&d['mj/visages']);
+ const pret=(async()=>{D=lire();
+  if(!complete(D)){let B=DON['./data/base.json'];
+   if(!B&&fetch0){try{B=await (await fetch0('./data/base.json',{cache:'no-store'})).json();}catch(e){}}
+   if(B){D=Object.assign(cp(B),D||{});ecrire();}
+   else D=D||{};}})();
  const prevenir=(p,loin)=>{Object.keys(L).forEach(k=>{if(k===p||p.startsWith(k+'/'))L[k].forEach(f=>f());});if(!loin&&canal)canal.postMessage(p);};
  if(canal)canal.onmessage=e=>{D=lire()||D;prevenir(e.data,true);};
  window.addEventListener('storage',e=>{if(e.key===CLE){D=lire()||D;Object.values(L).forEach(a=>a.forEach(f=>f()));}});
