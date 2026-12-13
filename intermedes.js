@@ -443,9 +443,13 @@ window.EVE_INTER={
 .evnotes textarea{width:100%;min-height:180px;box-sizing:border-box;background:#0a0e10;color:#eafffb;border:1px solid #2c4744;padding:10px;font:15px/1.5 "Source Serif 4",Georgia,serif}`;
  I.style=()=>{if(document.getElementById('evint-css'))return;const s=document.createElement('style');s.id='evint-css';s.textContent=CSS;document.head.appendChild(s);};
  // intermède actif : base partagée si présente (signal du MJ), sinon le premier intermède
- I.actif=async(cb)=>{const defaut=I.intermedes[0].id;
-  if(!(window.claude&&window.claude.use)||window.__LOCAL){cb(defaut,true);return;}
-  try{const db=await window.claude.use('db');if(!db){cb(defaut,true);return;}
+ // textes modifiés par le MJ dans la console (public/intermedes) : ils remplacent ceux du fichier
+ I.appliquer=o=>{const it=o&&o.items;if(!it)return;I.intermedes.forEach(X=>{const v=it[X.id];if(!v)return;Object.keys(v).forEach(k=>{if(k==='saynetes')Object.assign(X.saynetes,v.saynetes||{});else X[k]=v[k];});});};
+ I.actif=async(cb)=>{const defaut=I.intermedes[0].id;let db=null;
+  try{db=window.claude&&window.claude.use?await window.claude.use('db'):null;}catch(e){}
+  if(db){try{const q=await db.doc('public/intermedes').get();if(q.exists)I.appliquer(q.data());}catch(e){}}
+  if(!db||window.__LOCAL){cb(defaut,true);return;}
+  try{
    db.doc('public/etat').onSnapshot(s=>{const e=s.exists?s.data():{};cb(e.intermede||'',false);},()=>cb(defaut,true));}catch(e){cb(defaut,true);}};
  I.monter=(el,pj)=>{I.style();el.classList.add('evint');
   const peindre=(iid,horsLigne)=>{const X=I.intermedes.find(x=>x.id===iid),S=X&&X.saynetes[pj];

@@ -57,6 +57,8 @@ a{color:var(--jeu)}
 .cfiche>div p{margin:0 0 .75em}.cfiche>div p:first-of-type{color:#eef8f6}
 .cfiche>div b,.cfiche>div strong{color:var(--jeu);font-weight:600}
 .cfiche .legbtn{margin-top:6px}
+.edl{display:block;margin:0 0 10px;font-size:13px;color:var(--dim)}.edl small{color:var(--dim);opacity:.8}.edl textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;background:transparent;border:1px solid var(--line);color:inherit;font:15px/1.45 'Barlow',sans-serif;padding:8px;resize:vertical}.edl textarea:focus{border-color:var(--jeu);outline:none}.edfs{border:1px solid var(--line);padding:8px 12px 2px;margin:0 0 12px}.edfs legend{font:600 11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--jeu);padding:0 6px}.edh{font-size:15px;text-transform:uppercase;color:var(--jeu);margin:14px 0 8px}.edbtn{margin:0 0 10px}#fen{max-width:860px}
+
 .caisse .ligne{gap:8px}.caisse input{width:130px;background:transparent;border:1px solid var(--line);color:inherit;font:600 16px 'Barlow',sans-serif;padding:8px;text-align:right}.caisse select{background:var(--pan);border:1px solid var(--line);color:inherit;font:500 14px 'Barlow',sans-serif;padding:9px 6px}
 /* fiche de lieu sous la carte, quartiers */
 .fichelieu{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:16px;border-color:var(--jeu)}
@@ -394,14 +396,14 @@ details>div p{margin:0 0 8px}
  </div>
 </div>
 
-<div class="verpied hidden" id="verpied" aria-hidden="true">Console v059 · édition autonome · 13 déc. 2026</div>
+<div class="verpied hidden" id="verpied" aria-hidden="true">Console v060 · édition autonome · 13 déc. 2026</div>
 <dialog id="fen" aria-labelledby="fentitre"><header><span id="fenkick">EVE · CONNEXION</span><button class="xclose" id="fenfermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="fencorps"></div></dialog>
 <dialog id="evebox" aria-labelledby="evetitre"><header><span>TRANSMISSION · EVE → M. JOHNSON</span><button class="xclose" id="evefermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="evecorps"></div></dialog>
-<script src="./data/donnees.js?v=059"></script>
-<script src="./base-locale.js?v=059"></script>
+<script src="./data/donnees.js?v=060"></script>
+<script src="./base-locale.js?v=060"></script>
 <script src="./lib/qrcode.min.js"></script>
-<script src="./intermedes.js"></script>
-<script src="./etapes.js"></script>
+<script src="./intermedes.js?v=060"></script>
+<script src="./etapes.js?v=060"></script>
 <script>
 if(/^#fiche-[a-z]+(\.[0-9a-f]+)?$/.test(location.hash)||/^#maj-[a-z]*$/.test(location.hash))location.replace('./fiche.html'+location.hash);
 </script>
@@ -741,7 +743,7 @@ async function sauverFaction(id){const p=M.puissances[id];if(!p)return;
  try{const d=await db.doc('mj/puissances').get();const base=d.exists?JSON.parse(JSON.stringify(d.data().items||{})):{};base[id]=p;Object.keys(base).forEach(k=>{if(k!==id)M.puissances[k]=base[k];});await db.doc('mj/puissances').set({items:base});vueEve();}catch(e){alerte('Faction non enregistrée ('+(e.code||e)+')');}}
 function ouvrirFen(kick,html){$('fenkick').textContent=kick;$('fencorps').innerHTML=html;const d=$('fen');try{d.showModal();}catch(e){d.setAttribute('open','');}setTimeout(()=>$('fenfermer').focus(),0);}
 $('fenfermer').onclick=()=>$('fen').close();
-$('fen').addEventListener('click',e=>{const fs=e.target.closest('[data-facsave]');if(fs){sauverFaction(fs.dataset.facsave);return;}const ls=e.target.closest('[data-legsave]');if(ls){sauverLegende(ls.dataset.legsave);return;}if(e.target===$('fen'))$('fen').close();if(e.target.closest('#fenouvrir')){const w=window.open(lienRunners,'assets-eve','popup=yes,width=1280,height=800,left=80,top=60');if(!w){const b=e.target.closest('#fenouvrir');b.querySelector('small').textContent='Fenêtre bloquée par le navigateur : utilisez « Copier le lien » ci-dessous';}return;}if(e.target.closest('#fencopier')){navigator.clipboard.writeText(lienRunners).then(()=>{e.target.closest('#fencopier').innerHTML='Lien copié<small>collez-le dans la fenêtre</small>';}).catch(()=>{});}});
+$('fen').addEventListener('click',e=>{if(e.target.closest('[data-edsave]')){edSauver();return;}const fs=e.target.closest('[data-facsave]');if(fs){sauverFaction(fs.dataset.facsave);return;}const ls=e.target.closest('[data-legsave]');if(ls){sauverLegende(ls.dataset.legsave);return;}if(e.target===$('fen'))$('fen').close();if(e.target.closest('#fenouvrir')){const w=window.open(lienRunners,'assets-eve','popup=yes,width=1280,height=800,left=80,top=60');if(!w){const b=e.target.closest('#fenouvrir');b.querySelector('small').textContent='Fenêtre bloquée par le navigateur : utilisez « Copier le lien » ci-dessous';}return;}if(e.target.closest('#fencopier')){navigator.clipboard.writeText(lienRunners).then(()=>{e.target.closest('#fencopier').innerHTML='Lien copié<small>collez-le dans la fenêtre</small>';}).catch(()=>{});}});
 $('bconnex').onclick=()=>ouvrirFen('EVE · CONNEXION AUX AGENTS',`<h2 id="fentitre">Afficher l’écran des Agents au vidéoprojecteur</h2>
  <ol><li><b>Branchez le vidéoprojecteur</b>, puis <b>étendez l’écran</b> (au lieu de le dupliquer) :<br>Windows : <kbd>Windows</kbd> + <kbd>P</kbd>, puis « Étendre ».<br>Mac : Réglages Système › Écrans, puis choisissez « Étendre » plutôt que « Recopier ».</li>
  <li><b>Ouvrez la fenêtre des Agents</b> avec le bouton ci-dessous : elle s’ouvre dans une nouvelle fenêtre du navigateur, séparée de celle-ci.</li>
@@ -838,12 +840,12 @@ function ouvrirEve(k){
  const bC=cons.length?`<details${xp?'':' open'}><summary>${sc?'Conseils pour cette scène':k==='ouverture'?'Conseils pour ce récit':'Conseils d’EVE'}</summary><div>${icones(paras(cons))}</div></details>`:'';
  const bA=appro?`<details${xp?' open':''}><summary>Approfondissements</summary><div>${appro}</div></details>`:'';
  const bR=regl?`<details${xp?'':' open'}><summary>Règles · aide-mémoire</summary><div>${regl}</div></details>`:'';
- $('evecorps').innerHTML=`<h2 id="evetitre">${t(titre)}</h2>${(xp?bA+bR+bC+bG:bG+bC+bR+bA)||'<p class="vide">EVE n’a rien à ajouter ici.</p>'}${E.murmure?`<p class="murmure">${t(E.murmure)}</p>`:''}`;
+ $('evecorps').innerHTML=`<h2 id="evetitre">${t(titre)}</h2>${(xp?bA+bR+bC+bG:bG+bC+bR+bA)||'<p class="vide">EVE n’a rien à ajouter ici.</p>'}${E.murmure?`<p class="murmure">${t(E.murmure)}</p>`:''}${owner&&!sc?edBtn('eve:'+k,'modifier les conseils et le murmure'):''}${owner&&sc?edBtn('eve:'+k,'modifier le murmure')+' '+edBtn('scene:'+k,'modifier conseils, lore et règles de la scène'):''}`;
  const d=$('evebox');try{d.showModal();}catch(e){d.setAttribute('open','');}
  setTimeout(()=>$('evefermer').focus(),0);
 }
 $('evefermer').onclick=()=>$('evebox').close();
-$('evebox').addEventListener('click',e=>{if(e.target===$('evebox'))$('evebox').close();});
+$('evebox').addEventListener('click',e=>{const ed=e.target.closest('[data-edit]');if(ed){$('evebox').close();ouvrirEdit(ed.dataset.edit);return;}if(e.target===$('evebox'))$('evebox').close();});
 // ---------- PARCOURS PAS À PAS · première partie (Session 1) ----------
 // Le MJ avance d'étape en étape ; chaque étape dit quoi faire et offre les boutons utiles. L'écran des Agents suit (bandeau d'étape).
 let pasN=0;try{pasN=+localStorage.getItem('eve-pas')||0;}catch(e){}
@@ -918,7 +920,7 @@ function rendrePas(it){return `<div class="panneau lecture fiche accueil"><div c
 function ongletRuns(){
  const C=M.chapitre;
  const nomSc=id=>id==='ouverture'?'Ouverture':id==='prologue'?'Prologue':id==='epilogue'?'Épilogue':'Scène '+M.scenes[id].num;
- let h=`<div class="kick">CHAPITRE ${t(C.numero)}</div><h1 style="font-size:34px;text-transform:uppercase;margin:2px 0 12px"><span class="surligne">${t(C.titre)}</span></h1>${eveBtn('runs')}
+ let h=`<div class="kick">CHAPITRE ${t(C.numero)}</div><h1 style="font-size:34px;text-transform:uppercase;margin:2px 0 12px"><span class="surligne">${t(C.titre)}</span></h1>${eveBtn('runs')}${edBtn('chapitre','modifier le titre, le résumé et les sessions')}
  ${parcoursHTML()}<details><summary>Résumé et livre du MJ</summary><div>${paras(C.synopsis)}<p>${C.pdf?`<a href="${esc(C.pdf)}" target="_blank" rel="noopener">Ouvrir le chapitre complet (PDF) ↗</a>`:'PDF du chapitre&nbsp;: bientôt disponible.'}</p></div></details>${repartitionHTML()}${materielHTML()}`;
  h+=C.sessions.map(s=>`<div class="sess">${t(s.titre)}</div><div class="scenes">${s.scenes.map(id=>`<button class="btn ${id===sceneCourante?'on':''}" data-scene="${id}">${nomSc(id)}<small>${t(id==='ouverture'?C.ouverture.titre:M.scenes[id].titre)}</small></button>`).join('')}</div>`).join('');
  return h+(sceneCourante==='ouverture'?vueOuverture():vueScene(M.scenes[sceneCourante]));
@@ -926,7 +928,7 @@ function ongletRuns(){
 function vignettes(keys){return `<div class="vignettes">${keys.map(k=>{const it=itemImage(k);return `<div class="vig${/^visages\//.test(k)||(M.images[k]||{}).casier==='visages'?' portrait':''}"><div class="vimg"><img src="${esc(it.image)}" alt="${t(it.titre)}" loading="lazy">${oeil(it)}</div><small>${t(it.titre)}</small><button class="legbtn${M.images[k]&&M.images[k].legende?' ok':''}" data-leg="image:${esc(k)}" title="${t((M.images[k]||{}).legende||'Ajouter une légende publique')}">${(M.images[k]||{}).legende?'✎ légende':'+ légende'}</button></div>`;}).join('')}</div>`;}
 function vueOuverture(){
  const O=M.chapitre.ouverture;
- let h=`<h2 style="font-size:28px;text-transform:uppercase;margin:6px 0 12px">${t(O.titre)}</h2>${eveBtn('ouverture')}
+ let h=`<h2 style="font-size:28px;text-transform:uppercase;margin:6px 0 12px">${t(O.titre)}</h2>${eveBtn('ouverture')}${edBtn('ouverture','modifier le récit d’ouverture et la novela')}
  <div class="blk">${vignettes(O.images)}</div>`;
  const parties=O.parties||(PROLOGUE&&PROLOGUE.parties);
  if(!parties&&!O.texte)return h+`<div class="blk"><p class="kick">Chargement du récit d’ouverture…</p></div>`;
@@ -943,7 +945,7 @@ function vueOuverture(){
  return h;
 }
 function vueScene(s){
- let h=`<div class="kick">${t(s.lieu)}</div><h2 style="font-size:30px;text-transform:uppercase;margin:4px 0 6px">${t(s.titre)}</h2>${eveBtn(s.id)}`;
+ let h=`<div class="kick">${t(s.lieu)}</div><h2 style="font-size:30px;text-transform:uppercase;margin:4px 0 6px">${t(s.titre)}</h2>${eveBtn(s.id)}${edBtn('scene:'+s.id,'modifier tous les textes de la scène')}`;
  if(s.infos.length)h+=`<div class="blk mj"><h3>EVE à Johnson · invisible aux Agents</h3>${paras(s.infos)}</div>`;
  if(s.images.length)h+=`<div class="blk"><h3>Images</h3>${vignettes(s.images)}</div>`;
  s.alire.forEach((a,i)=>{const it={ref:`lecture:${s.id}-${i}`,type:'lecture',titre:a.titre||s.titre,sous:s.lieu.replace(/^Lieu\s*:\s*/,''),texte:a.texte,image:s.images[0]?imgUrl(s.images[0]):''};
@@ -973,7 +975,7 @@ function ongletEquipe(){
  if(!equipe.length)return '<h1 style="font-size:30px;text-transform:uppercase">Équipe</h1><p class="vide">Aucun agent dans la base.</p>';
  return `<h1 style="font-size:30px;text-transform:uppercase;margin-bottom:6px">Équipe</h1>${eveBtn('equipe')}<p style="color:var(--dim);margin:0 0 12px">Deux niveaux&nbsp;: le dossier public (portrait, histoire, voix) est visible de toute la table dans l’onglet Équipe des Agents&nbsp;; le QR personnel ouvre, sur le seul téléphone du joueur, une connexion matricielle vers son secret et sa fiche${anarchy()?' Anarchy 2.0':sr5()?' Shadowrun 5':sr6()?' Shadowrun 6':' interactive'}. La loyauté reste ici.</p><div class="blk caisse"><h3>Verser à l’équipe</h3><div class="ligne"><input type="number" id="nyMontant" min="0" step="100" inputmode="numeric" placeholder="Montant" aria-label="Montant en nuyens"><b style="color:var(--acid)">¥</b><select id="nyMode" aria-label="Répartition"><option value="chacun">à chacun</option><option value="partage">à partager entre les ${equipe.length}</option></select><button class="btn on" data-caisse="1">Verser<small>paiement, prime</small></button><button class="btn" data-caisse="-1">Prélever<small>péage, dépense commune</small></button></div><p class="aide" id="nyMsg" style="margin:8px 0 0">Total de l’équipe&nbsp;: ${equipe.reduce((n,a)=>n+((equipeMJ[a.id]||{}).nuyens??500),0).toLocaleString('fr-FR')}&nbsp;¥</p></div>`+equipe.map(a=>{const m=equipeMJ[a.id]||{};
   const it={ref:'agent:'+a.id,type:'agent',...a};delete it.id;
-  return `<div class="blk" style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px"><img src="${esc(a.image)}" alt="" style="width:120px;height:180px;object-fit:cover"><div><h3>${t(a.nom)}${oeil(it)}</h3><div class="kick">${t(a.sous)}</div><p style="font-size:14px;color:var(--dim);margin:4px 0">${t(a.tags)}</p><div class="ny"><span>NUYENS</span><button class="btn pm" data-ny="${esc(a.id)}" data-d="-100" aria-label="Retirer 100 nuyens à ${t(prenom(a))}">−</button><input type="number" step="50" inputmode="numeric" value="${m.nuyens??500}" data-nyv="${esc(a.id)}" aria-label="Nuyens de ${t(prenom(a))}"><b>¥</b><button class="btn pm" data-ny="${esc(a.id)}" data-d="100" aria-label="Ajouter 100 nuyens à ${t(prenom(a))}">+</button></div>${m.loyaute?`<div class="rt" style="margin-top:6px">LOYAUTÉ EVO · ${m.loyaute}/10</div><div class="loy">${Array.from({length:10},(_,i)=>`<i class="${i<m.loyaute?'f':''}"></i>`).join('')}</div>`:''}${m.secret?`<div class="blk mj" style="margin:6px 0 0"><h3>Secret · pour le joueur seul</h3><p>${t(m.secret)}</p></div>`:''}${qrBox(a.id)}${anarchy()?lienPlus('./anarchy-'+a.id+'.html#mj','▤','Fiche Anarchy 2.0','La fiche A4 que voit le joueur, sans son secret'):sr5()?lienPlus('./sr5-'+a.id+'.html#mj','▤','Fiche Shadowrun 5','La fiche A4 que voit le joueur, sans son secret'):sr6()?lienPlus('./sr6-'+a.id+'.html#mj','▤','Fiche Shadowrun 6','La fiche A4 que voit le joueur, sans son secret'):''}<details style="margin-top:8px"><summary>Fiche complète${anarchy()||sr5()||sr6()?' (Protocole EVE)':''}</summary><div>${paras(a.hist)}<p><b>Voix</b>&nbsp;: ${t(a.voix)}</p><p style="font-style:italic">«&nbsp;${t(a.cit)}&nbsp;»</p>${statsHTML(a)}<p><b>Chrome</b>&nbsp;: ${t(a.chrome)}<br><b>Atout suggéré</b>&nbsp;: ${t(a.atout)}</p></div></details></div></div>`;}).join('');
+  return `<div class="blk" style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px"><img src="${esc(a.image)}" alt="" style="width:120px;height:180px;object-fit:cover"><div><h3>${t(a.nom)}${oeil(it)}</h3><div class="kick">${t(a.sous)}</div><p style="font-size:14px;color:var(--dim);margin:4px 0">${t(a.tags)}</p><div class="ny"><span>NUYENS</span><button class="btn pm" data-ny="${esc(a.id)}" data-d="-100" aria-label="Retirer 100 nuyens à ${t(prenom(a))}">−</button><input type="number" step="50" inputmode="numeric" value="${m.nuyens??500}" data-nyv="${esc(a.id)}" aria-label="Nuyens de ${t(prenom(a))}"><b>¥</b><button class="btn pm" data-ny="${esc(a.id)}" data-d="100" aria-label="Ajouter 100 nuyens à ${t(prenom(a))}">+</button></div>${m.loyaute?`<div class="rt" style="margin-top:6px">LOYAUTÉ EVO · ${m.loyaute}/10</div><div class="loy">${Array.from({length:10},(_,i)=>`<i class="${i<m.loyaute?'f':''}"></i>`).join('')}</div>`:''}${m.secret?`<div class="blk mj" style="margin:6px 0 0"><h3>Secret · pour le joueur seul</h3><p>${t(m.secret)}</p></div>`:''}${qrBox(a.id)}${anarchy()?lienPlus('./anarchy-'+a.id+'.html#mj','▤','Fiche Anarchy 2.0','La fiche A4 que voit le joueur, sans son secret'):sr5()?lienPlus('./sr5-'+a.id+'.html#mj','▤','Fiche Shadowrun 5','La fiche A4 que voit le joueur, sans son secret'):sr6()?lienPlus('./sr6-'+a.id+'.html#mj','▤','Fiche Shadowrun 6','La fiche A4 que voit le joueur, sans son secret'):''}${edBtn('agent:'+a.id,'modifier le dossier et le secret')}<details style="margin-top:8px"><summary>Fiche complète${anarchy()||sr5()||sr6()?' (Protocole EVE)':''}</summary><div>${paras(a.hist)}<p><b>Voix</b>&nbsp;: ${t(a.voix)}</p><p style="font-style:italic">«&nbsp;${t(a.cit)}&nbsp;»</p>${statsHTML(a)}<p><b>Chrome</b>&nbsp;: ${t(a.chrome)}<br><b>Atout suggéré</b>&nbsp;: ${t(a.atout)}</p></div></details></div></div>`;}).join('');
 }
 function ongletSprawl(){
  const pts=Object.entries(M.lieux).filter(([,l])=>l.x!=null).map(([id,l])=>{reg(itemLieu(id));return {ref:'lieu:'+id,titre:l.nom,x:l.x,y:l.y,...LAB(l),q:l.type==='quartier',connu:connu('lieu:'+id)};});
@@ -1017,7 +1019,7 @@ function ongletVisages(){
  const nomScene=id=>!id||!M.scenes[id]?'':id==='prologue'?'Prologue':id==='epilogue'?'Épilogue':'Scène '+M.scenes[id].num;
  return `<h1 style="font-size:30px;text-transform:uppercase;margin-bottom:12px">Contacts</h1>${eveBtn('visages')}<div class="contacts">`+Object.entries(M.visages).filter(([id,v])=>!v.absent).map(([id,v])=>{
   const f=(Array.isArray(v.fiche)?v.fiche:[]).filter((x,i)=>!(i===0&&titreFiche(x)));
-  return `<article class="contact"><div class="ctop">${v.image?`<img src="${esc(v.image)}" alt="">`:'<div class="ph">portrait<br>à venir</div>'}<div class="cid"><b>${t(v.nom)}</b><span class="cmeta">${[v.meta,v.role].filter(Boolean).map(t).join(' · ')}</span><span class="ctags">${v.niveau?`<i>Niveau ${v.niveau}</i>`:''}${nomScene(v.scene)?`<i>${t(nomScene(v.scene))}</i>`:''}${connu('visage:'+id)?'<i class="on">connu des Agents</i>':''}</span></div>${oeil(itemVisage(id))}</div><p class="cleg">${v.legende?`<span>Légende publique&nbsp;: ${t(v.legende)}</span>`:'<span class="vide">Pas de légende publique pour le portrait.</span>'}<button class="legbtn${v.legende?' ok':''}" data-leg="visage:${esc(id)}">${v.legende?'✎ modifier':'+ légende'}</button></p>${jauge('c',id,v,v.nom)}${niveau==='expert'&&v.jeu?ficheJeu(v):''}<details class="cfiche"><summary>Fiche · ${t(v.nom.replace(/\s*«.*?»\s*/g,' ').trim())}</summary><div>${f.length?parasF(f):'<p class="vide">Fiche à venir.</p>'}</div></details></article>`;}).join('')+'</div>';
+  return `<article class="contact"><div class="ctop">${v.image?`<img src="${esc(v.image)}" alt="">`:'<div class="ph">portrait<br>à venir</div>'}<div class="cid"><b>${t(v.nom)}</b><span class="cmeta">${[v.meta,v.role].filter(Boolean).map(t).join(' · ')}</span><span class="ctags">${v.niveau?`<i>Niveau ${v.niveau}</i>`:''}${nomScene(v.scene)?`<i>${t(nomScene(v.scene))}</i>`:''}${connu('visage:'+id)?'<i class="on">connu des Agents</i>':''}</span></div>${oeil(itemVisage(id))}</div><p class="cleg">${v.legende?`<span>Légende publique&nbsp;: ${t(v.legende)}</span>`:'<span class="vide">Pas de légende publique pour le portrait.</span>'}<button class="legbtn${v.legende?' ok':''}" data-leg="visage:${esc(id)}">${v.legende?'✎ modifier':'+ légende'}</button></p>${jauge('c',id,v,v.nom)}${niveau==='expert'&&v.jeu?ficheJeu(v):''}${edBtn('visage:'+id,'modifier nom, fiche et légende')}<details class="cfiche"><summary>Fiche · ${t(v.nom.replace(/\s*«.*?»\s*/g,' ').trim())}</summary><div>${f.length?parasF(f):'<p class="vide">Fiche à venir.</p>'}</div></details></article>`;}).join('')+'</div>';
 }
 const REL={'-2':'Ennemi','-1':'Méfiant','0':'Neutre','1':'Bienveillant','2':'Allié'};
 const RELF={'-2':'Agents traqués','-1':'Agents surveillés','0':'Agents ignorés','1':'Agents tolérés','2':'Agents protégés'};
@@ -1052,11 +1054,11 @@ function ongletPuissances(){
  return `<h1 style="font-size:30px;text-transform:uppercase;margin-bottom:12px">Factions</h1>${eveBtn('puissances')}<div class="grid2">`+Object.entries(M.puissances).map(([id,p])=>{
   const emb=`./img/emblemes/${id}.webp`;const it={ref:'puissance:'+id,type:'puissance',titre:p.nom,sous:'Faction',image:emb,texte:p.public?[p.public]:[]};
   return `<div class="blk" style="margin:0"><div class="embl"><img class="esocle" src="./img/emblemes/socle.webp" alt="" aria-hidden="true"><img class="eholo" src="./img/emblemes/${id}-holo.webp" data-zoom="${emb}" alt="Emblème holographique de ${t(p.nom)}" onerror="this.closest('.embl').remove()"></div><h3>${t(p.nom)}${oeil(it)}</h3><p style="font-size:14px">${t(p.public||'—')}</p>
-  ${jauge('f',id,p,p.nom)}<details class="cfiche"><summary>Ce que je sais · ${t(p.nom)}</summary><div>${parasTexte(p.lore).length?parasF(parasTexte(p.lore)):'<p class="vide">Je n’ai encore rien à te dire sur eux.</p>'}<button class="legbtn" data-faction="${esc(id)}">✎ modifier le dossier et la présentation</button></div></details></div>`;}).join('')+`</div>`;
+  ${jauge('f',id,p,p.nom)}<details class="cfiche"><summary>Ce que je sais · ${t(p.nom)}</summary><div>${parasTexte(p.lore).length?parasF(parasTexte(p.lore)):'<p class="vide">Je n’ai encore rien à te dire sur eux.</p>'}${edBtn('faction:'+id,'modifier le nom, la présentation et le dossier')}</div></details></div>`;}).join('')+`</div>`;
 }
 function planquesHTML(){
- return `<h2 class="sect">Planques de l’équipe</h2><div class="grid2">`+M.planque.map(p=>{const it={ref:'planque:'+p.id,type:'planque',titre:p.nom,sous:'Planque',image:p.image,texte:p.public};
-  return `<div class="blk" style="margin:0"><img src="${esc(p.image)}" alt="" style="width:100%;height:150px;object-fit:cover;display:block;margin-bottom:8px"><h3>${t(p.nom)}${oeil(it)}</h3>${paras(p.public)}${p.lien?lienPlus(p.lien,'⌖','Ouvrir le plan interactif','Pour explorer les lieux pièce par pièce'):''}</div>`;}).join('')+`</div>`;
+ return `<h2 class="sect">Planques de l’équipe</h2><div class="grid2">`+M.planque.map((p,pi)=>{const it={ref:'planque:'+p.id,type:'planque',titre:p.nom,sous:'Planque',image:p.image,texte:p.public};
+  return `<div class="blk" style="margin:0"><img src="${esc(p.image)}" alt="" style="width:100%;height:150px;object-fit:cover;display:block;margin-bottom:8px"><h3>${t(p.nom)}${oeil(it)}</h3>${paras(p.public)}${edBtn('planque:'+pi)}${p.lien?lienPlus(p.lien,'⌖','Ouvrir le plan interactif','Pour explorer les lieux pièce par pièce'):''}</div>`;}).join('')+`</div>`;
 }
 function ongletPlanque(){return ongletSprawl();}
 
@@ -1112,7 +1114,7 @@ $('centre').addEventListener('dblclick',e=>{const b=e.target.closest('.holo.edit
 // Pendant le glisser, le relâchement produit aussi un clic : il ne fait rien sur un point en édition.
 $('centre').addEventListener('click',async e=>{
  const ev=e.target.closest('[data-eve]');if(ev){ouvrirEve(ev.dataset.eve);return;}
- const fc=e.target.closest('[data-faction]');if(fc){editerFaction(fc.dataset.faction);return;}
+ const edc=e.target.closest('[data-edit]');if(edc){ouvrirEdit(edc.dataset.edit);return;}const fc=e.target.closest('[data-faction]');if(fc){editerFaction(fc.dataset.faction);return;}
  const pn=e.target.closest('[data-pasn]');if(pn){allerPas(+pn.dataset.pasn);return;}
  const pv=e.target.closest('[data-pasvoir]');if(pv){if(niveau==='expert'){parcoursXp=pv.dataset.pasvoir==='1';vueEve();return;}parcoursVu=pv.dataset.pasvoir==='1';try{localStorage.setItem('eve-parcours',parcoursVu?'oui':'non');}catch(x){}vueEve();return;}
  const pa=e.target.closest('[data-pasact]');if(pa){actionPas(pa.dataset.pasact);return;}
@@ -1219,6 +1221,7 @@ async function chargerMJ(){
  M={images:cp(d.images.items||{}),chapitre:cp(C),visages:JSON.parse(JSON.stringify(d.visages.items||{})),lieux:cp(d.lieux.items||{}),puissances:JSON.parse(JSON.stringify(d.puissances.items||{})),planque:cp(d.planque.items||[]),scenes:Object.fromEntries(C.ordre.map((id,k)=>[id,cp(sc[k].data())]))};
  try{const qc=await db.doc('mj/ch1-correctifs').get();if(qc.exists)appliquerCorrectifs(cp(qc.data()));}catch(e){}
  if(STOCKAGE_LOCAL)Object.assign(M.images,await imagesLocales());
+ try{const qi=await db.doc('public/intermedes').get();if(qi.exists&&window.EVE_INTER&&EVE_INTER.appliquer)EVE_INTER.appliquer(qi.data());}catch(e){}
  vueEve();
 }
 
@@ -1333,10 +1336,10 @@ function ongletEntre(){const I=window.EVE_INTER;if(!I)return '<p class="aide">Te
  let h=`<h1 style="font-size:30px;text-transform:uppercase;margin-bottom:4px">Intermèdes</h1><div class="kk" style="font:600 12px ui-monospace,monospace;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;margin-bottom:12px">${t(X.sous)}</div>
  <p class="aide" style="max-width:820px">Entre deux chapitres, chaque Agent joué vit un ou deux mois dans les Ombres. Sur sa fiche, onglet « Intermède », il lit son histoire et fait un choix, seul et en secret. Il vous annonce ensuite sa lettre : cliquez sur « Appliquer » pour mettre à jour ses nuyens, ses contacts et les jauges. Pas de jet de dés.</p>
  <div class="ligne" style="margin:10px 0 18px"><button class="btn${ouvert?' on':''}" data-interouvre="${ouvert?'':X.id}">${ouvert?'Fermer l’intermède':'Ouvrir l’intermède aux Agents'}<small>${ouvert?'les fiches n’affichent plus l’histoire':'l’histoire apparaît sur chaque fiche'}</small></button></div>
- <p class="lirebox" style="padding:10px 14px;font-style:italic">${t(X.intro)}</p><div class="entre">`;
+ <p class="lirebox" style="padding:10px 14px;font-style:italic">${t(X.intro)}</p>${edBtn('inter','modifier le titre et l’introduction')}<div class="entre">`;
  const ags=(equipe.length?equipe:Object.keys(X.saynetes).map(id=>({id,nom:id})));
  ags.forEach(a=>{const S=X.saynetes[a.id];if(!S)return;const actif=!J.length||J.includes(a.id),app=fait[a.id];
-  h+=`<div class="ag${actif?'':' off'}"><div class="kk">${t(prenom(a))}${actif?'':' · non joué'}</div><h3>${t(S.titre)}</h3>
+  h+=`<div class="ag${actif?'':' off'}"><div class="kk">${t(prenom(a))}${actif?'':' · non joué'}</div><h3>${t(S.titre)}</h3>${edBtn('inter:'+a.id,'modifier le récit et les choix')}
   <details><summary>Lire le récit</summary>${S.recit.map(p=>`<p>${t(p)}</p>`).join('')}</details><div class="chx">`+
   S.choix.map(c=>{const on=app===c.c;return `<div class="cx${on?' on':''}"><b class="l">${t(c.c)}</b><div><div>${t(c.label)}</div><div class="ef">${c.effets.map(e=>t(I.effetTexte(e,interNom))).join(' · ')}</div><details><summary>Suite</summary>${c.suite.map(p=>`<p>${t(p)}</p>`).join('')}</details></div>
    <div>${on?`<button class="btn" data-interannule="${X.id}:${a.id}">✓ Appliqué<small>annuler</small></button>`:app?'':`<button class="btn" data-interapp="${X.id}:${a.id}:${c.c}" ${actif?'':'disabled'}>Appliquer<small>choix ${t(c.c)}</small></button>`}</div></div>`;}).join('')+`</div></div>`;});
@@ -1359,6 +1362,68 @@ document.addEventListener('click',async e=>{
  if(u){const [iid,pj]=u.dataset.interannule.split(':');const c=(M.entre[iid]||{})[pj];if(!c)return;if(!u.dataset.ok){u.dataset.ok='1';u.innerHTML='Confirmer<small>annuler les effets</small>';return;}
   try{await interEffets(iid,pj,c,-1);delete M.entre[iid][pj];await db.doc('mj/entre').set(M.entre);}catch(err){alerte('Annulation impossible ('+(err.code||err.message||err)+')');}vueEve();}
 });
+
+// ---------- éditeur de textes du MJ : tous les textes de la campagne sont modifiables ----------
+const EDLAB={nom:'Nom',meta:'Métatype',role:'Rôle',legende:'Légende publique (sous l’image)',fiche:'Fiche',jeu:'Fiche de jeu',niveau:'Niveau',veut:'Veut',cache:'Cache',offre:'Offre',reac:'Réaction selon la jauge','-2':'Jauge −2','-1':'Jauge −1','0':'Jauge 0','1':'Jauge +1','2':'Jauge +2',titre:'Titre',lieu:'Lieu',infos:'EVE à Johnson · invisible aux Agents',alire:'Connexion aux Agents · texte lu',texte:'Texte',eve:'Message d’EVE sur le commlink',dev:'Déroulé de la scène',conseils:'Conseils',lore:'Lore',pnj:'PNJ',secrets:'Secrets effleurés',agent:'Agent',note:'Note pour Johnson',transmissions:'Transmissions',lignes:'Lignes',public:'Présentation pour les Agents',synopsis:'Résumé',sessions:'Sessions',parties:'Novela',encart:'Encart pour Johnson',murmure:'Murmure d’EVE',approfondir:'Approfondissements',contexte:'Situation',reussite:'Réussite',echec:'Échec',sous:'Sous-titre',tags:'Mots-clés',hist:'Histoire',voix:'Voix',cit:'Citation',chrome:'Chrome',atout:'Atout suggéré',secret:'Secret · pour le joueur seul',recit:'Récit',choix:'Choix',label:'Intitulé du choix',suite:'Suite du choix',intro:'Introduction',zone:'Zone'};
+const EDSKIP=new Set(['id','image','imageId','url','x','y','lx','ly','relation','horloge','max','visible','scene','lieux','images','ordre','casier','cle','loyaute','num','numero','competence','seuil','assets','pdf','ambiance','liens','effets','c','visages','tests','jet','origine','absent','perso','type','lien','nuyens','scenes','livre','version','stats','ordre']);
+let EDCTX=null;
+const edRows=s=>Math.min(16,Math.max(2,Math.ceil(s.length/85)+(s.match(/\n/g)||[]).length));
+function edZone(label,val,path,src,arr){return `<label class="edl">${t(label)}${arr?' <small>(un paragraphe par ligne vide)</small>':''}<textarea data-edp="${esc(JSON.stringify(path))}" data-eds="${esc(JSON.stringify(src))}"${arr?' data-arr="1"':''} rows="${edRows(val)}">${esc(val)}</textarea></label>`;}
+function edVal(v,path,src,label){
+ if(typeof v==='string')return edZone(label,v,path,src,false);
+ if(Array.isArray(v)){if(!v.length)return '';
+  if(v.every(x=>typeof x==='string'))return edZone(label,v.join('\n\n'),path,src,true);
+  const parts=v.map((x,i)=>edVal(x,[...path,i],src,(Array.isArray(x)?label:((x&&x.titre)||label))+' · '+(i+1))).join('');
+  return parts?`<fieldset class="edfs"><legend>${t(label)}</legend>${parts}</fieldset>`:'';}
+ if(v&&typeof v==='object'){const parts=Object.keys(v).filter(k=>!EDSKIP.has(k)).map(k=>edVal(v[k],[...path,k],src,EDLAB[k]||k)).join('');
+  return parts?`<fieldset class="edfs"><legend>${t(label)}</legend>${parts}</fieldset>`:'';}
+ return '';}
+function edCible(c){const src={doc:c.doc,item:c.item==null?null:c.item},o=c.obj||{};
+ const ks=c.keys||Object.keys(o).filter(k=>!EDSKIP.has(k));
+ const h=ks.map(k=>{let v=o[k];if(v===undefined||v===null)v=c.keys?'':v;return edVal(v,[...(c.path||[]),k],src,EDLAB[k]||k);}).join('');
+ return c.label?`<h3 class="edh">${t(c.label)}</h3>${h}`:h;}
+const edGet=async p=>{const d=await db.doc(p).get();return d.exists?JSON.parse(JSON.stringify(d.data())):{};};
+function edSet(o,p,v){let r=o;for(let i=0;i<p.length-1;i++){const k=p[i];if(r[k]==null||typeof r[k]!=='object')r[k]=typeof p[i+1]==='number'?[]:{};r=r[k];}r[p[p.length-1]]=v;}
+function edHas(o,p){let r=o;for(const k of p){if(r==null||typeof r!=='object'||!(k in r))return false;r=r[k];}return true;}
+async function ouvrirEdit(cle){if(!M)return;const [k,id]=cle.split(/:(.+)/);const C=[],seeds=[];let titre='';
+ try{
+ if(k==='chapitre'){titre='Chapitre '+(M.chapitre.numero||'');C.push({doc:'mj/ch1',obj:await edGet('mj/ch1'),keys:['titre','synopsis','sessions']});}
+ else if(k==='ouverture'){const d=await edGet('mj/ch1'),O=d.ouverture||{};if(!O.parties&&PROLOGUE&&PROLOGUE.parties){O.parties=JSON.parse(JSON.stringify(PROLOGUE.parties));seeds.push({doc:'mj/ch1',item:null,path:['ouverture','parties'],value:O.parties});}
+  titre='Récit d’ouverture';C.push({doc:'mj/ch1',path:['ouverture'],obj:O,keys:['titre','note','parties']});}
+ else if(k==='scene'){const s=M.scenes[id];titre=(id==='prologue'?'Prologue':id==='epilogue'?'Épilogue':'Scène '+s.num)+' · '+s.titre;
+  C.push({doc:'mj/ch1-'+id,obj:await edGet('mj/ch1-'+id)});const c=await edGet('mj/ch1-correctifs');
+  if(c.jets&&c.jets[id])C.push({doc:'mj/ch1-correctifs',path:['jets',id],obj:c.jets[id],keys:['contexte','reussite','echec'],label:'Jet suggéré · '+c.jets[id].competence});}
+ else if(k==='visage'){const d=await edGet('mj/visages');const v=(d.items||{})[id]||M.visages[id];titre=v.nom;C.push({doc:'mj/visages',item:id,obj:v,keys:['nom','meta','role','legende','fiche','jeu']});}
+ else if(k==='faction'){const d=await edGet('mj/puissances');const p=(d.items||{})[id]||M.puissances[id];titre=p.nom;
+  if(p.note){p.lore=[...parasTexte(p.lore),p.note];}C.push({doc:'mj/puissances',item:id,obj:{nom:p.nom,public:p.public||'',lore:parasTexte(p.lore)},keys:['nom','public','lore']});}
+ else if(k==='planque'){const d=await edGet('mj/planque');const p=(d.items||[])[+id];if(!p)return;titre=p.nom;C.push({doc:'mj/planque',item:+id,obj:p,keys:['nom','public']});}
+ else if(k==='agent'){const a=equipe.find(x=>x.id===id);if(!a)return;titre=a.nom;C.push({doc:'equipe/'+id,obj:await edGet('equipe/'+id),keys:['nom','sous','tags','hist','voix','cit','chrome','atout']});
+  const q=await edGet('mj/equipe');C.push({doc:'mj/equipe',item:id,obj:{secret:((q.items||{})[id]||{}).secret||''},keys:['secret'],label:'Pour le MJ'});}
+ else if(k==='eve'){const d=await edGet('mj/eve');const E=(d.items||{})[id]||{};titre='Transmission d’EVE';C.push({doc:'mj/eve',item:id,obj:{murmure:E.murmure||'',conseils:E.conseils||[],approfondir:E.approfondir||[]},keys:['murmure','conseils','approfondir']});}
+ else if(k==='inter'){const I=window.EVE_INTER,X=I&&I.intermedes[0];if(!X)return;
+  if(id){const S=X.saynetes[id];titre=S.titre;seeds.push({doc:'public/intermedes',item:X.id,path:['saynetes',id],value:JSON.parse(JSON.stringify(S))});C.push({doc:'public/intermedes',item:X.id,path:['saynetes',id],obj:S,keys:['titre','recit','choix']});}
+  else{titre=X.titre;C.push({doc:'public/intermedes',item:X.id,obj:X,keys:['titre','sous','intro']});}}
+ else return;
+ }catch(e){alerte('Lecture impossible ('+(e.code||e.message||e)+')');return;}
+ EDCTX={seeds};
+ ouvrirFen('Modifier les textes · '+titre,`<p class="aide" style="margin:0 0 10px">Vos changements remplacent le texte du livre dans cette console. Gardez une sauvegarde (onglet Supervision) avant de grands changements.</p><div class="edform">${C.map(edCible).join('')}</div><div class="ligne" style="position:sticky;bottom:0;background:#0b1012;padding:8px 0"><button class="btn on" data-edsave="1">Enregistrer<small>tous les champs</small></button><span id="edmsg" class="aide"></span></div>`);}
+async function edSauver(){const zs=[...document.querySelectorAll('#fencorps [data-edp]')];const par={};
+ zs.forEach(z=>{const s=JSON.parse(z.dataset.eds);(par[s.doc]=par[s.doc]||[]).push(z);});const msg=$('edmsg');if(msg)msg.textContent='Enregistrement…';
+ try{for(const [doc,L] of Object.entries(par)){const data=await edGet(doc);
+   const racine=s=>{if(s.item==null)return data;if(data.items==null)data.items=typeof s.item==='number'?[]:{};if(data.items[s.item]==null)data.items[s.item]={};return data.items[s.item];};
+   (EDCTX&&EDCTX.seeds||[]).filter(x=>x.doc===doc).forEach(x=>{const r=racine(x);if(!edHas(r,x.path))edSet(r,x.path,x.value);});
+   L.forEach(z=>{const s=JSON.parse(z.dataset.eds),p=JSON.parse(z.dataset.edp);const v=z.dataset.arr?z.value.split(/\n\s*\n/).map(y=>y.trim()).filter(Boolean):z.value.trim();edSet(racine(s),p,v);});
+   if(doc==='mj/puissances'&&data.items)Object.values(data.items).forEach(p=>{if(p&&p.lore&&p.note&&p.lore.includes(p.note))delete p.note;});
+   await db.doc(doc).set(data);edApres(doc,data);}
+  $('fen').close();vueEve();}catch(e){if(msg)msg.textContent='Enregistrement refusé ('+(e.code||e.message||e)+')';}}
+function edApres(doc,data){const cp=o=>JSON.parse(JSON.stringify(o||{}));
+ if(doc==='mj/visages')M.visages=cp(data.items);else if(doc==='mj/puissances')M.puissances=cp(data.items);else if(doc==='mj/planque')M.planque=cp(data.items||[]);
+ else if(doc==='mj/ch1'){const o=M.chapitre;M.chapitre=Object.assign(cp(data),{});if(o&&o.ouverture&&!M.chapitre.ouverture)M.chapitre.ouverture=o.ouverture;}
+ else if(/^mj\/ch1-correctifs$/.test(doc))Object.entries(data.jets||{}).forEach(([id,j])=>{if(M.scenes[id])M.scenes[id].jet=cp(j);});
+ else if(/^mj\/ch1-/.test(doc)){const id=doc.slice(7);const j=M.scenes[id]&&M.scenes[id].jet;M.scenes[id]=cp(data);if(j)M.scenes[id].jet=j;sansCritique(M.scenes[id]);}
+ else if(doc==='mj/eve')EVEDATA=cp(data.items);else if(doc==='mj/equipe')equipeMJ=cp(data.items);
+ else if(doc==='public/intermedes'&&window.EVE_INTER)EVE_INTER.appliquer(data);}
+const edBtn=(cle,lab)=>`<button class="legbtn edbtn" data-edit="${esc(cle)}">✎ ${lab||'modifier les textes'}</button>`;
 
 }
 
