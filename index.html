@@ -57,6 +57,15 @@ a{color:var(--jeu)}
 .cfiche>div p{margin:0 0 .75em}.cfiche>div p:first-of-type{color:#eef8f6}
 .cfiche>div b,.cfiche>div strong{color:var(--jeu);font-weight:600}
 .cfiche .legbtn{margin-top:6px}
+#carteplein{position:fixed;inset:0;z-index:1000;background:#04070a;touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none}
+#carteplein .cpvue{position:absolute;left:0;top:0;transform-origin:0 0;--z:1}#carteplein .holo{margin:0;border:0}
+#carteplein .pt{transform:translate(-50%,-50%) scale(calc(1/var(--z)))}#carteplein .lab{transform:translate(-50%,-50%) scale(calc(1/var(--z)))}
+#carteplein .lab.g{transform:translate(-12%,-50%) scale(calc(1/var(--z)))}#carteplein .lab.d{transform:translate(-88%,-50%) scale(calc(1/var(--z)))}
+#carteplein .cpx{position:fixed;top:10px;right:10px;width:46px;height:46px;font:700 22px/1 'Barlow',sans-serif;color:#fff;background:rgba(10,12,13,.85);border:1px solid var(--acid);cursor:pointer;z-index:2}
+#carteplein .cpaide{position:fixed;left:0;right:0;bottom:8px;text-align:center;font:500 12px ui-monospace,monospace;color:var(--dim);pointer-events:none;padding:0 60px}
+body.cpouvert{overflow:hidden}
+.cpbtn{position:absolute;top:8px;right:8px;z-index:6;font:600 13px 'Barlow',sans-serif;letter-spacing:.04em;color:var(--acid);background:rgba(10,12,13,.85);border:1px solid var(--acid);padding:6px 10px;cursor:pointer}
+
 .debutant [data-leg],.debutant [data-lieuedit],.debutant [data-lieunouveau],.debutant label:has([data-imglieu]),.debutant [data-depl]{display:none!important}
 .edl{display:block;margin:0 0 10px;font-size:13px;color:var(--dim)}.edl small{color:var(--dim);opacity:.8}.edl textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;background:transparent;border:1px solid var(--line);color:inherit;font:15px/1.45 'Barlow',sans-serif;padding:8px;resize:vertical}.edl textarea:focus{border-color:var(--jeu);outline:none}.edfs{border:1px solid var(--line);padding:8px 12px 2px;margin:0 0 12px}.edfs legend{font:600 11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--jeu);padding:0 6px}.edh{font-size:15px;text-transform:uppercase;color:var(--jeu);margin:14px 0 8px}.edbtn{margin:0 0 10px}#fen{max-width:860px}
 
@@ -530,7 +539,7 @@ function carteHTML(points,mode){
  // Chaque lieu : un point et une étiquette. L'étiquette peut être déplacée (lx, ly) ; un trait néon la relie alors à son point.
  const lab=p=>[p.lx!=null?p.lx:p.x,p.ly!=null?p.ly:Math.min(97,p.y+4.5)];
  const liens=points.filter(p=>p.lx!=null).map(p=>`<line data-l="${esc(p.ref.slice(5))}" x1="${p.x}" y1="${p.y}" x2="${p.lx}" y2="${p.ly}"/>`).join('');
- return `<div class="holo${mode==='edit'?' edit':''}${mode==='edit'&&aPlacer?' vise':''}"><img src="${CARTE}" alt="Carte holographique de Tacoma et Puyallup : Puget Sound à l’ouest, Commencement Bay et le port, la rivière Puyallup vers le sud-est, les Barrens volcaniques et le Rainier."><svg class="liens" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${liens}</svg>${points.map(p=>{
+ return `<div class="holo${mode==='edit'?' edit':''}${mode==='edit'&&aPlacer?' vise':''}"><img src="${CARTE}" alt="Carte holographique de Tacoma et Puyallup : Puget Sound à l’ouest, Commencement Bay et le port, la rivière Puyallup vers le sud-est, les Barrens volcaniques et le Rainier.">${mode==='edit'?'':'<button class="cpbtn" data-plein>⛶ Plein écran</button>'}<svg class="liens" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${liens}</svg>${points.map(p=>{
   const st=(p.q?' q':'')+(mode==='edit'?' edit'+(p.connu?'':' inconnu'):mode==='eve'?(etat.montre&&etat.montre.ref===p.ref?' montre':choix===p.ref?' choix':'')+(p.connu?'':' inconnu'):'');
   const id=p.ref.slice(5);
   const attr=mode==='edit'?`data-pt="${esc(id)}"`:mode==='eve'?`data-oeil="${esc(p.ref)}"`:`data-voir="${esc(p.ref)}"`;
@@ -964,7 +973,7 @@ function vueScene(s){
  h+=relHTML(s);
  if(s.eve&&s.eve.length){const it={ref:`eve:${s.id}`,type:'lecture',titre:'Message d’EVE',sous:'Commlink jetable · canal chiffré',texte:[...s.eve,'— EVE']};
   h+=`<div class="blk evemsg"><h3>EVE aux Agents · message sur le commlink${oeil(it)}</h3>${paras(s.eve)}<p class="aide" style="margin:6px 0 0">À montrer quand les Agents hésitent ou arrivent quelque part&nbsp;: EVE a tout préparé, c’est rassurant, pas inquiétant.</p></div>`;}
- (s.secrets||[]).forEach(x=>h+=`<div class="blk mj"><h3>🔒 Secret effleuré · ${t(x.agent)}</h3>${paras(x.texte)}<p class="aide" style="margin:6px 0 0">${t(x.note||'')}</p></div>`);
+ (s.secrets||[]).forEach(x=>h+=`<div class="blk mj"><h3>Secret effleuré · ${t(x.agent)}</h3>${paras(x.texte)}<p class="aide" style="margin:6px 0 0">${t(x.note||'')}</p></div>`);
  h+=materielHTML(s.id);
  s.transmissions.forEach((tr,i)=>{const it={ref:`transmission:${s.id}-${i}`,type:'transmission',titre:tr.titre,sous:'Transmission interceptée',lignes:tr.lignes};
   h+=`<div class="blk"><h3>${t(tr.titre)}${oeil(it)}</h3>${tr.url?lienPlus(tr.url,'▶','Lancer la transmission animée','Plein écran, à projeter pour la table'):''}<details><summary>Lire la transmission</summary><div>${rendreTerminal(it)}</div></details></div>`;});
@@ -1429,6 +1438,43 @@ function edApres(doc,data){const cp=o=>JSON.parse(JSON.stringify(o||{}));
  else if(doc==='mj/eve')EVEDATA=cp(data.items);else if(doc==='mj/equipe')equipeMJ=cp(data.items);
  else if(doc==='public/intermedes'&&window.EVE_INTER)EVE_INTER.appliquer(data);}
 const edBtn=(cle,lab)=>niveau!=='expert'?'':`<button class="legbtn edbtn" data-edit="${esc(cle)}">✎ ${lab||'modifier les textes'}</button>`;
+
+// ---------- carte du Sprawl en pleine page : pincer pour zoomer, glisser pour se déplacer ----------
+function ouvrirCartePlein(holo){
+ fermerCartePlein();
+ const ov=document.createElement('div');ov.id='carteplein';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Carte du Sprawl en pleine page');
+ ov.innerHTML=`<div class="cpvue"></div><button class="cpx" aria-label="Fermer la carte">✕</button><div class="cpaide">Pincez ou utilisez la molette pour zoomer · glissez pour vous déplacer · double-touchez pour recadrer</div>`;
+ const vue=ov.querySelector('.cpvue'),clone=holo.cloneNode(true);clone.querySelectorAll('[data-plein]').forEach(b=>b.remove());clone.querySelectorAll('.lab.on,.pt.on').forEach(x=>x.classList.remove('on'));
+ vue.appendChild(clone);document.body.appendChild(ov);document.body.classList.add('cpouvert');
+ const img=clone.querySelector('img');let z=1,x=0,y=0,W=0;
+ const pose=()=>{vue.style.transform=`translate(${x}px,${y}px) scale(${z})`;vue.style.setProperty('--z',z);};
+ const cadre=()=>{const r=(img.naturalWidth&&img.naturalHeight)?img.naturalWidth/img.naturalHeight:1.5;const vw=innerWidth,vh=innerHeight;W=Math.min(vw,vh*r);clone.style.width=W+'px';z=1;x=(vw-W)/2;y=(vh-W/r)/2;pose();if(vh>vw*1.2)zoomer(1.8,vw/2,vh/2);};
+ const borne=()=>{const h=clone.offsetHeight*z,w=W*z,vw=innerWidth,vh=innerHeight;x=w<=vw?(vw-w)/2:Math.min(0,Math.max(vw-w,x));y=h<=vh?(vh-h)/2:Math.min(0,Math.max(vh-h,y));};
+ const zoomer=(nz,cx,cy)=>{nz=Math.max(1,Math.min(6,nz));x=cx-(cx-x)*nz/z;y=cy-(cy-y)*nz/z;z=nz;borne();pose();};
+ if(img.complete)cadre();else{img.onload=cadre;img.onerror=cadre;}
+ const P=new Map();let d0=0,z0=1,bouge=0,dernierTap=0;
+ ov.addEventListener('pointerdown',e=>{if(e.target.closest('.cpx'))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});bouge=0;if(P.size===2){const [a,b]=[...P.values()];d0=Math.hypot(a.x-b.x,a.y-b.y);z0=z;}});
+ ov.addEventListener('pointermove',e=>{const p=P.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;
+  if(P.size===1){if(Math.abs(dx)+Math.abs(dy)>2)bouge+=Math.abs(dx)+Math.abs(dy);x+=dx;y+=dy;borne();pose();}
+  p.x=e.clientX;p.y=e.clientY;
+  if(P.size===2){const [a,b]=[...P.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);bouge=99;if(d0)zoomer(z0*d/d0,(a.x+b.x)/2,(a.y+b.y)/2);}});
+ const fin=e=>{P.delete(e.pointerId);if(P.size<2)d0=0;};
+ ov.addEventListener('pointerup',fin);ov.addEventListener('pointercancel',fin);
+ ov.addEventListener('wheel',e=>{e.preventDefault();zoomer(z*(e.deltaY<0?1.2:1/1.2),e.clientX,e.clientY);},{passive:false});
+ ov.addEventListener('click',e=>{
+  if(e.target.closest('.cpx')){fermerCartePlein();return;}
+  if(bouge>8){bouge=0;return;}
+  const now=Date.now();if(now-dernierTap<300&&!e.target.closest('.pt,.lab')){cadre();dernierTap=0;return;}dernierTap=now;
+  const pt=e.target.closest('.pt'),lab=e.target.closest('.lab.on');
+  const ref=pt?(pt.dataset.voir||pt.dataset.oeil):lab?lab.dataset.lref:null;if(!ref)return;
+  const l=clone.querySelector(`.lab[data-lref="${CSS.escape(ref)}"]`);
+  if(pt&&l&&!l.classList.contains('on')){clone.querySelectorAll('.lab.on,.pt.on').forEach(q=>q.classList.remove('on'));l.classList.add('on');pt.classList.add('on');return;}
+  // second toucher : action normale (ouvrir la fiche, ou montrer le lieu côté MJ)
+  fermerCartePlein();if(mode()==='runners'){vueRunner.detail=ref;vueRunners();window.scrollTo(0,0);return;}const orig=document.querySelector(`.holo [data-oeil="${CSS.escape(ref)}"]`);if(orig)orig.click();});
+ ov.addEventListener('keydown',e=>{if(e.key==='Escape')fermerCartePlein();});
+ addEventListener('resize',cadre);ov._cadre=cadre;setTimeout(()=>ov.querySelector('.cpx').focus(),0);}
+function fermerCartePlein(){const ov=document.getElementById('carteplein');if(!ov)return;removeEventListener('resize',ov._cadre);ov.remove();document.body.classList.remove('cpouvert');}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-plein]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const h=b.closest('.holo');if(h)ouvrirCartePlein(h);},true);
 
 }
 

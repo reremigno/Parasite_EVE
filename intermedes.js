@@ -10,14 +10,14 @@ window.EVE_INTER={
 "jo": {
 "titre": "La voix de Tala",
 "recit": [
-"Le commlink cousu dans votre gilet vibre un mardi, à trois heures du matin. Il n’a pas sonné depuis votre réveil dans la clinique. Vous pensiez que Tala vous croyait mort, comme tout le monde.",
+"Le commlink cousu dans votre gilet vibre un mardi, à trois heures du matin. Il n’a pas sonné depuis votre réveil dans la clinique, et depuis, vous n’avez plus osé lui envoyer un seul nuyen. Vous pensiez que Tala vous croyait mort, comme tout le monde.",
 "« Ils sont venus au stand, Jo. » Sa voix est basse, pour ne pas réveiller quelqu’un. « Des Rusty Nails. Un grand, avec un bras jaune. Ils disent que je leur dois deux mille pour la protection. Je ne leur dois rien. »",
 "Vous savez qui a un bras jaune. Vous savez aussi que vous êtes officiellement mort, qu’EVO a payé l’école de Winona et d’Elan jusqu’en juin, et qu’après juin, il n’y a plus rien. Tala se tait. Elle ne demande jamais. Elle attend."
 ],
 "choix": [
 {
 "c": "A",
-"label": "Envoyer l’argent, comme chaque mois, sans vous montrer",
+"label": "Envoyer l’argent, sans vous montrer",
 "suite": [
 "Vous virez deux mille nuyens par trois créditubes jetables, depuis trois quartiers différents. Tala paie. Ratchet repart avec son sourire et sa ferraille.",
 "Le mois suivant, il revient. Vous le saviez. On ne nourrit pas un chien errant une seule fois."
@@ -94,7 +94,7 @@ window.EVE_INTER={
 "label": "Jouer le jeu et lui vendre de fausses pistes",
 "suite": [
 "Vous la rencontrez dans un salon de thé d’International District. Vous lui racontez une histoire parfaite : des survivants partis vers le Sud, des noms qui ne mènent nulle part. Elle vous paie en créditube certifié, sans compter.",
-"En partant, elle vous serre la main. « À bientôt, Inès. » Givre ne vous adresse plus la parole de la journée."
+"En partant, elle vous serre la main. « À bientôt, Inès. » Givre ne vous adresse plus la parole de la journée. Le soir même, Kumo sait où vous avez pris le thé, et avec qui."
 ],
 "effets": [
 {
@@ -105,6 +105,11 @@ window.EVE_INTER={
 "t": "contact",
 "op": "+",
 "id": "ishida"
+},
+{
+"t": "rel",
+"id": "kumo",
+"d": -1
 }
 ]
 },
@@ -304,7 +309,7 @@ window.EVE_INTER={
 "titre": "Baba Vera",
 "recit": [
 "Helga vous attend au pied de votre moto, à la sortie du Marché des Cendres, les bras croisés. « Ta grand-mère demande de tes nouvelles. Elle croit que tu pilotes pour une corpo en Sibérie. Elle n’a pas tort, n’est-ce pas ? »",
-"La Vory a un colis à faire passer au-dessus du Sound, de nuit, sous les radars de Lone Star. Un vol de vingt minutes. Quatre mille nuyens. Helga ne dit pas ce qu’il y a dans le colis. Elle n’a pas besoin de dire ce qu’il arrivera si vous refusez.",
+"La Vory a un colis à faire passer au-dessus du Sound, de nuit, sous les radars de Lone Star. Un vol de vingt minutes. Quatre mille nuyens. Helga ne dit pas ce qu’il y a dans le colis. « Ta famille nous doit encore le voyage depuis Vladivostok. Quelqu’un doit payer. » Elle n’a pas besoin de dire ce qu’il arrivera si vous refusez.",
 "Au-dessus du marché, une fenêtre éclairée. Baba Vera a toujours laissé une lampe allumée pour vous, même quand vous étiez de l’autre côté du monde."
 ],
 "choix": [
