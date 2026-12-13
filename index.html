@@ -59,6 +59,11 @@ a{color:var(--jeu)}
 .cfiche .legbtn{margin-top:6px}
 #nav .btn:not(.on):hover,#nav .btn:not(.on):focus-visible,.scenes .btn:not(.on):hover,.tabs .btn:not(.on):hover{border-color:var(--acid);color:var(--acid);background:rgba(212,255,58,.08);box-shadow:inset 3px 0 0 var(--acid)}
 #nav .btn:not(.on):hover small,.scenes .btn:not(.on):hover small,.tabs .btn:not(.on):hover small{color:var(--txt,#e8f1ef)}
+details.regdet{margin:14px 0 4px;max-width:1100px;border:1px solid var(--line);background:rgba(10,12,13,.45)}
+details.regdet>summary{cursor:pointer;list-style:none;padding:8px 14px;font:600 12px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+details.regdet>summary::-webkit-details-marker{display:none}details.regdet>summary::before{content:'▸ ';color:var(--jeu)}details.regdet[open]>summary::before{content:'▾ '}
+details.regdet>summary:hover{color:var(--jeu)}details.regdet>summary small{letter-spacing:.04em;text-transform:none;font:400 12px 'Barlow',sans-serif;margin-left:8px}
+details.regdet>div{padding:0 12px 12px}
 .chgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}.chside{position:sticky;top:12px;grid-column:2;grid-row:1}.chmain{grid-column:1;grid-row:1}.chside .sect{margin-top:0}.chside #regie{grid-template-columns:minmax(0,1fr)}
 @media(max-width:1250px){.chgrid{grid-template-columns:minmax(0,1fr)}.chside{position:static;grid-column:1;grid-row:1}.chmain{grid-row:2}}
 .kanji{display:block;font:700 28px/1.1 'Noto Serif JP','Noto Serif CJK JP','Yu Mincho','Hiragino Mincho ProN','MS Mincho',serif;color:#ff2a3d;letter-spacing:.18em;text-shadow:0 0 10px rgba(255,42,61,.55);margin:4px 0 2px;text-transform:none}
@@ -788,12 +793,12 @@ $('bqr').onclick=()=>{ouvrirFen('EVE · LIAISON TÉLÉPHONES',`<h2 id="fentitre"
 function ongletChang(){
  return `<div class="kick">CANAL PRIVÉ · M. JOHNSON · ACCRÉDITATION OMEGA</div><h1 style="font-size:34px;text-transform:uppercase;margin:2px 0 12px"><span class="surligne">Centre de supervision</span></h1>${eveBtn('chang','lire d’abord')}
  <div class="blk mj" style="max-width:860px"><h3>Qui parle ?</h3><p>Vous incarnez <b>M. Johnson</b>. Son vrai nom était Ryan Chang, commandant EVO. Mais Mitsuhama l’a placé sous zéro-zone, comme les Agents : pour le monde, Ryan Chang est mort, et ce nom ne doit plus jamais être prononcé. Devant les Agents, il est Johnson, l’homme qui les guide depuis qu’ils sont sortis de la tour. Avant le Soy-Joy, il leur demande de l’oublier.</p><p>EVE vous parle à l’oreille à travers cette console. Le bandeau « Transmission d’EVE », sous le titre de chaque onglet et de chaque scène, ouvre ses messages : mode d’emploi, conseils, règles et approfondissements.</p><p>Rien de ce qui s’affiche ici n’apparaît sur l’écran des Agents, sauf ce que vous montrez avec l’œil.</p></div>
- <div class="chgrid"><aside class="chside"><h2 class="sect">Pendant la partie</h2><div id="regieslot"></div></aside><div class="chmain">
+ <details class="regdet"><summary>Pendant la partie<small>connexion aux Agents, ambiance, génériques</small></summary><div id="regieslot"></div></details>
  <h2 class="sect">Paramètres de la campagne</h2><div id="reglageslot"></div>
  <h2 class="sect">Sauvegarde de la campagne</h2><div class="blk" style="max-width:860px"><p style="margin:0 0 10px">Un fichier <b>.json</b> garde tout l’état de la campagne : scènes et textes modifiés, contacts et jauges de relation, factions, lieux et positions sur la carte, nuyens, fiches de l’équipe, Datalog, images ajoutées, ce qui est montré aux Agents. Sauvegardez à la fin de chaque session.</p>
  <div class="ligne"><button class="btn on" data-sauvegarde>Sauvegarder<small>télécharger le fichier .json</small></button>${STOCKAGE_LOCAL?'<button class="btn" data-reinit>Repartir de zéro<small>effacer la campagne de cet ordinateur</small></button>':''}<label class="btn">Restaurer<small>depuis un fichier .json</small><input type="file" accept="application/json,.json" data-restaure style="position:absolute;opacity:0;width:1px;height:1px"></label><span class="aide" id="svmsg" role="status"></span></div>
  <p class="aide" style="margin:10px 0 0">Les images restent hébergées dans la console : le fichier garde leurs adresses, pas les images elles-mêmes. Restaurer remplace l’état actuel de la console par celui du fichier.</p></div>
- <h2 class="sect">Banque d’images</h2><p class="aide" style="margin:0 0 10px">Toutes les images de la campagne, rangées par casier. Chacune peut être montrée à l’œil, même hors scène.</p>${banqueHTML()}</div></div>`;
+ <h2 class="sect">Banque d’images</h2><p class="aide" style="margin:0 0 10px">Toutes les images de la campagne, rangées par casier. Chacune peut être montrée à l’œil, même hors scène.</p>${banqueHTML()}`;
 }
 
 let EVEDATA={};
@@ -1083,8 +1088,8 @@ function ongletPrediction(){
 const parasF=a=>paras(a).replace(/<p>((?:[A-ZÀ-Ý][\wÀ-ÿ’'-]*)(?: [\wÀ-ÿ’'-]+){0,2})(\s?:|\.)(\s)/g,'<p><b>$1$2</b>$3');
 function ongletPuissances(){
  return `<h1 style="font-size:30px;text-transform:uppercase;margin-bottom:12px">Factions</h1>${eveBtn('puissances')}<div class="grid2">`+Object.entries(M.puissances).map(([id,p])=>{
-  const KJ={mct:'三浜',renraku:'連絡',yakuza:'佐藤組'}[id];const emb=`./img/emblemes/${id}.webp`;const it={ref:'puissance:'+id,type:'puissance',titre:p.nom+(KJ?' · '+KJ:''),sous:'Faction',image:emb,texte:p.public?[p.public]:[]};
-  return `<div class="blk" style="margin:0"><div class="embl"><img class="esocle" src="./img/emblemes/socle.webp" alt="" aria-hidden="true"><img class="eholo" src="./img/emblemes/${id}-holo.webp" data-zoom="${emb}" alt="Emblème holographique de ${t(p.nom)}" onerror="this.closest('.embl').remove()"></div><h3>${t(p.nom)}${oeil(it)}</h3>${KJ?`<span class="kanji" lang="ja">${KJ}</span>`:''}<p style="font-size:14px">${t(p.public||'—')}</p>
+  const KJ={mct:'三浜',renraku:'連絡',yakuza:'佐藤組',vory:'Воры'}[id],KL=id==='vory'?'ru':'ja';const emb=`./img/emblemes/${id}.webp`;const it={ref:'puissance:'+id,type:'puissance',titre:p.nom+(KJ?' · '+KJ:''),sous:'Faction',image:emb,texte:p.public?[p.public]:[]};
+  return `<div class="blk" style="margin:0"><div class="embl"><img class="esocle" src="./img/emblemes/socle.webp" alt="" aria-hidden="true"><img class="eholo" src="./img/emblemes/${id}-holo.webp" data-zoom="${emb}" alt="Emblème holographique de ${t(p.nom)}" onerror="this.closest('.embl').remove()"></div><h3>${t(p.nom)}${oeil(it)}</h3>${KJ?`<span class="kanji" lang="${KL}">${KJ}</span>`:''}<p style="font-size:14px">${t(p.public||'—')}</p>
   ${jauge('f',id,p,p.nom)}<details class="cfiche"><summary>Ce que je sais · ${t(p.nom)}</summary><div>${parasTexte(p.lore).length?parasF(parasTexte(p.lore)):'<p class="vide">Je n’ai encore rien à te dire sur eux.</p>'}${edBtn('faction:'+id,'modifier le nom, la présentation et le dossier')}</div></details></div>`;}).join('')+`</div>`;
 }
 function planquesHTML(){
