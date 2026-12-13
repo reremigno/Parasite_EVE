@@ -419,6 +419,8 @@ details>div p{margin:0 0 8px}
 .dtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
 .dtrack::-webkit-scrollbar{display:none}.dtrack:focus-visible{box-shadow:0 0 0 2px var(--acid)}
 .dslide{flex:0 0 100%;min-width:0;scroll-snap-align:start}
+.dfixe{display:none}.dfixe img{transition:opacity .25s}
+@media (max-width:760px){.diapo .dfixe{display:block;margin-bottom:4px}.diapo .dslide .dimg{display:none}}
 .dimg{width:100%;aspect-ratio:16/9;max-height:50vh;overflow:hidden;background:#05080a;border:1px solid var(--line)}
 .dimg img{width:100%;height:100%;object-fit:cover;animation:kb 20s ease-in-out infinite alternate;pointer-events:none}
 .dvide{width:100%;height:100%;background:repeating-linear-gradient(to bottom,rgba(124,245,225,.05) 0 1px,transparent 1px 4px),radial-gradient(ellipse at 50% 60%,rgba(31,184,255,.18),transparent 65%),#05080a}
@@ -536,14 +538,14 @@ details>div p{margin:0 0 8px}
  </div>
 </div>
 
-<div class="verpied hidden" id="verpied" aria-hidden="true">Console v062 · édition autonome · 13 déc. 2026</div>
+<div class="verpied hidden" id="verpied" aria-hidden="true">Console v063 · édition autonome · 13 déc. 2026</div>
 <dialog id="fen" aria-labelledby="fentitre"><header><span id="fenkick">EVE · CONNEXION</span><button class="xclose" id="fenfermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="fencorps"></div></dialog>
 <dialog id="evebox" aria-labelledby="evetitre"><header><span>TRANSMISSION · EVE → M. JOHNSON</span><button class="xclose" id="evefermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="evecorps"></div></dialog>
-<script src="./data/donnees.js?v=062"></script>
-<script src="./base-locale.js?v=062"></script>
+<script src="./data/donnees.js?v=063"></script>
+<script src="./base-locale.js?v=063"></script>
 <script src="./lib/qrcode.min.js"></script>
-<script src="./intermedes.js?v=062"></script>
-<script src="./etapes.js?v=062"></script>
+<script src="./intermedes.js?v=063"></script>
+<script src="./etapes.js?v=063"></script>
 <script>
 if(/^#fiche-[a-z]+(\.[0-9a-f]+)?$/.test(location.hash)||/^#maj-[a-z]*$/.test(location.hash))location.replace('./fiche.html'+location.hash);
 </script>
@@ -1019,7 +1021,7 @@ const PILRES={
  s2:{r:[],e:[['rel','f','rusty',-1]]},
  s3:{r:[['rel','v','kumo',1],['rel','f','yakuza',1],['ny',3000]],e:[['rel','v','kumo',-1],['ny',3000]],note:'Johnson verse 3 000 ¥ à chaque Agent en partant.'},
  s4:{r:[['rel','v','lace',1],['mat','s'],['ny',-1000]],e:[['mat','s'],['ny',-1000]],note:'Le chrome est réactivé et chaque Agent paie son premier Atout (1 000 ¥).'},
- s5:{r:[['rel','v','crank',1],['rel','f','rusty',-1],['mat','k'],['ny',-1000]],e:[['mat','k']]},
+ s5:{r:[['rel','v','crank',1],['rel','f','rusty',-1],['mat','k']],e:[['mat','k']],note:'Les Agents ont aidé à repousser les gangers : Crank donne les commlinks.'},
  s6:{r:[['rel','f','vory',1],['mat','v']],e:[['mat','v']]},
  s7:{r:[['nyp',-800]],e:[['nyp',-800]],note:'La Black Dream coûte 800 ¥ à l’équipe.',opt:'s7'},
  s8:{r:[['rel','v','bohr',1],['mat','b']],e:[['mat','b']]},
@@ -1499,14 +1501,15 @@ function novSlides(T){const S=[];let kick='';(T||[]).forEach((x,i)=>{if(/^\d\d:\
 function novImgs(pi,T){const o={};novSlides(T).forEach(x=>{const v=M&&M.images[novKey(pi,x.i)];if(v&&v.url)o[x.i]=v.url;});return o;}
 function rendreDiapo(it){const S=novSlides(it.texte);let last=it.defimg||'';
  const sl=S.map((s,k)=>{const u=(it.imgs||{})[s.i]||last;last=u;const x=s.x.startsWith('§ ')?`<p class="ital">${t(s.x.slice(2))}</p>`:`<p>${t(s.x)}</p>`;
-  return `<section class="dslide" aria-roledescription="diapositive" aria-label="Paragraphe ${k+1} sur ${S.length}"><div class="dimg">${u?`<img src="${esc(u)}" alt="" draggable="false">`:'<div class="dvide"></div>'}</div><div class="dtxt">${s.kick?`<p class="heure">${t(s.kick)}</p>`:''}${x}</div></section>`;}).join('');
+  return `<section class="dslide" data-img="${esc(u)}" aria-roledescription="diapositive" aria-label="Paragraphe ${k+1} sur ${S.length}"><div class="dimg">${u?`<img src="${esc(u)}" alt="" draggable="false">`:'<div class="dvide"></div>'}</div><div class="dtxt">${s.kick?`<p class="heure">${t(s.kick)}</p>`:''}${x}</div></section>`;}).join('');
  return `<div class="diapo" data-ref="${esc(it.ref)}" data-page="${+it.page||0}" data-n="${S.length}"><div class="dhead">${it.sous?`<div class="kick">${t(it.sous)}</div>`:''}<h2>${t(it.titre||'')}</h2></div>
+ <div class="dimg dfixe">${S.length&&((it.imgs||{})[S[0].i]||it.defimg)?`<img src="${esc((it.imgs||{})[S[0].i]||it.defimg)}" alt="" draggable="false">`:'<div class="dvide"></div>'}</div>
  <div class="dtrack" tabindex="0" aria-label="Récit : faites glisser ou utilisez les flèches pour lire la suite">${sl}</div>
  <div class="dnav"><button class="btn" data-dp="-1" aria-label="Paragraphe précédent">‹</button><div class="dprog" aria-hidden="true"><i></i></div><span class="dnum" role="status">1 / ${S.length}</span><button class="btn" data-dp="1" aria-label="Paragraphe suivant">›</button><button class="btn dson" data-son aria-pressed="${sonOn()}" title="Son de transmission">${sonOn()?'♪ son':'♪ muet'}</button></div></div>`;}
 const DIAPO={};
 function initDiapo(){const d=document.querySelector('#runners .diapo');if(!d)return;const tr=d.querySelector('.dtrack'),n=+d.dataset.n,ref=d.dataset.ref,mj=+d.dataset.page||0;
  const st=DIAPO[ref]||(DIAPO[ref]={loc:mj,mj});if(st.mj!==mj){st.mj=mj;if(st.loc!==mj)bip();st.loc=mj;}
- const maj=k=>{st.loc=k;d.querySelector('.dnum').textContent=`${k+1} / ${n}`;d.querySelector('.dprog i').style.width=((k+1)/n*100)+'%';d.querySelector('[data-dp="-1"]').disabled=k<=0;d.querySelector('[data-dp="1"]').disabled=k>=n-1;};
+ const maj=k=>{st.loc=k;const fx=d.querySelector('.dfixe'),sl=d.querySelectorAll('.dslide')[k],u=sl&&sl.dataset.img;if(fx&&u){const im=fx.querySelector('img');if(!im)fx.innerHTML=`<img src="${u}" alt="" draggable="false">`;else if(im.getAttribute('src')!==u){im.style.opacity=0;setTimeout(()=>{im.src=u;im.style.opacity=1;},250);}}d.querySelector('.dnum').textContent=`${k+1} / ${n}`;d.querySelector('.dprog i').style.width=((k+1)/n*100)+'%';d.querySelector('[data-dp="-1"]').disabled=k<=0;d.querySelector('[data-dp="1"]').disabled=k>=n-1;};
  const go=(k,doux)=>{k=Math.max(0,Math.min(n-1,k));if(doux&&k!==st.loc)bip();tr.scrollTo({left:k*tr.clientWidth,behavior:doux?'smooth':'auto'});maj(k);};
  requestAnimationFrame(()=>go(st.loc,false));
  tr.addEventListener('scroll',()=>{if(x0!=null)return;clearTimeout(tr._t);tr._t=setTimeout(()=>maj(Math.round(tr.scrollLeft/tr.clientWidth)),90);});
