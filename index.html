@@ -57,6 +57,18 @@ a{color:var(--jeu)}
 .cfiche>div p{margin:0 0 .75em}.cfiche>div p:first-of-type{color:#eef8f6}
 .cfiche>div b,.cfiche>div strong{color:var(--jeu);font-weight:600}
 .cfiche .legbtn{margin-top:6px}
+#nav .btn:not(.on):hover,#nav .btn:not(.on):focus-visible,.scenes .btn:not(.on):hover,.tabs .btn:not(.on):hover{border-color:var(--acid);color:var(--acid);background:rgba(212,255,58,.08);box-shadow:inset 3px 0 0 var(--acid)}
+#nav .btn:not(.on):hover small,.scenes .btn:not(.on):hover small,.tabs .btn:not(.on):hover small{color:var(--txt,#e8f1ef)}
+.chgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}.chside{position:sticky;top:12px;grid-column:2;grid-row:1}.chmain{grid-column:1;grid-row:1}.chside .sect{margin-top:0}.chside #regie{grid-template-columns:minmax(0,1fr)}
+@media(max-width:1250px){.chgrid{grid-template-columns:minmax(0,1fr)}.chside{position:static;grid-column:1;grid-row:1}.chmain{grid-row:2}}
+.kanji{display:block;font:700 28px/1.1 'Noto Serif JP','Noto Serif CJK JP','Yu Mincho','Hiragino Mincho ProN','MS Mincho',serif;color:#ff2a3d;letter-spacing:.18em;text-shadow:0 0 10px rgba(255,42,61,.55);margin:4px 0 2px;text-transform:none}
+#pdfvue{position:fixed;inset:0;z-index:1000;background:#05080a;display:flex;flex-direction:column}
+#pdfvue .pvbar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);background:#0b1012;flex-wrap:wrap}
+#pdfvue .pvt{font:700 15px 'Chakra Petch',sans-serif;text-transform:uppercase;color:var(--jeu)}#pdfvue .pvn{font:600 13px ui-monospace,monospace;color:var(--dim)}#pdfvue .pvsp{flex:1}
+#pdfvue .pvbar .btn{min-height:38px;padding:4px 12px}#pdfvue .pvx{border-color:var(--acid)}
+#pdfvue .pvpages{flex:1;overflow:auto;padding:16px 8px 40px;--pvl:100%;-webkit-overflow-scrolling:touch}
+#pdfvue .pvpages img{display:block;width:min(var(--pvl),calc(900px * var(--pvl) / 100%));max-width:none;height:auto;margin:0 auto 14px;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.6)}
+
 .holo{--lieu:#ff2a3d}.holo .pt i{border-color:var(--lieu);background:radial-gradient(circle,#fff 0 22%,rgba(20,0,4,.85) 26%);box-shadow:0 0 0 2px rgba(0,0,0,.85),0 0 12px var(--lieu),0 0 22px rgba(255,42,61,.55)}
 .holo .pt.q i{background:rgba(20,0,4,.55)}.holo .pt.montre i,.holo .pt.on i{background:var(--lieu)}
 .holo .pt.inconnu i{border-color:#c9a0a6;box-shadow:0 0 0 2px rgba(0,0,0,.8)}
@@ -708,7 +720,7 @@ function repartitionHTML(){
   return `<tr><td>${t(prenom(a))}</td><td>${t(pr.join(', ')||'—')}</td><td>${t(re.join(', ')||'—')}</td></tr>`;}).join('');
  return L?`<details><summary>Répartition des jets suggérés</summary><div><p>Un jet par scène. Chaque Agent est conseillé trois ou quatre fois, en premier choix ou en remplaçant, pour que chaque joueur lance les dés à son tour.</p><table class="jets"><thead><tr><th>Agent</th><th>Premier choix</th><th>Remplaçant</th></tr></thead><tbody>${L}</tbody></table></div></details>`:'';
 }
-function lienPlus(url,ico,titre,sous){return `<a class="lienplus" href="${esc(url)}" target="_blank" rel="noopener"><span class="lp-ico" aria-hidden="true">${ico}</span><span class="lp-txt"><b>${t(titre)}</b><small>${t(sous)} (nouvel onglet)</small></span><span class="lp-go" aria-hidden="true">↗</span></a>`;}
+function lienPlus(url,ico,titre,sous){return `<a class="lienplus" href="${esc(url)}" target="_blank" rel="noopener"><span class="lp-ico" aria-hidden="true">${ico}</span><span class="lp-txt"><b>${t(titre)}</b><small>${t(sous)} (${typeof livreDe==='function'&&livreDe(url)?'lecture dans la console':'nouvel onglet'})</small></span><span class="lp-go" aria-hidden="true">↗</span></a>`;}
 function banqueHTML(){
  if(!M)return '';const par={};Object.entries(M.images).forEach(([k,v])=>{if(v.casier!=='perso')(par[v.casier]=par[v.casier]||[]).push(k);});
  const NOMS={lieux:'Lieux',visages:'Visages',scenes:'Scènes',cartes:'Cartes et plans',novela:'Novela'};
@@ -776,12 +788,12 @@ $('bqr').onclick=()=>{ouvrirFen('EVE · LIAISON TÉLÉPHONES',`<h2 id="fentitre"
 function ongletChang(){
  return `<div class="kick">CANAL PRIVÉ · M. JOHNSON · ACCRÉDITATION OMEGA</div><h1 style="font-size:34px;text-transform:uppercase;margin:2px 0 12px"><span class="surligne">Centre de supervision</span></h1>${eveBtn('chang','lire d’abord')}
  <div class="blk mj" style="max-width:860px"><h3>Qui parle ?</h3><p>Vous incarnez <b>M. Johnson</b>. Son vrai nom était Ryan Chang, commandant EVO. Mais Mitsuhama l’a placé sous zéro-zone, comme les Agents : pour le monde, Ryan Chang est mort, et ce nom ne doit plus jamais être prononcé. Devant les Agents, il est Johnson, l’homme qui les guide depuis qu’ils sont sortis de la tour. Avant le Soy-Joy, il leur demande de l’oublier.</p><p>EVE vous parle à l’oreille à travers cette console. Le bandeau « Transmission d’EVE », sous le titre de chaque onglet et de chaque scène, ouvre ses messages : mode d’emploi, conseils, règles et approfondissements.</p><p>Rien de ce qui s’affiche ici n’apparaît sur l’écran des Agents, sauf ce que vous montrez avec l’œil.</p></div>
- <h2 class="sect">Pendant la partie</h2><div id="regieslot"></div>
+ <div class="chgrid"><aside class="chside"><h2 class="sect">Pendant la partie</h2><div id="regieslot"></div></aside><div class="chmain">
  <h2 class="sect">Paramètres de la campagne</h2><div id="reglageslot"></div>
  <h2 class="sect">Sauvegarde de la campagne</h2><div class="blk" style="max-width:860px"><p style="margin:0 0 10px">Un fichier <b>.json</b> garde tout l’état de la campagne : scènes et textes modifiés, contacts et jauges de relation, factions, lieux et positions sur la carte, nuyens, fiches de l’équipe, Datalog, images ajoutées, ce qui est montré aux Agents. Sauvegardez à la fin de chaque session.</p>
  <div class="ligne"><button class="btn on" data-sauvegarde>Sauvegarder<small>télécharger le fichier .json</small></button>${STOCKAGE_LOCAL?'<button class="btn" data-reinit>Repartir de zéro<small>effacer la campagne de cet ordinateur</small></button>':''}<label class="btn">Restaurer<small>depuis un fichier .json</small><input type="file" accept="application/json,.json" data-restaure style="position:absolute;opacity:0;width:1px;height:1px"></label><span class="aide" id="svmsg" role="status"></span></div>
  <p class="aide" style="margin:10px 0 0">Les images restent hébergées dans la console : le fichier garde leurs adresses, pas les images elles-mêmes. Restaurer remplace l’état actuel de la console par celui du fichier.</p></div>
- <h2 class="sect">Banque d’images</h2><p class="aide" style="margin:0 0 10px">Toutes les images de la campagne, rangées par casier. Chacune peut être montrée à l’œil, même hors scène.</p>${banqueHTML()}`;
+ <h2 class="sect">Banque d’images</h2><p class="aide" style="margin:0 0 10px">Toutes les images de la campagne, rangées par casier. Chacune peut être montrée à l’œil, même hors scène.</p>${banqueHTML()}</div></div>`;
 }
 
 let EVEDATA={};
@@ -940,7 +952,7 @@ function ongletRuns(){
  const C=M.chapitre;
  const nomSc=id=>id==='ouverture'?'Ouverture':id==='prologue'?'Prologue':id==='epilogue'?'Épilogue':'Scène '+M.scenes[id].num;
  let h=`<div class="kick">CHAPITRE ${t(C.numero)}</div><h1 style="font-size:34px;text-transform:uppercase;margin:2px 0 12px"><span class="surligne">${t(C.titre)}</span></h1>${eveBtn('runs')}${edBtn('chapitre','modifier le titre, le résumé et les sessions')}
- ${parcoursHTML()}<details><summary>Résumé et livre du MJ</summary><div>${paras(C.synopsis)}<p>${C.pdf?`<a href="${esc(C.pdf)}" target="_blank" rel="noopener">Ouvrir le chapitre complet (PDF) ↗</a>`:'PDF du chapitre&nbsp;: bientôt disponible.'}</p></div></details>${repartitionHTML()}${materielHTML()}`;
+ ${parcoursHTML()}<details><summary>Résumé et livre du MJ</summary><div>${paras(C.synopsis)}<p>${C.pdf?`<a href="${esc(C.pdf)}" target="_blank" rel="noopener">Lire le chapitre complet ›</a>`:'PDF du chapitre&nbsp;: bientôt disponible.'}</p></div></details>${repartitionHTML()}${materielHTML()}`;
  h+=C.sessions.map(s=>`<div class="sess">${t(s.titre)}</div><div class="scenes">${s.scenes.map(id=>`<button class="btn ${id===sceneCourante?'on':''}" data-scene="${id}">${nomSc(id)}<small>${t(id==='ouverture'?C.ouverture.titre:M.scenes[id].titre)}</small></button>`).join('')}</div>`).join('');
  return h+(sceneCourante==='ouverture'?vueOuverture():vueScene(M.scenes[sceneCourante]));
 }
@@ -985,7 +997,7 @@ function vueScene(s){
  if(s.liens.length)h+=`<div class="blk"><h3>Outils de la scène</h3>${s.liens.map(l=>lienPlus(l.url,'▶',l.titre,'S’ouvre dans un nouvel onglet')).join('')}</div>`;
  const xp=niveau==='expert',op=xp?' open':'';
  const D=decouper(s.dev);
- if(D.scene.length)h+=`<details${op}><summary>Déroulé de la scène</summary><div>${M.chapitre.pdf?lienPlus(M.chapitre.pdf,'▤','Lire le chapitre complet en PDF','Le livre du MJ, avec tous les détails de la scène'):''}${D.scene.map(x=>(x.titre?`<p class="kick" style="margin-top:12px">${t(x.titre)}</p>`:'')+paras(convT(x.texte))).join('')}</div></details>`;
+ if(D.scene.length)h+=`<details${op}><summary>Déroulé de la scène</summary><div>${M.chapitre.pdf?lienPlus(M.chapitre.pdf,'▤','Lire le chapitre complet','Le livre du MJ, avec tous les détails de la scène'):''}${D.scene.map(x=>(x.titre?`<p class="kick" style="margin-top:12px">${t(x.titre)}</p>`:'')+paras(convT(x.texte))).join('')}</div></details>`;
  s.pnj.forEach(p=>h+=`<details${op}><summary>${t(p.titre.replace(/^\W+/,''))}</summary><div>${paras(p.texte)}</div></details>`);
  if(s.conseils.length||s.lore.length||D.regles.length||D.lore.length)h+=`<p class="aide">Conseils, règles et lore de cette scène : bandeau « Transmission d’EVE » sous le titre.</p>`;
  return h;
@@ -1058,11 +1070,11 @@ const ROM=['','I','II','III','IV','V','VI','VII'];
 function ongletPrediction(){
  const pc=v=>v.toFixed(1).replace('.',',')+'\u00a0%';
  return `<h1 style="font-size:30px;text-transform:uppercase;margin-bottom:12px">Prédiction</h1>${eveBtn('prediction')}
- <p class="aide" style="max-width:760px">Chaque livre est une trajectoire calculée par EVE&nbsp;: ce qui arrivera aux Agents si personne ne dévie. La probabilité baisse à mesure que l’horizon s’éloigne. Cliquez sur une couverture pour ouvrir le livre du MJ dans un nouvel onglet.</p>
+ <p class="aide" style="max-width:760px">Chaque livre est une trajectoire calculée par EVE&nbsp;: ce qui arrivera aux Agents si personne ne dévie. La probabilité baisse à mesure que l’horizon s’éloigne. Cliquez sur une couverture pour lire le livre du MJ dans la console.</p>
  <div class="pred">`+PRED.map(c=>{
   const ok=!!c.pdf, tag=ok?'a':'div';
-  return `<${tag} class="pcard ${ok?'ok':'calc'}" ${ok?`href="${esc(c.pdf)}" target="_blank" rel="noopener" aria-label="Ouvrir le livre du chapitre ${ROM[c.n]}, ${esc(c.titre)} (PDF, nouvel onglet)"`:`aria-label="Chapitre ${ROM[c.n]}, ${esc(c.titre)} : calcul en cours"`}>
-   <img src="./img/couv/ch${c.n}.jpg" alt="Couverture du chapitre ${ROM[c.n]}, ${esc(c.titre)}" loading="lazy">${ok?'<span class="kpgo">OUVRIR ↗</span>':''}
+  return `<${tag} class="pcard ${ok?'ok':'calc'}" ${ok?`href="${esc(c.pdf)}" target="_blank" rel="noopener" aria-label="Ouvrir le livre du chapitre ${ROM[c.n]}, ${esc(c.titre)} (lecture dans la console)"`:`aria-label="Chapitre ${ROM[c.n]}, ${esc(c.titre)} : calcul en cours"`}>
+   <img src="./img/couv/ch${c.n}.jpg" alt="Couverture du chapitre ${ROM[c.n]}, ${esc(c.titre)}" loading="lazy">${ok?'<span class="kpgo">LIRE</span>':''}
    <div class="kpmeta"><div class="kpn">Trajectoire ${String(c.n).padStart(2,'0')} · Chapitre ${ROM[c.n]}</div><div class="kpt">${t(c.titre)}</div>
    <div class="kpbar" role="img" aria-label="Probabilité ${pc(c.p)}"><i style="width:${c.p}%"></i></div>
    <div class="kpp"><span>${ok?'probabilité':'convergence'}</span><b>${pc(c.p)}</b></div>
@@ -1071,8 +1083,8 @@ function ongletPrediction(){
 const parasF=a=>paras(a).replace(/<p>((?:[A-ZÀ-Ý][\wÀ-ÿ’'-]*)(?: [\wÀ-ÿ’'-]+){0,2})(\s?:|\.)(\s)/g,'<p><b>$1$2</b>$3');
 function ongletPuissances(){
  return `<h1 style="font-size:30px;text-transform:uppercase;margin-bottom:12px">Factions</h1>${eveBtn('puissances')}<div class="grid2">`+Object.entries(M.puissances).map(([id,p])=>{
-  const emb=`./img/emblemes/${id}.webp`;const it={ref:'puissance:'+id,type:'puissance',titre:p.nom,sous:'Faction',image:emb,texte:p.public?[p.public]:[]};
-  return `<div class="blk" style="margin:0"><div class="embl"><img class="esocle" src="./img/emblemes/socle.webp" alt="" aria-hidden="true"><img class="eholo" src="./img/emblemes/${id}-holo.webp" data-zoom="${emb}" alt="Emblème holographique de ${t(p.nom)}" onerror="this.closest('.embl').remove()"></div><h3>${t(p.nom)}${oeil(it)}</h3><p style="font-size:14px">${t(p.public||'—')}</p>
+  const KJ={mct:'三浜',renraku:'連絡',yakuza:'佐藤組'}[id];const emb=`./img/emblemes/${id}.webp`;const it={ref:'puissance:'+id,type:'puissance',titre:p.nom+(KJ?' · '+KJ:''),sous:'Faction',image:emb,texte:p.public?[p.public]:[]};
+  return `<div class="blk" style="margin:0"><div class="embl"><img class="esocle" src="./img/emblemes/socle.webp" alt="" aria-hidden="true"><img class="eholo" src="./img/emblemes/${id}-holo.webp" data-zoom="${emb}" alt="Emblème holographique de ${t(p.nom)}" onerror="this.closest('.embl').remove()"></div><h3>${t(p.nom)}${oeil(it)}</h3>${KJ?`<span class="kanji" lang="ja">${KJ}</span>`:''}<p style="font-size:14px">${t(p.public||'—')}</p>
   ${jauge('f',id,p,p.nom)}<details class="cfiche"><summary>Ce que je sais · ${t(p.nom)}</summary><div>${parasTexte(p.lore).length?parasF(parasTexte(p.lore)):'<p class="vide">Je n’ai encore rien à te dire sur eux.</p>'}${edBtn('faction:'+id,'modifier le nom, la présentation et le dossier')}</div></details></div>`;}).join('')+`</div>`;
 }
 function planquesHTML(){
@@ -1480,6 +1492,23 @@ function ouvrirCartePlein(holo){
  addEventListener('resize',cadre);ov._cadre=cadre;setTimeout(()=>ov.querySelector('.cpx').focus(),0);}
 function fermerCartePlein(){const ov=document.getElementById('carteplein');if(!ov)return;removeEventListener('resize',ov._cadre);ov.remove();document.body.classList.remove('cpouvert');}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-plein]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const h=b.closest('.holo');if(h)ouvrirCartePlein(h);},true);
+
+// ---------- lecteur des livres du MJ dans la console (pages en images : marche partout, même hors ligne) ----------
+const LIVRES={'./livres/Parasite_EVE_Chapitre1_v2.6.pdf':{dir:'./livres/ch1/',n:91,titre:'Chapitre I · Les Fantômes de Tacoma'}};
+const livreDe=h=>{if(!h)return null;const k=Object.keys(LIVRES).find(p=>h===p||h.endsWith(p.slice(1)));return k?{pdf:k,...LIVRES[k]}:null;};
+function ouvrirLivre(L,page){fermerLivre();let larg=100;
+ const ov=document.createElement('div');ov.id='pdfvue';ov.setAttribute('role','dialog');ov.setAttribute('aria-label',L.titre);
+ ov.innerHTML=`<div class="pvbar"><b class="pvt">${t(L.titre)}</b><span class="pvn" role="status">1 / ${L.n}</span><span class="pvsp"></span><button class="btn" data-pvz="-1" aria-label="Réduire">−</button><button class="btn" data-pvz="1" aria-label="Agrandir">+</button><a class="btn" href="${esc(L.pdf)}" download>PDF<small>télécharger</small></a><button class="btn pvx" aria-label="Fermer le livre">✕</button></div><div class="pvpages">${Array.from({length:L.n},(_,i)=>`<img src="${L.dir}p${String(i+1).padStart(3,'0')}.webp" alt="Page ${i+1}" loading="lazy" data-pvp="${i+1}" width="1105" height="1430">`).join('')}</div>`;
+ document.body.appendChild(ov);document.body.classList.add('cpouvert');
+ const zone=ov.querySelector('.pvpages'),nb=ov.querySelector('.pvn');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nb.textContent=e.target.dataset.pvp+' / '+L.n;}),{root:zone,threshold:.5});
+ zone.querySelectorAll('img').forEach(i=>io.observe(i));
+ ov.addEventListener('click',e=>{if(e.target.closest('.pvx')){fermerLivre();return;}const z=e.target.closest('[data-pvz]');if(z){const p=zone.scrollTop/zone.scrollHeight;larg=Math.max(60,Math.min(250,larg+20*(+z.dataset.pvz)));zone.style.setProperty('--pvl',larg+'%');zone.scrollTop=p*zone.scrollHeight;}});
+ ov.addEventListener('keydown',e=>{if(e.key==='Escape')fermerLivre();});ov._io=io;
+ if(page>1)setTimeout(()=>{const im=zone.querySelector(`[data-pvp="${page}"]`);if(im)im.scrollIntoView();},50);
+ setTimeout(()=>ov.querySelector('.pvx').focus(),0);}
+function fermerLivre(){const ov=document.getElementById('pdfvue');if(!ov)return;ov._io&&ov._io.disconnect();ov.remove();document.body.classList.remove('cpouvert');}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||a.hasAttribute('download')||a.closest('#pdfvue'))return;const L=livreDe(a.getAttribute('href'));if(!L)return;e.preventDefault();e.stopImmediatePropagation();ouvrirLivre(L,1);},true);
 
 }
 
