@@ -57,6 +57,7 @@ a{color:var(--jeu)}
 .cfiche>div p{margin:0 0 .75em}.cfiche>div p:first-of-type{color:#eef8f6}
 .cfiche>div b,.cfiche>div strong{color:var(--jeu);font-weight:600}
 .cfiche .legbtn{margin-top:6px}
+.debutant [data-leg],.debutant [data-lieuedit],.debutant [data-lieunouveau],.debutant label:has([data-imglieu]),.debutant [data-depl]{display:none!important}
 .edl{display:block;margin:0 0 10px;font-size:13px;color:var(--dim)}.edl small{color:var(--dim);opacity:.8}.edl textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;background:transparent;border:1px solid var(--line);color:inherit;font:15px/1.45 'Barlow',sans-serif;padding:8px;resize:vertical}.edl textarea:focus{border-color:var(--jeu);outline:none}.edfs{border:1px solid var(--line);padding:8px 12px 2px;margin:0 0 12px}.edfs legend{font:600 11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--jeu);padding:0 6px}.edh{font-size:15px;text-transform:uppercase;color:var(--jeu);margin:14px 0 8px}.edbtn{margin:0 0 10px}#fen{max-width:860px}
 
 .caisse .ligne{gap:8px}.caisse input{width:130px;background:transparent;border:1px solid var(--line);color:inherit;font:600 16px 'Barlow',sans-serif;padding:8px;text-align:right}.caisse select{background:var(--pan);border:1px solid var(--line);color:inherit;font:500 14px 'Barlow',sans-serif;padding:9px 6px}
@@ -724,7 +725,7 @@ async function ajouterImages(files){
 }
 async function retirerImage(k){const v=M.images[k];if(!v||v.casier!=='perso')return;delete M.images[k];vueEve();
  try{if(STOCKAGE_LOCAL)await idb('readwrite',st=>st.delete(k));else{const d=await db.doc('mj/images').get();const base=d.exists?JSON.parse(JSON.stringify(d.data().items||{})):{};delete base[k];await db.doc('mj/images').set({items:base});if(v.id){const as=await claude.use('assets');if(as)as.delete(v.id).catch(()=>{});}}}catch(e){alerte('Suppression refusée');}}
-function editerLegende(cle){const [k,id]=cle.split(/:(.+)/);const o=k==='image'?M.images[id]:M.visages[id];if(!o)return;
+function editerLegende(cle){if(niveau!=='expert')return;const [k,id]=cle.split(/:(.+)/);const o=k==='image'?M.images[id]:M.visages[id];if(!o)return;
  const titre=k==='image'?imgTitre(id):o.nom,img=k==='image'?imgUrl(id):o.image;
  ouvrirFen('Légende publique',`<div class="legedit">${img?`<img src="${esc(img)}" alt="">`:''}<div><h3 style="margin:0 0 6px">${t(titre)}</h3><p class="aide" style="margin:0 0 8px">Elle s’affiche sous l’image, sur l’écran et les téléphones des joueurs, quand vous la montrez. Une ou deux phrases, sans secret.</p><textarea id="legtxt" rows="4" style="width:100%;box-sizing:border-box;background:transparent;border:1px solid var(--line);color:inherit;font:15px/1.45 'Barlow',sans-serif;padding:8px">${esc(o.legende||'')}</textarea><div class="ligne" style="margin-top:8px"><button class="btn on" data-legsave="${esc(cle)}">Enregistrer</button></div></div></div>`);
  setTimeout(()=>{const x=$('legtxt');if(x)x.focus();},50);}
@@ -1158,7 +1159,7 @@ $('centre').addEventListener('click',async e=>{
  choix=null;await montrer(it);
 });
 function confirmer(b){if(b.dataset.ok)return true;b.dataset.ok='1';b.innerHTML='Confirmer<small>retirer du datalog</small>';setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.innerHTML='Retirer<small>du datalog</small>';}},4000);return false;}
-function majNiveau(){$('nivdeb').classList.toggle('on',niveau!=='expert');$('nivxp').classList.toggle('on',niveau==='expert');$('nivdeb').setAttribute('aria-pressed',niveau!=='expert');$('nivxp').setAttribute('aria-pressed',niveau==='expert');}
+function majNiveau(){document.body.classList.toggle('debutant',niveau!=='expert');$('nivdeb').classList.toggle('on',niveau!=='expert');$('nivxp').classList.toggle('on',niveau==='expert');$('nivdeb').setAttribute('aria-pressed',niveau!=='expert');$('nivxp').setAttribute('aria-pressed',niveau==='expert');}
 function setNiveau(n){niveau=n;try{localStorage.setItem('eve-niveau',n);}catch(e){}majNiveau();vueEve();}
 function majRegles(){const v=(etat&&etat.regles)||'eve';[['regeve','eve'],['regana','anarchy'],['regsr5','sr5'],['regsr6','sr6']].forEach(([id,k])=>{$(id).classList.toggle('on',v===k);$(id).setAttribute('aria-pressed',v===k);});}
 async function setRegles(v){try{await db.doc('public/etat').update({regles:v});}catch(e){alerte('Écriture refusée ('+(e.code||e)+')');}}
