@@ -64,6 +64,7 @@ details.regdet>summary{cursor:pointer;list-style:none;padding:8px 14px;font:600 
 details.regdet>summary::-webkit-details-marker{display:none}details.regdet>summary::before{content:'▸ ';color:var(--jeu)}details.regdet[open]>summary::before{content:'▾ '}
 details.regdet>summary:hover{color:var(--jeu)}details.regdet>summary small{letter-spacing:.04em;text-transform:none;font:400 12px 'Barlow',sans-serif;margin-left:8px}
 details.regdet>div{padding:0 12px 12px}
+.pcard{position:relative}.kpdl{position:absolute;top:8px;left:8px;z-index:3;font:700 12px 'Chakra Petch',sans-serif;letter-spacing:.06em;color:#0a0c0d;background:var(--acid);border:0;padding:5px 9px;cursor:pointer}.kpdl small{font-weight:500;margin-left:4px}.kpdl:hover{filter:brightness(1.15)}
 .chgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}.chside{position:sticky;top:12px;grid-column:2;grid-row:1}.chmain{grid-column:1;grid-row:1}.chside .sect{margin-top:0}.chside #regie{grid-template-columns:minmax(0,1fr)}
 @media(max-width:1250px){.chgrid{grid-template-columns:minmax(0,1fr)}.chside{position:static;grid-column:1;grid-row:1}.chmain{grid-row:2}}
 .kanji{display:block;font:700 28px/1.1 'Noto Serif JP','Noto Serif CJK JP','Yu Mincho','Hiragino Mincho ProN','MS Mincho',serif;color:#ff2a3d;letter-spacing:.18em;text-shadow:0 0 10px rgba(255,42,61,.55);margin:4px 0 2px;text-transform:none}
@@ -1079,7 +1080,7 @@ function ongletPrediction(){
  <div class="pred">`+PRED.map(c=>{
   const ok=!!c.pdf, tag=ok?'a':'div';
   return `<${tag} class="pcard ${ok?'ok':'calc'}" ${ok?`href="${esc(c.pdf)}" target="_blank" rel="noopener" aria-label="Ouvrir le livre du chapitre ${ROM[c.n]}, ${esc(c.titre)} (lecture dans la console)"`:`aria-label="Chapitre ${ROM[c.n]}, ${esc(c.titre)} : calcul en cours"`}>
-   <img src="./img/couv/ch${c.n}.jpg" alt="Couverture du chapitre ${ROM[c.n]}, ${esc(c.titre)}" loading="lazy">${ok?'<span class="kpgo">LIRE</span>':''}
+   <img src="./img/couv/ch${c.n}.jpg" alt="Couverture du chapitre ${ROM[c.n]}, ${esc(c.titre)}" loading="lazy">${ok?'<span class="kpgo">LIRE</span><button class="kpdl" data-pvdl="'+esc(c.pdf)+'" aria-label="Télécharger le PDF du chapitre '+ROM[c.n]+'">⬇ PDF<small></small></button>':''}
    <div class="kpmeta"><div class="kpn">Trajectoire ${String(c.n).padStart(2,'0')} · Chapitre ${ROM[c.n]}</div><div class="kpt">${t(c.titre)}</div>
    <div class="kpbar" role="img" aria-label="Probabilité ${pc(c.p)}"><i style="width:${c.p}%"></i></div>
    <div class="kpp"><span>${ok?'probabilité':'convergence'}</span><b>${pc(c.p)}</b></div>
@@ -1503,7 +1504,7 @@ const LIVRES={'./livres/Parasite_EVE_Chapitre1_v2.6.pdf':{dir:'./livres/ch1/',n:
 const livreDe=h=>{if(!h)return null;const k=Object.keys(LIVRES).find(p=>h===p||h.endsWith(p.slice(1)));return k?{pdf:k,...LIVRES[k]}:null;};
 function ouvrirLivre(L,page){fermerLivre();let larg=100;
  const ov=document.createElement('div');ov.id='pdfvue';ov.setAttribute('role','dialog');ov.setAttribute('aria-label',L.titre);
- ov.innerHTML=`<div class="pvbar"><b class="pvt">${t(L.titre)}</b><span class="pvn" role="status">1 / ${L.n}</span><span class="pvsp"></span><button class="btn" data-pvz="-1" aria-label="Réduire">−</button><button class="btn" data-pvz="1" aria-label="Agrandir">+</button><a class="btn" href="${esc(L.pdf)}" download>PDF<small>télécharger</small></a><button class="btn pvx" aria-label="Fermer le livre">✕</button></div><div class="pvpages">${Array.from({length:L.n},(_,i)=>`<img src="${L.dir}p${String(i+1).padStart(3,'0')}.webp" alt="Page ${i+1}" loading="lazy" data-pvp="${i+1}" width="1105" height="1430">`).join('')}</div>`;
+ ov.innerHTML=`<div class="pvbar"><b class="pvt">${t(L.titre)}</b><span class="pvn" role="status">1 / ${L.n}</span><span class="pvsp"></span><button class="btn" data-pvz="-1" aria-label="Réduire">−</button><button class="btn" data-pvz="1" aria-label="Agrandir">+</button><button class="btn" data-pvdl="${esc(L.pdf)}">PDF<small>télécharger</small></button><button class="btn pvx" aria-label="Fermer le livre">✕</button></div><div class="pvpages">${Array.from({length:L.n},(_,i)=>`<img src="${L.dir}p${String(i+1).padStart(3,'0')}.webp" alt="Page ${i+1}" loading="lazy" data-pvp="${i+1}" width="1105" height="1430">`).join('')}</div>`;
  document.body.appendChild(ov);document.body.classList.add('cpouvert');
  const zone=ov.querySelector('.pvpages'),nb=ov.querySelector('.pvn');
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nb.textContent=e.target.dataset.pvp+' / '+L.n;}),{root:zone,threshold:.5});
@@ -1512,6 +1513,13 @@ function ouvrirLivre(L,page){fermerLivre();let larg=100;
  ov.addEventListener('keydown',e=>{if(e.key==='Escape')fermerLivre();});ov._io=io;
  if(page>1)setTimeout(()=>{const im=zone.querySelector(`[data-pvp="${page}"]`);if(im)im.scrollIntoView();},50);
  setTimeout(()=>ov.querySelector('.pvx').focus(),0);}
+async function telechargerLivre(pdf,b){const nom=pdf.split('/').pop();const sm=b&&b.querySelector('small'),old=sm?sm.textContent:'';if(sm)sm.textContent='préparation…';
+ try{const blob=await (await fetch(pdf)).blob();let dl=null;try{dl=window.claude&&window.claude.use&&!window.__LOCAL?await window.claude.use('downloads'):null;}catch(e){}
+  if(dl){await dl.save({filename:nom,data:blob});}
+  else{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000);}
+  if(sm)sm.textContent='téléchargé';}catch(e){if(sm)sm.textContent=e&&e.code==='declined'?'annulé':'impossible';}
+ setTimeout(()=>{if(sm)sm.textContent=old;},3000);}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pvdl]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();telechargerLivre(b.dataset.pvdl,b);},true);
 function fermerLivre(){const ov=document.getElementById('pdfvue');if(!ov)return;ov._io&&ov._io.disconnect();ov.remove();document.body.classList.remove('cpouvert');}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||a.hasAttribute('download')||a.closest('#pdfvue'))return;const L=livreDe(a.getAttribute('href'));if(!L)return;e.preventDefault();e.stopImmediatePropagation();ouvrirLivre(L,1);},true);
 
