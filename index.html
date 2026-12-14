@@ -551,14 +551,14 @@ details>div p{margin:0 0 8px}
  </div>
 </div>
 
-<div class="verpied hidden" id="verpied" aria-hidden="true">Console v069 · édition autonome · 14 déc. 2026</div>
+<div class="verpied hidden" id="verpied" aria-hidden="true">Console v070 · édition autonome · 14 déc. 2026</div>
 <dialog id="fen" aria-labelledby="fentitre"><header><span id="fenkick">EVE · CONNEXION</span><button class="xclose" id="fenfermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="fencorps"></div></dialog>
 <dialog id="evebox" aria-labelledby="evetitre"><header><span>TRANSMISSION · EVE → M. JOHNSON</span><button class="xclose" id="evefermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="evecorps"></div></dialog>
-<script src="./data/donnees.js?v=069"></script>
-<script src="./base-locale.js?v=069"></script>
+<script src="./data/donnees.js?v=070"></script>
+<script src="./base-locale.js?v=070"></script>
 <script src="./lib/qrcode.min.js"></script>
-<script src="./intermedes.js?v=069"></script>
-<script src="./etapes.js?v=069"></script>
+<script src="./intermedes.js?v=070"></script>
+<script src="./etapes.js?v=070"></script>
 <script>
 if(/^#fiche-[a-z0-9_]+(\.[0-9a-f]+)?$/.test(location.hash)||/^#maj-[a-z]*$/.test(location.hash))location.replace('./fiche.html'+location.hash);
 </script>
@@ -1282,7 +1282,7 @@ function ficheJeu(v){const j=v.jeu,r=v.relation||0;
 function ongletVisages(){
  const titreFiche=x=>/^[A-ZÀ-ÖØ-Ý«»’'\s.\-—]+$/.test(x)&&x.length<60;
  const nomScene=id=>!id||!M.scenes[id]?'':id==='prologue'?'Prologue':id==='epilogue'?'Épilogue':'Scène '+M.scenes[id].num;
- return `<h1 style="font-size:30px;text-transform:uppercase;margin-bottom:12px">Contacts</h1>${eveBtn('visages')}<div class="contacts">`+Object.entries(M.visages).filter(([id,v])=>!v.absent).map(([id,v])=>{
+ return `<h1 style="font-size:30px;text-transform:uppercase;margin-bottom:12px">Contacts</h1>${eveBtn('visages')}${contactsInterHTML()}<div class="contacts">`+Object.entries(M.visages).filter(([id,v])=>!v.absent).map(([id,v])=>{
   const f=(Array.isArray(v.fiche)?v.fiche:[]).filter((x,i)=>!(i===0&&titreFiche(x)));
   return `<article class="contact"><div class="ctop">${v.image?`<img src="${esc(v.image)}" alt="">`:'<div class="ph">portrait<br>à venir</div>'}<div class="cid"><b>${t(v.nom)}</b><span class="cmeta">${[v.meta,v.role].filter(Boolean).map(t).join(' · ')}</span><span class="ctags">${v.niveau?`<i>Niveau ${v.niveau}</i>`:''}${nomScene(v.scene)?`<i>${t(nomScene(v.scene))}</i>`:''}${connu('visage:'+id)?'<i class="on">connu des Agents</i>':''}</span></div>${oeil(itemVisage(id))}</div><p class="cleg">${v.legende?`<span>Légende publique&nbsp;: ${t(v.legende)}</span>`:'<span class="vide">Pas de légende publique pour le portrait.</span>'}</p>${jauge('c',id,v,v.nom)}${niveau==='expert'&&v.jeu?ficheJeu(v):''}${edBtn('visage:'+id,'modifier nom, fiche et légende')}<details class="cfiche"><summary>Fiche · ${t(v.nom.replace(/\s*«.*?»\s*/g,' ').trim())}</summary><div>${f.length?parasF(f):'<p class="vide">Fiche à venir.</p>'}</div></details></article>`;}).join('')+'</div>';
 }
@@ -1426,6 +1426,7 @@ $('centre').addEventListener('click',async e=>{
  if(choix!==ref){choix=ref;vueEve();return;}
  choix=null;await montrer(it);
 });
+function confirmerX(b){if(b.dataset.ok)return true;const old=b.innerHTML;b.dataset.ok='1';b.innerHTML='Confirmer<small>cliquer encore</small>';setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.innerHTML=old;}},4000);return false;}
 function confirmer(b){if(b.dataset.ok)return true;b.dataset.ok='1';b.innerHTML='Confirmer<small>retirer du datalog</small>';setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.innerHTML='Retirer<small>du datalog</small>';}},4000);return false;}
 function majNiveau(){document.body.classList.toggle('debutant',niveau!=='expert');$('nivdeb').classList.toggle('on',niveau!=='expert');$('nivxp').classList.toggle('on',niveau==='expert');$('nivdeb').setAttribute('aria-pressed',niveau!=='expert');$('nivxp').setAttribute('aria-pressed',niveau==='expert');}
 function setNiveau(n){niveau=n;try{localStorage.setItem('eve-niveau',n);}catch(e){}majNiveau();vueEve();}
@@ -1963,7 +1964,7 @@ document.addEventListener('click',async e=>{
  if(b.dataset.pannule){persoEdit=null;persoBrouillon=null;vueEve();return;}
  if(b.dataset.psave){persoEnregistrer();return;}
  if(b.dataset.pexport){persoExporter(b.dataset.pexport,b);return;}
- if(b.dataset.pretire){if(!confirmer(b))return;persoRetirer(b.dataset.pretire);return;}
+ if(b.dataset.pretire){if(!confirmerX(b))return;persoRetirer(b.dataset.pretire);return;}
  if(b.dataset.pdfun){const a=equipe.find(x=>x.id===b.dataset.pdfun);if(a)fichesPDF([a],'Fiche '+nomFichier(a.nom)+'.pdf',b);return;}
  if(b.dataset.pdftous){fichesPDF(equipe.slice(),'Parasite EVE · fiches des Agents.pdf'.replace(' · ',' - '),b);return;}
 });
@@ -1973,6 +1974,19 @@ document.addEventListener('change',async e=>{
    const d=persoLire();persoBrouillon={...(persoBrouillon||{}),image:url,donnees:{...d,image:url,id:persoEdit!=='nouveau'?persoEdit:null}};
    vueEve();const m2=$('pf_msg');if(m2)m2.textContent='Portrait prêt : enregistrez le personnage.';}catch(err){if(msg)msg.textContent='Envoi impossible ('+(err.message||err)+')';}return;}
  const ip=e.target.closest('[data-pimport]');if(ip&&ip.files[0])persoImporter(ip.files[0]);
+});
+
+// ---------- contacts gagnés pendant l'intermède (le livre dit lesquels) ----------
+function contactsInterHTML(){const I=window.EVE_INTER;if(!I||!I.nouveaux)return '';
+ const L=Object.entries(I.nouveaux);if(!L.length)return '';
+ const pris=([id])=>M.visages[id]&&!M.visages[id].absent;
+ return `<div class="blk"><h3>Contacts de l’intermède 1</h3><p class="aide" style="margin:0 0 8px">Quand un choix de l’intermède (fin du livre 1) fait gagner un contact, ajoutez-le ici : il rejoint la liste avec une jauge à 0.</p><div class="ligne">${L.map(([id,n])=>pris([id])?`<button class="btn on" data-rmcontact="${esc(id)}">✓ ${t(n.nom)}<small>ajouté · retirer</small></button>`:`<button class="btn" data-ajcontact="${esc(id)}">${t(n.nom)}<small>${t(n.role.split(' · ')[0])}</small></button>`).join('')}</div></div>`;}
+document.addEventListener('click',async e=>{
+ const a=e.target.closest('[data-ajcontact],[data-rmcontact]');if(!a)return;const I=window.EVE_INTER;if(!I)return;
+ if(a.dataset.ajcontact){const id=a.dataset.ajcontact,n=I.nouveaux[id];let v=M.visages[id];
+  if(!v)v=M.visages[id]={image:n.image||'',nom:n.nom,meta:n.meta||'',role:n.role||'',fiche:n.fiche||[],legende:n.legende||'',relation:0,scene:'',origine:'i1'};
+  delete v.absent;vueEve();await sauverUn('mj/visages',M.visages,id);return;}
+ if(!confirmerX(a))return;const id=a.dataset.rmcontact;if(M.visages[id]){M.visages[id].absent=true;vueEve();await sauverUn('mj/visages',M.visages,id);}
 });
 
 }
