@@ -19,7 +19,11 @@
   if(!complete(D)){let B=DON['./data/base.json'];
    if(!B&&fetch0){try{B=await (await fetch0('./data/base.json',{cache:'no-store'})).json();}catch(e){}}
    if(B){D=Object.assign(cp(B),D||{});ecrire();}
-   else D=D||{};}})();
+   else D=D||{};}
+  else{// nouvelle version : ajouter les documents et les fiches qui manquent (chapitres suivants), sans toucher à la partie en cours
+   const B=DON['./data/base.json'];if(B){let n=0;Object.keys(B).forEach(k=>{if(D[k]===undefined){D[k]=cp(B[k]);n++;}});
+    ['mj/visages','mj/puissances','mj/lieux','mj/images'].forEach(k=>{const a=(D[k]||{}).items,b=(B[k]||{}).items;if(a&&b)Object.keys(b).forEach(i=>{if(a[i]===undefined){a[i]=cp(b[i]);n++;}});});
+    if(n)ecrire();}}})();
  const prevenir=(p,loin)=>{Object.keys(L).forEach(k=>{if(k===p||p.startsWith(k+'/'))L[k].forEach(f=>f());});if(!loin&&canal)canal.postMessage(p);};
  if(canal)canal.onmessage=e=>{D=lire()||D;prevenir(e.data,true);};
  window.addEventListener('storage',e=>{if(e.key===CLE){D=lire()||D;Object.values(L).forEach(a=>a.forEach(f=>f()));}});

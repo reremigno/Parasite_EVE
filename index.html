@@ -551,14 +551,14 @@ details>div p{margin:0 0 8px}
  </div>
 </div>
 
-<div class="verpied hidden" id="verpied" aria-hidden="true">Console v070 · édition autonome · 14 déc. 2026</div>
+<div class="verpied hidden" id="verpied" aria-hidden="true">Console v071 · édition autonome · 14 déc. 2026</div>
 <dialog id="fen" aria-labelledby="fentitre"><header><span id="fenkick">EVE · CONNEXION</span><button class="xclose" id="fenfermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="fencorps"></div></dialog>
 <dialog id="evebox" aria-labelledby="evetitre"><header><span>TRANSMISSION · EVE → M. JOHNSON</span><button class="xclose" id="evefermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="evecorps"></div></dialog>
-<script src="./data/donnees.js?v=070"></script>
-<script src="./base-locale.js?v=070"></script>
+<script src="./data/donnees.js?v=071"></script>
+<script src="./base-locale.js?v=071"></script>
 <script src="./lib/qrcode.min.js"></script>
-<script src="./intermedes.js?v=070"></script>
-<script src="./etapes.js?v=070"></script>
+<script src="./intermedes.js?v=071"></script>
+<script src="./etapes.js?v=071"></script>
 <script>
 if(/^#fiche-[a-z0-9_]+(\.[0-9a-f]+)?$/.test(location.hash)||/^#maj-[a-z]*$/.test(location.hash))location.replace('./fiche.html'+location.hash);
 </script>
@@ -912,7 +912,7 @@ $('bconnex').onclick=()=>ouvrirFen('EVE · CONNEXION AUX AGENTS',`<h2 id="fentit
 $('bqr').onclick=()=>{ouvrirFen('EVE · LIAISON TÉLÉPHONES',`<h2 id="fentitre">Connecter les téléphones des joueurs</h2><p>Les joueurs scannent ce code avec l’appareil photo de leur téléphone : ils suivent la partie et relisent le Datalog à tout moment.</p><div class="grandqr" id="grandqr"></div><p class="aide">Chaque Agent a aussi son propre QR, dans l’onglet Équipe, pour ouvrir sa fiche personnelle.</p>`);
  try{new QRCode($('grandqr'),{text:lienTel(),width:280,height:280,colorDark:'#000000',colorLight:'#ffffff'});}catch(e){$('grandqr').outerHTML=`<p>Le QR n’a pas pu se charger. Lien : ${t(lienRunners)}</p>`;}};
 function ongletChang(){
- return `<div class="kick">CANAL PRIVÉ · M. JOHNSON · ACCRÉDITATION OMEGA</div><h1 style="font-size:34px;text-transform:uppercase;margin:2px 0 12px"><span class="surligne">Centre de supervision</span></h1>${eveBtn('chang','lire d’abord')}<div class="theme-sw" role="group" aria-label="Affichage de la console"><span class="lbl">Affichage</span><button class="btn${themeClair()?' on':''}" data-theme="clair" aria-pressed="${themeClair()}">Clair<small>papier</small></button><button class="btn${themeClair()?'':' on'}" data-theme="sombre" aria-pressed="${!themeClair()}">Sombre<small>terminal</small></button></div>
+ return `<div class="kick">CANAL PRIVÉ · M. JOHNSON · ACCRÉDITATION OMEGA</div><h1 style="font-size:34px;text-transform:uppercase;margin:2px 0 12px"><span class="surligne">Centre de supervision</span></h1>${eveBtn('chang','lire d’abord')}<div class="theme-sw" role="group" aria-label="Affichage de la console"><span class="lbl">Affichage</span><button class="btn${themeClair()?' on':''}" data-theme="clair" aria-pressed="${themeClair()}">Clair<small>papier</small></button><button class="btn${themeClair()?'':' on'}" data-theme="sombre" aria-pressed="${!themeClair()}">Sombre<small>terminal</small></button></div><div class="theme-sw" role="group" aria-label="Chapitre en cours"><span class="lbl">Chapitre</span>${[['ch1','I','Les fantômes de Tacoma'],['ch2','II','Roméo doit mourir']].map(([c,n,tt])=>`<button class="btn${CH===c?' on':''}" data-chap="${c}" aria-pressed="${CH===c}">Chapitre ${n}<small>${tt}</small></button>`).join('')}</div>
  <div class="blk mj" style="max-width:860px"><h3>Qui parle ?</h3><p>Vous incarnez <b>M. Johnson</b>. Son vrai nom était Ryan Chang, commandant EVO. Mais Mitsuhama l’a placé sous zéro-zone, comme les Agents : pour le monde, Ryan Chang est mort, et ce nom ne doit plus jamais être prononcé. Devant les Agents, il est Johnson, l’homme qui les guide depuis qu’ils sont sortis de la tour. Avant le Soy-Joy, il leur demande de l’oublier.</p><p>EVE vous parle à l’oreille à travers cette console. Le bandeau « Transmission d’EVE », sous le titre de chaque onglet et de chaque scène, ouvre ses messages : mode d’emploi, conseils, règles et approfondissements.</p><p>Rien de ce qui s’affiche ici n’apparaît sur l’écran des Agents, sauf ce que vous montrez avec l’œil.</p></div>
  <details class="regdet"><summary>Pendant la partie<small>connexion aux Agents, ambiance, génériques</small></summary><div id="regieslot"></div></details>
  <h2 class="sect">Paramètres de la campagne</h2><div id="reglageslot"></div>
@@ -984,7 +984,7 @@ const ICONES={oeil:`<span class="ico oeil">${OEIL}</span>`,oeil1:`<span class="i
 const icones=h=>h.replace(/\[(oeil1|oeil2|oeil|liberer|connexion|qr|retirer|runs|eve)\]/g,(m,k)=>ICONES[k]);
 const etapes=L=>`<ol class="pas">${L.map(x=>`<li>${icones(t(x))}</li>`).join('')}</ol>`;
 function ouvrirEve(k){
- const E=EVEDATA[k]||{},sc=M&&M.scenes[k];
+ const sc=M&&M.scenes[k],E=(sc&&CH!=='ch1'?EVEDATA[CH+'-'+k]:EVEDATA[k])||{};
  const titres={runs:'Les chapitres',ouverture:'Le dernier jour de votre vie',equipe:'L’équipe',sprawl:'Le sprawl',visages:'Les contacts',puissances:'Les factions',planque:'Les planques',carnet:'Le datalog',images:'La banque d’images',chang:'Le centre de supervision'};
  const titre=sc?(k==='prologue'?'Prologue':k==='epilogue'?'Épilogue':'Scène '+sc.num)+' · '+sc.titre:(titres[k]||'');
  const cons=[...(E.conseils||[])];if(sc)(sc.conseils||[]).forEach(c=>cons.push(...c));
@@ -1006,30 +1006,32 @@ $('evebox').addEventListener('click',e=>{const ed=e.target.closest('[data-edit]'
 // ---------- PILOTE · mode Débutant : tout le chapitre, une étape à l'écran ----------
 // Chaque étape dit quoi faire, projette d'elle-même ce que voient les Agents, propose le jet,
 // et applique les conséquences (jauges, nuyens, matériel) quand le MJ clique sur le résultat.
-let pasN=0;try{pasN=+localStorage.getItem('eve-pas')||0;}catch(e){}
+let CH='ch1';try{CH=localStorage.getItem('eve-ch')||'ch1';}catch(e){}
+const pasCle=()=>CH==='ch1'?'eve-pas':'eve-pas-'+CH,pilCle=()=>CH==='ch1'?'eve-pil':'eve-pil-'+CH,chOk=o=>!o||!o.ch||o.ch<=CH;
+let pasN=0;try{pasN=+localStorage.getItem(pasCle())||0;}catch(e){}
 let pilVoir=false;
-let PIL={res:{}};try{const x=JSON.parse(localStorage.getItem('eve-pil')||'null');if(x&&x.res)PIL=x;}catch(e){}
-const pilSauve=()=>{try{localStorage.setItem('eve-pil',JSON.stringify(PIL));}catch(e){}};
+let PIL={res:{}};function pilCharger(){PIL={res:{}};try{const x=JSON.parse(localStorage.getItem(pilCle())||'null');if(x&&x.res)PIL=x;}catch(e){}try{pasN=+localStorage.getItem(pasCle())||0;}catch(e){pasN=0;}}pilCharger();
+const pilSauve=()=>{try{localStorage.setItem(pilCle(),JSON.stringify(PIL));}catch(e){}};
 const joues=()=>(etat&&Array.isArray(etat.joues))?etat.joues:[];
 // quoi faire, étape par étape (trois lignes au plus) · « jouer » : passages du déroulé repris tels quels
-const PILFAIRE={
+const PILFAIRE1={
  'prologue:0':{f:['Baissez la lumière et lisez le texte à voix haute : il défile en même temps chez les Agents.','Laissez les joueurs réagir un moment, sans rien expliquer.']},
  'prologue:1':{f:['Lisez le texte, puis décrivez les docks : pluie acide, sirènes, une patrouille Lone Star approche.','Faites lancer le jet ci-dessous, puis cliquez sur le résultat.']},
  's1:0':{f:['Lisez le texte : deux gardes, un chien et un drone gardent la sortie des Docks.','Demandez aux joueurs comment ils comptent passer : payer, ruser ou forcer.','Le jet ci-dessous tranche, quel que soit leur plan.'],jouer:/^Voie/},
  's2:0':{f:['Lisez le texte : la marche le long de la rivière, jusqu’au Soy-Joy.','Scène calme : laissez chacun dire ce que son Agent remarque ou ressent.','Faites lancer le jet de discrétion.'],jouer:/Moments de roleplay/},
- 's3:0':{f:['Lisez le texte : Johnson attend les Agents dans un box du fond.','Jouez son briefing (ci-dessous) : officiellement, ils sont morts, et Kumo écoute tout ce qui se dit ici.'],jouer:/Briefing initial/},
+ 's3:0':{f:['Lisez le texte : Johnson attend les Agents dans un box du fond.','Jouez son briefing (ci-dessous) : officiellement, ils sont morts, et Kumo écoute tout ce qui se dit ici.'],jet:true,jouer:/Briefing initial/},
  's3:1':{f:['Lisez le texte : Kumo entre avec ses hommes.','Jouez Kumo : poli, patient, il veut savoir ce que valent ces fantômes.','Quand ses hommes se placent, faites lancer le jet.'],jouer:/intervention de Kumo|Instructions finales/},
- 's4:0':{f:['Lisez le texte : Lace accueille les Agents au LoveLace.','Suture opère les Agents un par un : le chrome se réactive et chacun choisit son premier Atout.','Pendant ce temps, faites lancer le jet d’Investigation.'],jouer:/Diagnostic|Révélation/},
- 's5:0':{f:['Le lendemain matin, après une nuit au LoveLace. Lisez le texte : le hangar de Crank, puis l’arrivée des gangers.','Laissez un round aux Agents pour se placer, puis jouez l’assaut.','Le jet contre Ratchet décide de l’issue.'],jouer:/Positionnement|assaut des gangers/},
+ 's4:0':{f:['Lisez le texte : Lace accueille les Agents au LoveLace.','Suture opère les Agents un par un : le chrome se réactive et chacun choisit son premier Atout.','Pendant ce temps, faites lancer le jet d’Investigation.'],jet:true,jouer:/Diagnostic|Révélation/},
+ 's5:0':{f:['Le lendemain matin, après une nuit au LoveLace. Lisez le texte : le hangar de Crank, puis l’arrivée des gangers.','Laissez un round aux Agents pour se placer, puis jouez l’assaut.','Le jet contre Ratchet décide de l’issue.'],jet:true,jouer:/Positionnement|assaut des gangers/},
  's6:0':{f:['Lisez le texte : Frau Helga attend au fond du tunnel.','Chaque joueur choisit cinq objets sur sa fiche : EVE a déjà payé.','Faites lancer le jet d’Ingénierie quand ils examinent les armes.'],jouer:/Roleplay avec Helga/},
  's7:0':{f:['Lisez le texte : Nadia « Glitch » dans son nœud de serveurs.','Elle fera de faux SIN contre une puce Black Dream, achetée 800 ¥ chez Feilong. Chaque joueur invente le nom et le métier de son SIN.','Quand le scan externe frappe, faites lancer le jet de Matrice.'],jouer:/Phase 1|Phase 4/},
  's8:0':{f:['Lisez le texte : la boutique de Bohr, puis la descente avec le Vieux Chaman.','Dans le tunnel, chaque Agent entend un murmure qui le concerne.','Face à l’esprit de pollution, faites lancer le jet de Conjuration.'],jouer:/Phase 3|Phase 4/},
  's9:0':{f:['La nuit suivante, avant l’aube. Lisez le texte : le Pearl dans le brouillard, Grizz sur la superstructure.','Les joueurs choisissent leur approche : assaut, infiltration, négociation ou diversion.','Le jet face à Grizz décide si le bateau est pris sans bain de sang.'],jouer:/Préparation|négociation/},
  'epilogue:0':{f:['Lisez le texte : IRIS s’éveille dans la cabine du Pearl.','Laissez les joueurs lui parler, puis faites lancer le jet de Vigilance.']}};
 // conséquences des résultats : rel (jauge), ny (nuyens par Agent), nyp (dépense commune), mat (matériel), seuil (jet d'une autre scène)
-const PILRAPPEL={2:['Au Soy-Joy, Johnson vous a payés, puis s’est arrangé avec Kumo : vous passerez la nuit au LoveLace, un établissement de la Yakuza. Un charcudoc doit y réactiver votre chrome. Vous y arrivez en début d’après-midi.'],
+const PILRAPPEL1={2:['Au Soy-Joy, Johnson vous a payés, puis s’est arrangé avec Kumo : vous passerez la nuit au LoveLace, un établissement de la Yakuza. Un charcudoc doit y réactiver votre chrome. Vous y arrivez en début d’après-midi.'],
  3:['Votre chrome fonctionne de nouveau. Crank vous a donné des commlinks, Frau Helga des armes. Il vous manque une existence : Helga vous a montré le chemin de Ghost Station, troisième embranchement à gauche, où une decker fabrique des SIN.']};
-const PILRES={
+const PILRES1={
  prologue:{r:[['seuil','s1',-1]],e:[['seuil','s1',1]]},
  s1:{r:[['ny',-300]],e:[['ny',-500]],elab:'Échec · l’équipe paie',esous:'500 ¥ par tête',
   x:{lab:'Échec · l’équipe refuse',sous:'combat au checkpoint',fx:[['rel','f','lonestar',-2]],suite:'Le Chien Dual et le drone entrent en jeu : deux gardes (Niveau 4), le drone (Niveau 4) et le chien (Niveau 6). Lone Star diffuse leurs biométries sur son réseau.'}},
@@ -1043,11 +1045,41 @@ const PILRES={
  s9:{r:[['rel','f','rusty',1],['rel','v','grizz',1]],e:[['rel','f','rusty',-2]],rsous:'Grizz se rallie',esous:'Grizz refuse de négocier',
   x:{lab:'Les Agents attaquent',sous:'assaut ou infiltration, sans négocier',fx:[['rel','f','rusty',-2]],suite:'Combat par paliers. Pont supérieur : 4 gangers et 1 troll (Niveau 4). Pont médian : 8 orks (Niveau 3). Cale : 5 orks et 2 trolls (Niveau 3 à 4). Grizz (Niveau 6) reste près de la cabine de pilotage tant qu’il croit la situation sous contrôle. Les survivants garderont rancune.'}},
  epilogue:{r:[],e:[]}};
+const PILFAIRE2={
+ 'prologue:0':{f:["Baissez la lumière : la couverture du chapitre est projetée.", "À l’étape suivante, la transmission défile chez les Agents."],jouer:/Avant de commencer|Tanaka et Kumo|Ce qui a changé/},
+ 's1:0':{f:["Lisez le texte projeté : IRIS, le message de Kumo, l’arrière-salle du LoveLace.", "Jouez Kumo lentement : il sert le thé et rappelle qu’il sait les Agents vivants."],jouer:/L’accueil/},
+ 's1:1':{f:["Lisez le texte : les portraits de Yuki et Marco.", "Proposez le contrat (10 000 ¥, moitié d’avance), puis faites lancer le jet de négociation.", "Kumo donne le box 7 et le nom de Chiara Moretti."],jouer:/Le contrat|^Lace/},
+ 's2:0':{f:["Lisez le texte : le LoveLace ouvert, le box 7.", "L’équipe choisit entre le comptoir, le box 7 et la zone VIP. Lace parle selon sa jauge.", "Si Hana est un contact, son message arrive pendant la soirée."],jouer:/Le comptoir et Lace|^Le box 7|Contact de l’intermède/},
+ 's2:1':{f:["Lisez ce texte quand l’équipe monte voir Chiara.", "Si les Agents promettent de protéger le couple, Chiara donne Mancini et le code de Marco : ajoutez-la aux Contacts.", "Faites lancer le jet de lecture astrale dans le box 7."],jouer:/La zone VIP|Aide-mémoire · Le jade/},
+ 's3:0':{f:["Lisez le texte : la ruelle, les deux hommes sous la marquise.", "Faites lancer la filature (seuil 5 si l’informateur de Kumo a appelé)."],jouer:/Qui sont ces hommes|La filature/},
+ 's3:1':{f:["Lisez ce texte si les Agents se montrent à Kenji.", "Kenji ne se laisse pas convaincre ce soir. Retenez la source anonyme des preuves, trois semaines avant la fugue."],jouer:/^Kenji/},
+ 's3:2':{f:["Lisez le texte : Doyle leur barre la sortie.", "Doyle devient un contact (jauge 0)."],jouer:/Marcus Doyle/},
+ 's4:0':{f:["Lisez le texte : le Gant de Velours, Tonino barre le passage.", "Un Agent monte sur le ring : faites lancer le jet d’Athlétisme."],jouer:/Comment les Agents|La règle de la maison|Le combat/},
+ 's4:1':{f:["Lisez le texte : Mancini dans son bureau.", "Selon le jet, il donne ou non le nom de Gino et le Harbour Rest.", "À la sortie, les guetteurs de Gino : les Agents savent qu’on les suit."],jouer:/^Mancini|À la sortie/},
+ 's5:0':{f:["Lisez le texte : les quais de la Vory.", "Baba Vera en contact : le jet réussit d’office. Hana a donné le signal de Yuki : seuil 5."],jouer:/Pourquoi ici|Les dockers/},
+ 's5:1':{f:["Lisez la réponse de Grigori.", "En repartant, décrivez les voitures de Kenji et de la Famiglia face à face sur le quai 4."],jouer:/Les autres qui demandent|La tension/},
+ 's6:0':{f:["Lisez le texte, puis ouvrez le plan matriciel (Outils de la scène).", "Le hacker pirate depuis une salle de karaoké, les autres chantent : alternez.", "Mlle Ishida en contact : elle envoie la photo de Park."],jouer:/La couverture|Ce que contient l’hôte|Park et Nam/},
+ 's7:0':{f:["Lisez le texte : C-17, Yuki et Marco.", "Leur confiance dépend de ce que les Agents apportent : nom de Gino, code de Chiara, promesse, vérité sur la voix.", "Un joueur arrive ? Lisez-lui l’encart « Un Agent rejoint la table »."],jouer:/^Entrer|Qui ils sont|La voix|Gagner leur confiance|Les photos de Marco/},
+ 's7:1':{f:["Lisez le texte : l’avant-garde de Kenji. Ouvrez le plan tactique (Outils de la scène).", "Faites lancer le jet de Tir. Si le collier a quitté l’entrepôt, le jet de la scène 8 passera au seuil 6."],jouer:/L’avant-garde|Aide-mémoire · Le collier/},
+ 's8:0':{f:["Lisez le texte : Kenji arrive à l’aube.", "Les joueurs peuvent tenter les trois voies : preuves, parole de Yuki, combat."],jouer:/La confrontation|Voie 1|Voie 3/},
+ 's8:1':{f:["Lisez ce texte si personne ne parle à la place de Yuki.", "Laissez le silence travailler : une parole maladroite referme Kenji."],jouer:/Voie 2/},
+ 's8:2':{f:["Lisez le texte : le feu de Nam. L’esprit rat apparaît.", "Faites lancer le jet de Sorcellerie (seuil 6 si le collier est parti). Doyle entre au troisième round."],jet:true,jouer:/Le sort de Nam|^Doyle|Aide-mémoire · Nam/},
+ 's8:3':{f:["Yuki est vivante : lisez la décision de Kenji.", "Yuki est morte : ne lisez pas ce texte, suivez l’encart « Si Yuki meurt »."],jouer:/La décision de Kenji|Si Yuki meurt|Si quelqu’un meurt/},
+ 's9:0':{f:["Lisez le texte (si Yuki est morte, le texte de remplacement du déroulé).", "Tanaka paie le solde du contrat, doublé si personne n’est mort à C-17 : reportez-le dans Équipe.", "Tala en contact : Yuki et Marco partent par Puyallup."],jouer:/Si Yuki est morte|^Tanaka|Yuki et Marco|Contact de l’intermède|^Kumo/},
+ 's9:1':{f:["Lisez le message de Brick : Lace est morte.", "Retirez Lace des Contacts."],jouer:/^Lace/},
+ 's9:2':{f:["Lisez le retour au Pearl, puis le message d’EVE.", "Faites le bilan : paie, contacts gagnés et perdus."],jouer:/Le retour au Pearl|Bilan/},
+ 'epilogue:0':{f:["Baissez la lumière. La transmission défile à l’étape suivante.", "Si Yuki est morte, lisez la variante de l’encart."],jouer:/Si Yuki est morte/}};
+const PILRES2={"prologue": {"r": [], "e": []}, "s1": {"r": [["nyp", 6000], ["rel", "f", "tanaka", 1], ["seuil", "s3", -1]], "e": [["nyp", 5000]], "rsous": "contrat à 12 000 ¥, faveur de Kumo", "esous": "contrat à 10 000 ¥", "note": "Kumo verse la moitié du contrat d’avance. Le solde se paie en scène 9.", "x": {"lab": "L’équipe refuse le contrat", "sous": "EVE les pousse à revenir", "fx": [["rel", "f", "tanaka", -1]], "suite": "Kumo se lève, remercie pour la visite et fait remarquer qu’un homme mort n’a pas d’assurance. Famille Tanaka −1. Dans l’heure, EVE écrit sur les commlinks : « Acceptez. Ce n’est pas pour lui que je vous le demande. » Si les Agents reviennent, le contrat tient à 10 000 ¥."}}, "s2": {"r": [], "e": [["rel", "f", "anneaux", -1]], "rsous": "la voix n’est pas celle de Yuki", "esous": "l’esprit sent qu’on le cherche"}, "s3": {"r": [["rel", "v", "kenji", 1]], "e": [["rel", "v", "kenji", -1]], "x": {"lab": "L’équipe attaque les deux hommes", "sous": "Kenji change de cachette", "fx": [["rel", "f", "tanaka", -1]], "suite": "Ils se défendent puis rompent le combat ; ce sont des professionnels, pas des fous. Kenji est prévenu, il change de cachette et refuse toute rencontre jusqu’à la scène 7. Famille Tanaka −1."}}, "s4": {"r": [["rel", "f", "famiglia", 1], ["nyp", 1000]], "e": [], "rsous": "Mancini donne le nom de Gino", "esous": "Mancini avoue sans nommer", "x": {"lab": "L’équipe menace Mancini", "sous": "pas de ring, pas de nom", "fx": [["rel", "f", "famiglia", -1]], "suite": "Tonino et quatre hommes armés sortent de la salle. Mancini parle à travers la vitre, par interphone, le temps de dire qu’il n’a pas enlevé Yuki et qu’il n’en sait pas plus. Famiglia −1."}}, "s5": {"r": [["rel", "f", "vory", 1]], "e": [["nyp", -500]], "esous": "le jeune docker vend l’adresse"}, "s6": {"r": [["rel", "f", "anneaux", -1]], "e": [["rel", "f", "anneaux", -1]], "rsous": "message de 4 h 30 retardé", "esous": "Kenji arrivera avant l’aube"}, "s7": {"r": [], "e": [["rel", "v", "kenji", -1]], "x": {"lab": "L’équipe se rend", "sous": "la scène 8 se joue au domaine Tanaka", "fx": [], "suite": "Les hommes de Kenji emmènent Yuki, et laissent Marco attaché à un pilier. La scène 8 se joue une heure plus tard, au domaine Tanaka, dans le jardin sec de la maison de Hilltop, où Kenji ramène sa sœur. Marco, libéré par les Agents, peut les y accompagner."}}, "s8": {"r": [["rel", "v", "kenji", 1], ["rel", "f", "anneaux", -1]], "e": [["rel", "f", "tanaka", -1], ["rel", "v", "kenji", -1]], "rsous": "Yuki survit", "esous": "Yuki meurt"}, "s9": {"r": [], "e": []}, "epilogue": {"r": [], "e": []}};
+const PILD={ch1:{f:PILFAIRE1,r:PILRAPPEL1,res:PILRES1},ch2:{f:PILFAIRE2,r:{},res:PILRES2}};
+let PILFAIRE,PILRAPPEL,PILRES;function pilChap(){const d=PILD[CH]||PILD.ch1;PILFAIRE=d.f;PILRAPPEL=d.r;PILRES=d.res;}pilChap();
+const CHNEXT={ch1:['II','1','I'],ch2:['III','2','II']};
+function finFaire(C){const n=CHNEXT[C.id]||['suivant','',C.numero];return ['L’écran de fin est projeté : le chapitre '+C.numero+' est terminé.','Lancez « Obey » (lien ci-dessous) pour le générique.','Avant le chapitre '+n[0]+', jouez l’intermède '+n[1]+' « Entre deux runs » : il est en fin du livre '+n[2]+'.'];}
 function etapesParcours(){
  if(!M)return [];
  const C=M.chapitre,L=[];
  C.sessions.forEach((S,si)=>{const sn=si+1,sess=S.titre;
-  if(si)L.push({id:'deb'+sn,sn,sess,titre:'Début de la session '+sn,faire:['L’écran de reprise est projeté. Lancez la musique pendant que les joueurs s’installent.','Lisez le rappel ci-dessous.'],rappel:PILRAPPEL[sn],mus:'pe',proj:()=>itemPas('deb'+sn)});
+  if(!si&&!S.scenes.includes('ouverture')){L.push({id:'prep',sn,sess,titre:'Avant la partie',faire:['Ouvrez la fenêtre des Agents (bouton ci-dessous) et faites-la glisser sur le vidéoprojecteur.','Lancez « Parasite Eve » (lien ci-dessous) pendant que les joueurs s’installent.'],mus:'pe',actions:[['connex','Ouvrir la fenêtre des Agents','à glisser sur le vidéoprojecteur']]});L.push({id:'accueil',sn,sess,titre:'Accueil des joueurs',faire:['L’accueil est projeté : les joueurs scannent le QR téléphones pour suivre la partie sur leur téléphone.'],actions:[['qrtel','Afficher le QR téléphones','à scanner par la table']],proj:()=>itemPas('accueil')});L.push({id:'reprise',sn,sess,titre:'Reprise des Agents',faire:['Chaque joueur reprend son Agent du chapitre précédent. Un nouveau joueur reprend un Agent non choisi : lisez-lui l’encart « Un Agent rejoint la table ».','Vérifiez dans Équipe et Contacts que les nuyens, les jauges et les contacts de l’intermède sont reportés.'],agents:true,rappel:C.rejoindre||null});}
+  if(si)L.push({id:'deb'+sn,sn,sess,titre:'Début de la session '+sn,faire:['L’écran de reprise est projeté. Lancez la musique pendant que les joueurs s’installent.','Lisez le rappel ci-dessous.'],rappel:(PILRAPPEL[sn]||(C.rappels||{})[sn]),mus:'pe',proj:()=>itemPas('deb'+sn)});
   S.scenes.forEach(id=>{
    if(id==='ouverture'){const O=C.ouverture,parties=O.parties||(PROLOGUE&&PROLOGUE.parties)||[];
     L.push({id:'prep',sn,sess,titre:'Avant la partie',faire:['Ouvrez la fenêtre des Agents (bouton ci-dessous) et faites-la glisser sur le vidéoprojecteur.','Lancez « Parasite Eve » (lien ci-dessous) pendant que les joueurs s’installent.'],mus:'pe',actions:[['connex','Ouvrir la fenêtre des Agents','à glisser sur le vidéoprojecteur']]});
@@ -1059,21 +1091,22 @@ function etapesParcours(){
     return;}
    const s=M.scenes[id];if(!s)return;const nom=id==='prologue'?'Prologue':id==='epilogue'?'Épilogue':'Scène '+s.num;
    const A=s.alire.length?s.alire:[{titre:'',texte:[]}];
+   const jk=(()=>{const i=A.findIndex((_,k)=>(PILFAIRE[id+':'+k]||{}).jet);return i<0?A.length-1:i;})();
    A.forEach((a,k)=>{const der=k===A.length-1,P=PILFAIRE[id+':'+k]||{f:['Lisez le texte projeté.']};
-    L.push({id:id+(k?':'+k:''),sn,sess,titre:a.titre&&A.length>1?nom+' · '+a.titre:nom+' · '+s.titre,lieu:s.lieu,faire:P.f,jouer:P.jouer,scene:id,jet:der&&s.jet?id:null,eve:der&&s.eve&&s.eve.length,secrets:der?(s.secrets||[]):[],
+    L.push({id:id+(k?':'+k:''),sn,sess,titre:a.titre&&A.length>1?nom+' · '+a.titre:nom+' · '+s.titre,lieu:s.lieu,faire:P.f,jouer:P.jouer,scene:id,jet:k===jk&&s.jet?id:null,eve:der&&s.eve&&s.eve.length,secrets:der?(s.secrets||[]):[],
      proj:a.texte.length?()=>({ref:`lecture:${id}-${k}`,type:'lecture',titre:a.titre||s.titre,sous:s.lieu.replace(/^Lieu\s*:\s*/,''),texte:a.texte,image:s.images[0]?imgUrl(s.images[0]):''}):(s.images[0]?()=>itemImage(s.images[0]):null)});});
    s.transmissions.forEach((tr,i)=>L.push({id:id+':tr'+i,sn,sess,titre:nom+' · '+tr.titre.replace(/^[\/\s]+/,'').replace(/\s+/g,' ').replace(/^TRANSMISSION\s*•\s*/,'Transmission '),faire:['La transmission défile chez les Agents : laissez les joueurs la lire.','Elle s’adresse aux joueurs, pas aux personnages : ne la commentez pas.'],scene:id,url:tr.url,
     proj:()=>({ref:`transmission:${id}-${i}`,type:'transmission',titre:tr.titre.replace(/^[\/\s]+/,'').replace(/\s+/g,' ').replace(/^TRANSMISSION\s*•\s*/,'Transmission '),sous:'Transmission interceptée',lignes:tr.lignes})}));});
   const der=si===C.sessions.length-1;
-  L.push({id:'fin'+sn,sn,sess,titre:der?'Fin du chapitre I':'Fin de la session '+sn,faire:der?['L’écran de fin est projeté : le chapitre I est terminé.','Lancez « Obey » (lien ci-dessous) pour le générique.','Avant le chapitre II, jouez l’intermède 1 « Entre deux runs » : il est en fin de livre.']:['L’écran de fin est projeté. Lancez « Obey » (lien ci-dessous) pour le générique.','Rien à noter : la console a gardé les jauges, les nuyens et le matériel.'],mus:'ob',proj:()=>itemPas('fin'+sn)});});
+  L.push({id:'fin'+sn,sn,sess,titre:der?'Fin du chapitre '+C.numero:'Fin de la session '+sn,faire:der?finFaire(C):['L’écran de fin est projeté. Lancez « Obey » (lien ci-dessous) pour le générique.','Rien à noter : la console a gardé les jauges, les nuyens et le matériel.'],mus:'ob',proj:()=>itemPas('fin'+sn)});});
  return L;
 }
 function itemPas(id){
  const S=M?M.chapitre.sessions:[],st=n=>((S[n-1]||{}).titre||'').replace(/^Session\s*\d+\s*·\s*/,'');
- if(id==='accueil')return {ref:'pas:accueil',type:'pas',titre:'Parasite EVE',sous:'Chapitre I · Les fantômes de Tacoma',texte:['Bienvenue, Agents.','Scannez ce QR avec l’appareil photo de votre téléphone : vous suivrez la partie et relirez le Datalog à tout moment.'],qr:typeof lienTel==='function'?lienTel():''};
+ if(id==='accueil')return {ref:'pas:accueil',type:'pas',titre:'Parasite EVE',sous:M?'Chapitre '+M.chapitre.numero+' · '+M.chapitre.titre:'',texte:['Bienvenue, Agents.','Scannez ce QR avec l’appareil photo de votre téléphone : vous suivrez la partie et relirez le Datalog à tout moment.'],qr:typeof lienTel==='function'?lienTel():''};
  if(id==='choix')return {ref:'pas:choix',type:'choix',titre:'Choisissez votre Agent',sous:'Six dossiers EVO · un par joueur',pris:joues()};
  let m=id.match(/^deb(\d)$/);if(m)return {ref:'pas:'+id,type:'pas',titre:'Session '+m[1],sous:st(+m[1]),texte:['Reconnexion au canal EVE…','Les Agents sont en ligne. La partie reprend.']};
- m=id.match(/^fin(\d)$/);if(m){const der=+m[1]===S.length;return {ref:'pas:'+id,type:'pas',titre:der?'Fin du chapitre I':'Fin de la session '+m[1],sous:st(+m[1]),texte:der?['Le Pearl est à vous. IRIS veille.','Fin du chapitre I · Les fantômes de Tacoma.']:['Vous êtes vivants. EVE veille.','À la prochaine session.']};}
+ m=id.match(/^fin(\d)$/);if(m){const der=+m[1]===S.length;return {ref:'pas:'+id,type:'pas',titre:der?'Fin du chapitre '+M.chapitre.numero:'Fin de la session '+m[1],sous:st(+m[1]),texte:der?(M.chapitre.id==='ch1'?['Le Pearl est à vous. IRIS veille.']:['Tacoma continue. La pluie aussi.']).concat(['Fin du chapitre '+M.chapitre.numero+' · '+M.chapitre.titre+'.']):['Vous êtes vivants. EVE veille.','À la prochaine session.']};}
  if(id==='fin')return itemPas('fin1');
  return null;
 }
@@ -1155,7 +1188,7 @@ function parcoursHTML(){
  ${act?`<div class="ligne" style="margin-top:12px">${act}</div>`:''}
  <div class="ligne pasnav"><button class="btn" data-pasn="${pasN-1}" ${pasN?'':'disabled'}>‹ Précédente<small>${pasN?t(L[pasN-1].titre):'début'}</small></button>${e.scene?`<button class="lienmini" data-pilvoir="1">${pilVoir?'masquer la scène complète':'voir la scène complète'}</button>`:''}<button class="btn on" data-pasn="${pasN+1}" ${pasN<L.length-1?'':'disabled'}>Étape suivante ›<small>${pasN<L.length-1?t(L[pasN+1].titre):'fin du chapitre'}</small></button></div></div>`;
 }
-async function allerPas(n){const L=etapesParcours();if(!L.length)return;const av=pasN;pasN=Math.max(0,Math.min(n,L.length-1));try{localStorage.setItem('eve-pas',pasN);}catch(e){}
+async function allerPas(n){const L=etapesParcours();if(!L.length)return;const av=pasN;pasN=Math.max(0,Math.min(n,L.length-1));try{localStorage.setItem(pasCle(),pasN);}catch(e){}
  const e=L[pasN];if(e.scene)sceneCourante=e.scene;pilVoir=false;
  vueEve();const c=$('centre');if(c)c.scrollTop=0;
  const it=pilProjActuel(e);
@@ -1243,7 +1276,7 @@ function ongletEquipe(){
   return `<div class="blk agbloc${estRemplace(a.id)?' remplace':''}" style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px"><img src="${esc(a.image)}" alt="" style="width:120px;height:180px;object-fit:cover"><div><h3>${t(a.nom)}${oeil(it)}</h3><div class="kick">${t(a.sous)}</div><p style="font-size:14px;color:var(--dim);margin:4px 0">${t(a.tags)}</p><div class="ny"><span>NUYENS</span><button class="btn pm" data-ny="${esc(a.id)}" data-d="-100" aria-label="Retirer 100 nuyens à ${t(prenom(a))}">−</button><input type="number" step="50" inputmode="numeric" value="${m.nuyens??500}" data-nyv="${esc(a.id)}" aria-label="Nuyens de ${t(prenom(a))}"><b>¥</b><button class="btn pm" data-ny="${esc(a.id)}" data-d="100" aria-label="Ajouter 100 nuyens à ${t(prenom(a))}">+</button></div>${m.loyaute?`<div class="rt" style="margin-top:6px">LOYAUTÉ EVO · ${m.loyaute}/10</div><div class="loy">${Array.from({length:10},(_,i)=>`<i class="${i<m.loyaute?'f':''}"></i>`).join('')}</div>`:''}${m.secret?`<div class="blk mj" style="margin:6px 0 0"><h3>Secret · pour le joueur seul</h3><p>${t(m.secret)}</p></div>`:''}${qrBox(a.id)}${anarchy()?lienPlus('./anarchy-'+a.id+'.html#mj','▤','Fiche Anarchy 2.0','La fiche A4 que voit le joueur, sans son secret'):sr5()?lienPlus('./sr5-'+a.id+'.html#mj','▤','Fiche Shadowrun 5','La fiche A4 que voit le joueur, sans son secret'):sr6()?lienPlus('./sr6-'+a.id+'.html#mj','▤','Fiche Shadowrun 6','La fiche A4 que voit le joueur, sans son secret'):''}${a.perso?'':edBtn('agent:'+a.id,'modifier le dossier et le secret')}${persoBoutons(a)}<details style="margin-top:8px"><summary>Fiche complète${anarchy()||sr5()||sr6()?' (Protocole EVE)':''}</summary><div>${paras(a.hist)}<p><b>Voix</b>&nbsp;: ${t(a.voix)}</p><p style="font-style:italic">«&nbsp;${t(a.cit)}&nbsp;»</p>${statsHTML(a)}<p><b>Chrome</b>&nbsp;: ${t(a.chrome)}<br><b>Atout suggéré</b>&nbsp;: ${t(a.atout)}</p></div></details></div></div>`;}).join('');
 }
 function ongletSprawl(){
- const pts=Object.entries(M.lieux).filter(([,l])=>l.x!=null).map(([id,l])=>{reg(itemLieu(id));return {ref:'lieu:'+id,titre:l.nom,x:l.x,y:l.y,...LAB(l),q:l.type==='quartier',connu:connu('lieu:'+id)};});
+ const pts=Object.entries(M.lieux).filter(([,l])=>l.x!=null&&chOk(l)).map(([id,l])=>{reg(itemLieu(id));return {ref:'lieu:'+id,titre:l.nom,x:l.x,y:l.y,...LAB(l),q:l.type==='quartier',connu:connu('lieu:'+id)};});
  return `<h1 style="font-size:30px;text-transform:uppercase;margin-bottom:12px">Sprawl</h1>${eveBtn('sprawl')}
  <div class="blk"><h3>Carte holographique${deplacer?'':oeil(itemCarte())}<button class="btn${deplacer?' on':''}" data-depl style="margin-left:auto;font-size:13px">${deplacer?'Terminer':'Déplacer les lieux'}<small>${deplacer?'positions enregistrées':'mode édition de la carte'}</small></button></h3>${deplacer?carteHTML(Object.entries(M.lieux).filter(([,l])=>l.x!=null).map(([id,l])=>({ref:'lieu:'+id,titre:l.nom,x:l.x,y:l.y,...LAB(l),q:l.type==='quartier',connu:connu('lieu:'+id)})),'edit')+(()=>{const np=Object.entries(M.lieux).filter(([,l])=>l.x==null);return np.length?`<div class="aplacer"><span>Lieux pas encore sur la carte&nbsp;:</span>${np.map(([id,l])=>`<button class="btn${aPlacer===id?' on':''}" data-placer="${esc(id)}">${t(l.nom)}</button>`).join('')}</div>`:'';})()+`<p class="aide">Mode édition&nbsp;: faites glisser un point pour le déplacer. Faites glisser son nom pour l’écarter&nbsp;: un trait néon le relie alors au point, et un double-clic sur le nom le recolle. Tout est enregistré dès que vous lâchez. Pour un lieu absent de la carte, cliquez son nom ci-dessus, puis l’endroit voulu sur la carte. Rien n’est montré aux Agents pendant l’édition&nbsp;; si la carte est déjà projetée, remontrez-la pour mettre à jour les points.</p>`:`${carteHTML(pts,'eve')}${ficheLieuHTML()}<p class="aide">Cliquez un point pour ouvrir sa fiche sous la carte, puis encore pour le montrer, comme avec l’œil. En pointillés : lieux encore inconnus des Agents. L’œil du titre montre la carte avec les seuls lieux connus. Un lieu mal placé&nbsp;? Bouton «&nbsp;Déplacer les lieux&nbsp;».</p>`}</div><div class="ligne" style="margin:0 0 10px"><button class="btn" data-lieunouveau="lieu">+ Ajouter un lieu<small>visuel et description</small></button><button class="btn" data-lieunouveau="quartier">+ Ajouter un quartier<small>Downtown, Fife, Port…</small></button></div>${editLieu==='nouveau'?ficheLieuHTML():''}<div class="grid2">`+Object.entries(M.lieux).sort(([,a],[,b])=>(a.type==='quartier')-(b.type==='quartier')).map(([id,l])=>`<div class="vis paysage${l.type==='quartier'?' quartier':''}" data-lieu="${esc(id)}" style="cursor:pointer">${l.image?`<img src="${esc(l.image)}" alt="">`:'<div class="ph">visuel<br>à venir</div>'}<div><b>${t(l.nom)}</b><span>${l.type==='quartier'?'Quartier · ':''}${t(l.zone||'')}${l.x==null?' · pas encore sur la carte':''}${connu('lieu:'+id)?' · connu':''}</span></div>${oeil(itemLieu(id))}</div>`).join('')+`</div>`+planquesHTML();
 }
@@ -1281,10 +1314,10 @@ function ficheJeu(v){const j=v.jeu,r=v.relation||0;
  <div class="fjr">${[-2,-1,0,1,2].map(n=>`<div class="${n===r?'on':''}"><b>${n>0?'+':''}${n}</b><span>${t((j.reac||{})[String(n)]||'')}</span></div>`).join('')}</div></div>`;}
 function ongletVisages(){
  const titreFiche=x=>/^[A-ZÀ-ÖØ-Ý«»’'\s.\-—]+$/.test(x)&&x.length<60;
- const nomScene=id=>!id||!M.scenes[id]?'':id==='prologue'?'Prologue':id==='epilogue'?'Épilogue':'Scène '+M.scenes[id].num;
- return `<h1 style="font-size:30px;text-transform:uppercase;margin-bottom:12px">Contacts</h1>${eveBtn('visages')}${contactsInterHTML()}<div class="contacts">`+Object.entries(M.visages).filter(([id,v])=>!v.absent).map(([id,v])=>{
+ const nomScene=id=>!id||!M.scenes[id]?'':id==='prologue'?'Prologue':id==='epilogue'?'Épilogue':'Scène '+M.scenes[id].num;const nomSc=v=>(v.ch||'ch1')!==CH?'Chapitre '+({ch1:'I',ch2:'II'}[v.ch||'ch1']):nomScene(v.scene);
+ return `<h1 style="font-size:30px;text-transform:uppercase;margin-bottom:12px">Contacts</h1>${eveBtn('visages')}${contactsInterHTML()}<div class="contacts">`+Object.entries(M.visages).filter(([id,v])=>!v.absent&&chOk(v)).sort(([,a],[,b])=>((b.ch||'ch1')===CH)-((a.ch||'ch1')===CH)).map(([id,v])=>{
   const f=(Array.isArray(v.fiche)?v.fiche:[]).filter((x,i)=>!(i===0&&titreFiche(x)));
-  return `<article class="contact"><div class="ctop">${v.image?`<img src="${esc(v.image)}" alt="">`:'<div class="ph">portrait<br>à venir</div>'}<div class="cid"><b>${t(v.nom)}</b><span class="cmeta">${[v.meta,v.role].filter(Boolean).map(t).join(' · ')}</span><span class="ctags">${v.niveau?`<i>Niveau ${v.niveau}</i>`:''}${nomScene(v.scene)?`<i>${t(nomScene(v.scene))}</i>`:''}${connu('visage:'+id)?'<i class="on">connu des Agents</i>':''}</span></div>${oeil(itemVisage(id))}</div><p class="cleg">${v.legende?`<span>Légende publique&nbsp;: ${t(v.legende)}</span>`:'<span class="vide">Pas de légende publique pour le portrait.</span>'}</p>${jauge('c',id,v,v.nom)}${niveau==='expert'&&v.jeu?ficheJeu(v):''}${edBtn('visage:'+id,'modifier nom, fiche et légende')}<details class="cfiche"><summary>Fiche · ${t(v.nom.replace(/\s*«.*?»\s*/g,' ').trim())}</summary><div>${f.length?parasF(f):'<p class="vide">Fiche à venir.</p>'}</div></details></article>`;}).join('')+'</div>';
+  return `<article class="contact"><div class="ctop">${v.image?`<img src="${esc(v.image)}" alt="">`:'<div class="ph">portrait<br>à venir</div>'}<div class="cid"><b>${t(v.nom)}</b><span class="cmeta">${[v.meta,v.role].filter(Boolean).map(t).join(' · ')}</span><span class="ctags">${v.niveau?`<i>Niveau ${v.niveau}</i>`:''}${nomSc(v)?`<i>${t(nomSc(v))}</i>`:''}${connu('visage:'+id)?'<i class="on">connu des Agents</i>':''}</span></div>${oeil(itemVisage(id))}</div><p class="cleg">${v.legende?`<span>Légende publique&nbsp;: ${t(v.legende)}</span>`:'<span class="vide">Pas de légende publique pour le portrait.</span>'}</p>${jauge('c',id,v,v.nom)}${niveau==='expert'&&v.jeu?ficheJeu(v):''}${edBtn('visage:'+id,'modifier nom, fiche et légende')}<details class="cfiche"><summary>Fiche · ${t(v.nom.replace(/\s*«.*?»\s*/g,' ').trim())}</summary><div>${f.length?parasF(f):'<p class="vide">Fiche à venir.</p>'}</div></details></article>`;}).join('')+'</div>';
 }
 const REL={'-2':'Ennemi','-1':'Méfiant','0':'Neutre','1':'Bienveillant','2':'Allié'};
 const RELF={'-2':'Agents traqués','-1':'Agents surveillés','0':'Agents ignorés','1':'Agents tolérés','2':'Agents protégés'};
@@ -1316,8 +1349,8 @@ function ongletPrediction(){
 }
 const parasF=a=>paras(a).replace(/<p>((?:[A-ZÀ-Ý][\wÀ-ÿ’'-]*)(?: [\wÀ-ÿ’'-]+){0,2})(\s?:|\.)(\s)/g,'<p><b>$1$2</b>$3');
 function ongletPuissances(){
- return `<h1 style="font-size:30px;text-transform:uppercase;margin-bottom:12px">Factions</h1>${eveBtn('puissances')}<div class="grid2">`+Object.entries(M.puissances).map(([id,p])=>{
-  const KJ={mct:'三浜',renraku:'連絡',yakuza:'佐藤組',vory:'Воры'}[id],KL=id==='vory'?'ru':'ja';const emb=`./img/emblemes/${id}.webp`;const it={ref:'puissance:'+id,type:'puissance',titre:p.nom+(KJ?' · '+KJ:''),sous:'Faction',image:emb,texte:p.public?[p.public]:[]};
+ return `<h1 style="font-size:30px;text-transform:uppercase;margin-bottom:12px">Factions</h1>${eveBtn('puissances')}<div class="grid2">`+Object.entries(M.puissances).filter(([,p])=>chOk(p)).sort(([,a],[,b])=>((b.ch||'ch1')===CH)-((a.ch||'ch1')===CH)).map(([id,p])=>{
+  const KJ={mct:'三浜',renraku:'連絡',yakuza:'佐藤組',vory:'Воры',tanaka:'田中',anneaux:'서울파'}[id],KL=id==='vory'?'ru':id==='anneaux'?'ko':'ja';const emb=`./img/emblemes/${id}.webp`;const it={ref:'puissance:'+id,type:'puissance',titre:p.nom+(KJ?' · '+KJ:''),sous:'Faction',image:emb,texte:p.public?[p.public]:[]};
   return `<div class="blk" style="margin:0"><div class="embl"><img class="esocle" src="./img/emblemes/socle.webp" alt="" aria-hidden="true"><img class="eholo" src="./img/emblemes/${id}-holo.webp" data-zoom="${emb}" alt="Emblème holographique de ${t(p.nom)}" onerror="this.closest('.embl').remove()"></div><h3>${t(p.nom)}${oeil(it)}</h3>${KJ?`<span class="kanji" lang="${KL}">${KJ}</span>`:''}<p style="font-size:14px">${t(p.public||'—')}</p>
   ${jauge('f',id,p,p.nom)}<details class="cfiche"><summary>Ce que je sais · ${t(p.nom)}</summary><div>${parasTexte(p.lore).length?parasF(parasTexte(p.lore)):'<p class="vide">Je n’ai encore rien à te dire sur eux.</p>'}${edBtn('faction:'+id,'modifier le nom, la présentation et le dossier')}</div></details></div>`;}).join('')+`</div>`;
 }
@@ -1482,14 +1515,15 @@ async function chargerMJ(){
   await db.doc('mj/meta').update({livre:V.livre});}}catch(e){alerte('Mise à jour du texte des scènes impossible ('+(e.code||e.message||e)+')');}}
  try{const qe=await db.doc('mj/equipe').get();equipeMJ=qe.exists?JSON.parse(JSON.stringify(qe.data().items||{})):{};}catch(e){}
  try{const qv=await db.doc('mj/eve').get();EVEDATA=qv.exists?JSON.parse(JSON.stringify(qv.data().items||{})):{};}catch(e){}
- const ids=['images','ch1','visages','lieux','puissances','planque'];
+ let chx=CH;try{if(!(await db.doc('mj/'+CH).get()).exists)chx='ch1';}catch(e){chx='ch1';}if(chx!==CH){CH=chx;pilChap();pilCharger();}
+ const ids=['images',CH,'visages','lieux','puissances','planque'];
  const snaps=await Promise.all(ids.map(i=>db.doc('mj/'+i).get()));
  const d=Object.fromEntries(ids.map((i,k)=>[i,snaps[k].exists?snaps[k].data():{}]));
- const C=d.ch1;
- const sc=await Promise.all(C.ordre.map(id=>db.doc('mj/ch1-'+id).get()));
+ const C=d[CH];
+ const sc=await Promise.all(C.ordre.map(id=>db.doc('mj/'+CH+'-'+id).get()));
  const cp=o=>JSON.parse(JSON.stringify(o));
  M={images:cp(d.images.items||{}),chapitre:cp(C),visages:JSON.parse(JSON.stringify(d.visages.items||{})),lieux:cp(d.lieux.items||{}),puissances:JSON.parse(JSON.stringify(d.puissances.items||{})),planque:cp(d.planque.items||[]),scenes:Object.fromEntries(C.ordre.map((id,k)=>[id,cp(sc[k].data())]))};
- try{const qc=await db.doc('mj/ch1-correctifs').get();if(qc.exists)appliquerCorrectifs(cp(qc.data()));}catch(e){}
+ try{const qc=await db.doc('mj/'+CH+'-correctifs').get();if(qc.exists)appliquerCorrectifs(cp(qc.data()));}catch(e){}
  if(STOCKAGE_LOCAL)Object.assign(M.images,await imagesLocales());
  try{const qi=await db.doc('public/intermedes').get();if(qi.exists&&window.EVE_INTER&&EVE_INTER.appliquer)EVE_INTER.appliquer(qi.data());}catch(e){}
  vueEve();
@@ -1566,7 +1600,7 @@ document.addEventListener('click',async e=>{
 });
 
 // ---------- sauvegarde et restauration (.json) ----------
-async function idsMJ(){const C=await db.doc('mj/ch1').get();const ordre=C.exists?(C.data().ordre||[]):[];return ['meta','equipe','eve','images','ch1','visages','lieux','puissances','planque','ch1-correctifs',...ordre.map(o=>'ch1-'+o)];}
+async function idsMJ(){const out=['meta','equipe','eve','images','visages','lieux','puissances','planque'];for(const ch of ['ch1','ch2']){const C=await db.doc('mj/'+ch).get();if(!C.exists)continue;out.push(ch,ch+'-correctifs',...(C.data().ordre||[]).map(o=>ch+'-'+o));}return out;}
 async function sauvegarder(){const msg=$('svmsg');try{if(msg)msg.textContent='Préparation…';
  const out={format:'parasite-eve-console',version:1,date:new Date().toISOString(),mj:{},public:{},equipe:[],carnet:[]};
  for(const id of await idsMJ()){const d=await db.doc('mj/'+id).get();if(d.exists)out.mj[id]=JSON.parse(JSON.stringify(d.data()));}
@@ -1662,12 +1696,12 @@ function edSet(o,p,v){let r=o;for(let i=0;i<p.length-1;i++){const k=p[i];if(r[k]
 function edHas(o,p){let r=o;for(const k of p){if(r==null||typeof r!=='object'||!(k in r))return false;r=r[k];}return true;}
 async function ouvrirEdit(cle){if(!M||niveau!=='expert')return;const [k,id]=cle.split(/:(.+)/);const C=[],seeds=[];let titre='';
  try{
- if(k==='chapitre'){titre='Chapitre '+(M.chapitre.numero||'');C.push({doc:'mj/ch1',obj:await edGet('mj/ch1'),keys:['titre','synopsis','sessions']});}
+ if(k==='chapitre'){titre='Chapitre '+(M.chapitre.numero||'');C.push({doc:'mj/'+CH,obj:await edGet('mj/'+CH),keys:['titre','synopsis','sessions']});}
  else if(k==='ouverture'){const d=await edGet('mj/ch1'),O=d.ouverture||{};if(!O.parties&&PROLOGUE&&PROLOGUE.parties){O.parties=JSON.parse(JSON.stringify(PROLOGUE.parties));seeds.push({doc:'mj/ch1',item:null,path:['ouverture','parties'],value:O.parties});}
   titre='Récit d’ouverture';C.push({doc:'mj/ch1',path:['ouverture'],obj:O,keys:['titre','note','parties']});}
  else if(k==='scene'){const s=M.scenes[id];titre=(id==='prologue'?'Prologue':id==='epilogue'?'Épilogue':'Scène '+s.num)+' · '+s.titre;
-  C.push({doc:'mj/ch1-'+id,obj:await edGet('mj/ch1-'+id)});const c=await edGet('mj/ch1-correctifs');
-  if(c.jets&&c.jets[id])C.push({doc:'mj/ch1-correctifs',path:['jets',id],obj:c.jets[id],keys:['contexte','reussite','echec'],label:'Jet suggéré · '+c.jets[id].competence});}
+  C.push({doc:'mj/'+CH+'-'+id,obj:await edGet('mj/'+CH+'-'+id)});const c=await edGet('mj/'+CH+'-correctifs');
+  if(c.jets&&c.jets[id])C.push({doc:'mj/'+CH+'-correctifs',path:['jets',id],obj:c.jets[id],keys:['contexte','reussite','echec'],label:'Jet suggéré · '+c.jets[id].competence});}
  else if(k==='visage'){const d=await edGet('mj/visages');const v=(d.items||{})[id]||M.visages[id];titre=v.nom;C.push({doc:'mj/visages',item:id,obj:v,keys:['nom','meta','role','legende','fiche','jeu']});}
  else if(k==='faction'){const d=await edGet('mj/puissances');const p=(d.items||{})[id]||M.puissances[id];titre=p.nom;
   if(p.note){p.lore=[...parasTexte(p.lore),p.note];}C.push({doc:'mj/puissances',item:id,obj:{nom:p.nom,public:p.public||'',lore:parasTexte(p.lore)},keys:['nom','public','lore']});}
@@ -1693,9 +1727,9 @@ async function edSauver(){const zs=[...document.querySelectorAll('#fencorps [dat
   $('fen').close();vueEve();}catch(e){if(msg)msg.textContent='Enregistrement refusé ('+(e.code||e.message||e)+')';}}
 function edApres(doc,data){const cp=o=>JSON.parse(JSON.stringify(o||{}));
  if(doc==='mj/visages')M.visages=cp(data.items);else if(doc==='mj/puissances')M.puissances=cp(data.items);else if(doc==='mj/planque')M.planque=cp(data.items||[]);
- else if(doc==='mj/ch1'){const o=M.chapitre;M.chapitre=Object.assign(cp(data),{});if(o&&o.ouverture&&!M.chapitre.ouverture)M.chapitre.ouverture=o.ouverture;}
- else if(/^mj\/ch1-correctifs$/.test(doc))Object.entries(data.jets||{}).forEach(([id,j])=>{if(M.scenes[id])M.scenes[id].jet=cp(j);});
- else if(/^mj\/ch1-/.test(doc)){const id=doc.slice(7);const j=M.scenes[id]&&M.scenes[id].jet;M.scenes[id]=cp(data);if(j)M.scenes[id].jet=j;sansCritique(M.scenes[id]);}
+ else if(doc==='mj/'+CH){const o=M.chapitre;M.chapitre=Object.assign(cp(data),{});if(o&&o.ouverture&&!M.chapitre.ouverture)M.chapitre.ouverture=o.ouverture;}
+ else if(doc==='mj/'+CH+'-correctifs')Object.entries(data.jets||{}).forEach(([id,j])=>{if(M.scenes[id])M.scenes[id].jet=cp(j);});
+ else if(doc.startsWith('mj/'+CH+'-')){const id=doc.slice(4+CH.length);const j=M.scenes[id]&&M.scenes[id].jet;M.scenes[id]=cp(data);if(j)M.scenes[id].jet=j;sansCritique(M.scenes[id]);}
  else if(doc==='mj/eve')EVEDATA=cp(data.items);else if(doc==='mj/equipe')equipeMJ=cp(data.items);
  else if(doc==='public/intermedes'&&window.EVE_INTER)EVE_INTER.appliquer(data);}
 const edBtn=(cle,lab)=>niveau!=='expert'?'':`<button class="legbtn edbtn" data-edit="${esc(cle)}">✎ ${lab||'modifier les textes'}</button>`;
@@ -1757,6 +1791,7 @@ async function telechargerLivre(pdf,b){const nom=pdf.split('/').pop();const sm=b
   else{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000);}
   if(sm)sm.textContent='téléchargé';}catch(e){if(sm)sm.textContent=e&&e.code==='declined'?'annulé':'impossible';}
  setTimeout(()=>{if(sm)sm.textContent=old;},3000);}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-chap]');if(!b||b.dataset.chap===CH)return;CH=b.dataset.chap;try{localStorage.setItem('eve-ch',CH);}catch(x){}pilChap();pilCharger();pilVoir=false;await chargerMJ();if(!STOCKAGE_LOCAL&&db&&M){try{await db.doc('public/etat').update({chapitre:CH,chapitreTitre:'Chapitre '+M.chapitre.numero+' · '+M.chapitre.titre});}catch(x){}}vueEve();});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-theme]');if(!b)return;try{localStorage.setItem('eve-theme',b.dataset.theme);}catch(x){}appliquerTheme();vueEve();});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pvdl]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();telechargerLivre(b.dataset.pvdl,b);},true);
 function fermerLivre(){const ov=document.getElementById('pdfvue');if(!ov)return;ov._io&&ov._io.disconnect();ov.remove();document.body.classList.remove('cpouvert');}

@@ -186,7 +186,7 @@ window.EVE_INTER={
 "c": "C",
 "label": "Répondre à HANA_404 et la rencontrer",
 "suite": [
-"Vous lui donnez rendez-vous dans une laverie automatique ouverte toute la nuit, près des quais. Elle a dix-sept ans, un deck rafistolé au chatterton, des cheveux teints en vert délavé et les yeux de quelqu’un qui n’a pas dormi depuis trois jours. Elle s’attendait à un vieux corpo en costume. Elle vous dévisage longtemps avant de s’asseoir.",
+"Vous lui donnez rendez-vous dans une laverie automatique ouverte toute la nuit, près des quais. Elle a dix-neuf ans, un deck rafistolé au chatterton, des cheveux teints en vert délavé et les yeux de quelqu’un qui n’a pas dormi depuis trois jours. Elle s’attendait à un vieux corpo en costume. Elle vous dévisage longtemps avant de s’asseoir.",
 "Vous passez la nuit à lui apprendre à effacer ses traces, ce qu’elle aurait dû faire avant d’entrer chez vous. Elle apprend vite, beaucoup plus vite que vous ne l’auriez cru. Vers quatre heures, entre deux cycles de séchage, elle vous parle de sa meilleure amie, Yuki, qui a disparu depuis deux semaines et ne répond plus à personne.",
 "En partant, elle griffonne un numéro sur le dos de votre main. « Mon vrai numéro. Si un jour t’as besoin de quelqu’un qui connaît Tacoma par en dessous. » Elle ne vous a pas reparlé d’IRIS. Vous savez qu’elle n’a pas oublié."
 ],
@@ -427,9 +427,9 @@ window.EVE_INTER={
 "image": "./img/media/hana.webp",
 "nom": "Hana « 404 »",
 "meta": "Humaine · decker",
-"role": "Decker de 17 ans, amie de Yuki Tanaka",
+"role": "Decker de 19 ans, amie de Yuki Tanaka",
 "fiche": [
-"Hana a dix-sept ans, un deck rafistolé et un talent brut pour la Matrice de Tacoma. Elle est la meilleure amie de Yuki Tanaka.",
+"Hana a dix-neuf ans, un deck rafistolé et un talent brut pour la Matrice de Tacoma. Elle est la meilleure amie de Yuki Tanaka.",
 "Au chapitre 2, elle sait où se cache Yuki : si Kofi l’a déjà rencontrée, la piste s’ouvre plus vite."
 ],
 "legende": "Hana « 404 », decker des bas quartiers. Elle connaît Tacoma par en dessous."
