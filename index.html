@@ -544,14 +544,14 @@ details>div p{margin:0 0 8px}
  </div>
 </div>
 
-<div class="verpied hidden" id="verpied" aria-hidden="true">Console v065 · édition autonome · 14 déc. 2026</div>
+<div class="verpied hidden" id="verpied" aria-hidden="true">Console v066 · édition autonome · 14 déc. 2026</div>
 <dialog id="fen" aria-labelledby="fentitre"><header><span id="fenkick">EVE · CONNEXION</span><button class="xclose" id="fenfermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="fencorps"></div></dialog>
 <dialog id="evebox" aria-labelledby="evetitre"><header><span>TRANSMISSION · EVE → M. JOHNSON</span><button class="xclose" id="evefermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="evecorps"></div></dialog>
-<script src="./data/donnees.js?v=065"></script>
-<script src="./base-locale.js?v=065"></script>
+<script src="./data/donnees.js?v=066"></script>
+<script src="./base-locale.js?v=066"></script>
 <script src="./lib/qrcode.min.js"></script>
-<script src="./intermedes.js?v=065"></script>
-<script src="./etapes.js?v=065"></script>
+<script src="./intermedes.js?v=066"></script>
+<script src="./etapes.js?v=066"></script>
 <script>
 if(/^#fiche-[a-z]+(\.[0-9a-f]+)?$/.test(location.hash)||/^#maj-[a-z]*$/.test(location.hash))location.replace('./fiche.html'+location.hash);
 </script>
@@ -1287,7 +1287,7 @@ function jauge(k,id,o,nom){const v=Math.max(-2,Math.min(2,o.relation||0));
  <div class="jg" role="img" aria-label="Relation ${v} sur une échelle de moins 2 à plus 2">${[-2,-1,0,1,2].map(c=>`<i class="${c===0?'z':''}${c<0&&v<=c?' n':''}${c>0&&v>=c?' p':''}${c===0&&v===0?' on':''}"></i>`).join('')}</div>
  <button class="btn pm" data-rel="${k}:${esc(id)}" data-d="1" aria-label="Améliorer la relation avec ${t(nom)}">+</button></div></div>`;}
 const PRED=[
- {n:1,titre:'Les Fantômes de Tacoma',p:87.4,pdf:'./livres/Parasite_EVE_Chapitre1_v2.8.pdf',info:'Livre du MJ · v2.7 · 91 pages · PDF'},
+ {n:1,titre:'Les Fantômes de Tacoma',p:87.4,pdf:'./livres/Parasite_EVE_Chapitre1_v2.9.pdf',info:'Livre du MJ · v2.7 · 91 pages · PDF'},
  {n:2,titre:'Roméo doit mourir',p:71.2},
  {n:3,titre:'L’Artefact de Glow City',p:58.9},
  {n:4,titre:'La Reine des Profondeurs',p:44.6},
@@ -1730,7 +1730,7 @@ function fermerCartePlein(){const ov=document.getElementById('carteplein');if(!o
 document.addEventListener('click',e=>{const b=e.target.closest('[data-plein]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const h=b.closest('.holo');if(h)ouvrirCartePlein(h);},true);
 
 // ---------- lecteur des livres du MJ dans la console (pages en images : marche partout, même hors ligne) ----------
-const LIVRES={'./livres/Parasite_EVE_Chapitre1_v2.8.pdf':{dir:'./livres/ch1/',n:91,titre:'Chapitre I · Les Fantômes de Tacoma'}};
+const LIVRES={'./livres/Parasite_EVE_Chapitre1_v2.9.pdf':{dir:'./livres/ch1/',n:93,titre:'Chapitre I · Les Fantômes de Tacoma'}};
 const livreDe=h=>{if(!h)return null;const k=Object.keys(LIVRES).find(p=>h===p||h.endsWith(p.slice(1)));return k?{pdf:k,...LIVRES[k]}:null;};
 function ouvrirLivre(L,page){fermerLivre();let larg=100;
  const ov=document.createElement('div');ov.id='pdfvue';ov.setAttribute('role','dialog');ov.setAttribute('aria-label',L.titre);
