@@ -544,14 +544,14 @@ details>div p{margin:0 0 8px}
  </div>
 </div>
 
-<div class="verpied hidden" id="verpied" aria-hidden="true">Console v064 · édition autonome · 14 déc. 2026</div>
+<div class="verpied hidden" id="verpied" aria-hidden="true">Console v065 · édition autonome · 14 déc. 2026</div>
 <dialog id="fen" aria-labelledby="fentitre"><header><span id="fenkick">EVE · CONNEXION</span><button class="xclose" id="fenfermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="fencorps"></div></dialog>
 <dialog id="evebox" aria-labelledby="evetitre"><header><span>TRANSMISSION · EVE → M. JOHNSON</span><button class="xclose" id="evefermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="evecorps"></div></dialog>
-<script src="./data/donnees.js?v=064"></script>
-<script src="./base-locale.js?v=064"></script>
+<script src="./data/donnees.js?v=065"></script>
+<script src="./base-locale.js?v=065"></script>
 <script src="./lib/qrcode.min.js"></script>
-<script src="./intermedes.js?v=064"></script>
-<script src="./etapes.js?v=064"></script>
+<script src="./intermedes.js?v=065"></script>
+<script src="./etapes.js?v=065"></script>
 <script>
 if(/^#fiche-[a-z]+(\.[0-9a-f]+)?$/.test(location.hash)||/^#maj-[a-z]*$/.test(location.hash))location.replace('./fiche.html'+location.hash);
 </script>
@@ -1047,7 +1047,7 @@ function etapesParcours(){
     L.push({id:'accueil',sn,sess,titre:'Accueil des joueurs',faire:['L’accueil est projeté : les joueurs scannent le QR téléphones pour suivre la partie sur leur téléphone.'],actions:[['qrtel','Afficher le QR téléphones','à scanner par la table']],proj:()=>itemPas('accueil')});
     L.push({id:'choix',sn,sess,titre:'Choix des Agents',faire:['Les six Agents sont projetés : chaque joueur choisit le sien.','Cochez ci-dessous les Agents choisis.'],agents:true,proj:()=>itemPas('choix')});
     L.push({id:'qr',sn,sess,titre:'Les QR personnels',faire:['Chaque joueur scanne SON QR sur votre écran (pas au vidéoprojecteur) : il ouvre sa fiche et son secret.'],qr:true});
-    parties.forEach((p,i)=>L.push({id:'ouv'+i,sn,sess,titre:'Récit d’ouverture · '+p.titre,faire:['Lisez à voix haute, lumière baissée. Le texte défile chez les Agents, paragraphe par paragraphe : avancez avec « Suivant ».',...(p.encart?['Puis lisez l’encart ci-dessous pour les Agents que personne n’a choisis.']:[])],encart:p.encart||null,partie:i,scene:'ouverture',
+    parties.forEach((p,i)=>L.push({id:'ouv'+i,sn,sess,titre:'Récit d’ouverture · '+p.titre,faire:['Lisez à voix haute, lumière baissée. Le texte défile chez les Agents, paragraphe par paragraphe : avancez avec « Suivant ».',...(p.encart?['Lisez tout le récit, y compris les passages des Agents que personne n’a choisis : ils pourront revenir plus tard. Puis lisez l’encart ci-dessous.']:[])],encart:p.encart||null,partie:i,scene:'ouverture',
      proj:()=>({ref:`lecture:ch1-ouverture-${i+1}`,type:'lecture',titre:p.titre,sous:O.titre,texte:p.texte,diapo:true,imgs:novImgs(i,p.texte),defimg:O.images&&O.images[0]?imgUrl(O.images[0]):''})}));
     return;}
    const s=M.scenes[id];if(!s)return;const nom=id==='prologue'?'Prologue':id==='epilogue'?'Épilogue':'Scène '+s.num;
