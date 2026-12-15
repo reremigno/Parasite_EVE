@@ -28,7 +28,8 @@
       if(a&&b)['bohr','helga','suture','hiroshi','gino','doyle','grigori'].forEach(i=>{if(a[i]&&b[i]&&b[i].image)a[i].image=b[i].image;});
       ['mj/ch1','mj/ch2'].forEach(k=>{if(D[k]&&B[k]&&B[k].pdf)D[k].pdf=B[k].pdf;});},
       'doyle-1215':()=>{const a=(D['mj/visages']||{}).items,b=(B['mj/visages']||{}).items;if(a&&b&&a.doyle&&b.doyle)a.doyle.image=b.doyle.image;
-      if(D['mj/ch2']&&B['mj/ch2'])D['mj/ch2'].pdf=B['mj/ch2'].pdf;}};
+      if(D['mj/ch2']&&B['mj/ch2'])D['mj/ch2'].pdf=B['mj/ch2'].pdf;},
+      'couleurs-1215':()=>{['mj/ch1','mj/ch2'].forEach(k=>{if(D[k]&&B[k]&&B[k].pdf)D[k].pdf=B[k].pdf;});}};
     const fait=D['mj/_maj']=D['mj/_maj']||{items:{}};
     Object.keys(MAJ).forEach(k=>{if(!fait.items[k]){MAJ[k]();fait.items[k]=1;n++;}});
     if(n)ecrire();}}})();
