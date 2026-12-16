@@ -47,7 +47,8 @@
         if(L&&BL&&L['arcologie-evo']&&BL['arcologie-evo'])L['arcologie-evo'].image=BL['arcologie-evo'].image;if(I&&BI&&I[k]&&BI[k])I[k].url=BI[k].url;
         if(D['mj/ch1']&&B['mj/ch1'])D['mj/ch1'].pdf=B['mj/ch1'].pdf;},
       'ines-givre-1216':()=>{if(D['equipe/ines']&&B['equipe/ines'])D['equipe/ines'].image=B['equipe/ines'].image;},
-      'equipe-1216b':()=>{['ines','sasha','kofi','malik'].forEach(i=>{const a=D['equipe/'+i],b=B['equipe/'+i];if(a&&b){a.image=b.image;a.atout=b.atout;}});}};
+      'equipe-1216b':()=>{['ines','sasha','kofi','malik'].forEach(i=>{const a=D['equipe/'+i],b=B['equipe/'+i];if(a&&b){a.image=b.image;a.atout=b.atout;}});},
+      'sasha-1216c':()=>{const a=D['equipe/sasha'],b=B['equipe/sasha'];if(a&&b)a.image=b.image;}};
     const fait=D['mj/_maj']=D['mj/_maj']||{items:{}};
     Object.keys(MAJ).forEach(k=>{if(!fait.items[k]){MAJ[k]();fait.items[k]=1;n++;}});
     if(n)ecrire();}}})();
