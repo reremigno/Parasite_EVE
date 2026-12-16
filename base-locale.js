@@ -34,7 +34,12 @@
         const e=D['public/etat'];if(e&&e.chapitre==='ch2')e.chapitreTitre='Chapitre II · '+B['mj/ch2'].titre;},
       'couverture-ch2b':()=>{const a=(D['mj/images']||{}).items,b=(B['mj/images']||{}).items,k='scenes/ch2-couverture';
         if(a&&b&&a[k]&&b[k]){a[k].url=b[k].url;a[k].legende=b[k].legende;}if(D['mj/ch2']&&B['mj/ch2'])D['mj/ch2'].pdf=B['mj/ch2'].pdf;},
-      'lieux-par-livre':()=>{const a=(D['mj/lieux']||{}).items;if(!a)return;['lovelace','pearl'].forEach(k=>{if(a[k])a[k].chs=['ch1','ch2'];});['arcologie-evo','mont-rainier'].forEach(k=>{if(a[k])a[k].ch='tous';});}};
+      'lieux-par-livre':()=>{const a=(D['mj/lieux']||{}).items;if(!a)return;['lovelace','pearl'].forEach(k=>{if(a[k])a[k].chs=['ch1','ch2'];});['arcologie-evo','mont-rainier'].forEach(k=>{if(a[k])a[k].ch='tous';});},
+      'images-1216':()=>{const L=(D['mj/lieux']||{}).items,BL=(B['mj/lieux']||{}).items,I=(D['mj/images']||{}).items,BI=(B['mj/images']||{}).items,V=(D['mj/visages']||{}).items,BV=(B['mj/visages']||{}).items;
+        if(L&&BL)['soy-joy','clinique'].forEach(k=>{if(L[k]&&BL[k])L[k].image=BL[k].image;});
+        if(I&&BI)['lieux/soy-joy','lieux/clinique-suture'].forEach(k=>{if(I[k]&&BI[k])I[k].url=BI[k].url;});
+        if(V&&BV&&V.suture&&BV.suture)V.suture.image=BV.suture.image;
+        if(D['mj/ch1']&&B['mj/ch1'])D['mj/ch1'].pdf=B['mj/ch1'].pdf;}};
     const fait=D['mj/_maj']=D['mj/_maj']||{items:{}};
     Object.keys(MAJ).forEach(k=>{if(!fait.items[k]){MAJ[k]();fait.items[k]=1;n++;}});
     if(n)ecrire();}}})();
