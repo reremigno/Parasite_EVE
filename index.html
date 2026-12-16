@@ -388,6 +388,33 @@ p.heure{font-family:'JetBrains Mono',monospace;color:var(--jeu);font-size:13px;l
 .vig.portrait{width:150px}.vig.portrait img{width:150px;height:200px;object-position:center 18%}
 .banque .vig{width:220px}.banque .vig img{width:220px;height:138px}.banque .vig.portrait{width:166px}.banque .vig.portrait img{width:166px;height:222px}
 .casier{margin-bottom:12px}
+/* novela du récit d'ouverture : parties dépliantes, illustrées */
+.novpart{margin:0 0 14px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panneau,rgba(255,255,255,.03));transition:box-shadow .2s}
+.novpart[open]{box-shadow:0 6px 24px rgba(0,0,0,.22)}
+.novpart>summary{list-style:none;display:grid;grid-template-columns:minmax(120px,240px) minmax(0,1fr) 36px;gap:16px;align-items:center;padding:12px;cursor:pointer}
+.novpart>summary::-webkit-details-marker{display:none}
+.novpart>summary:hover .nphero img{transform:scale(1.04)}
+.nphero{display:block;aspect-ratio:16/9;border-radius:7px;overflow:hidden;background:#1b2225}
+.nphero img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.npinfo{display:flex;flex-direction:column;gap:4px;min-width:0}
+.npnum{font:700 12px 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}.npnum b{color:var(--acid)}
+.nptitre{font:700 clamp(20px,2.4vw,28px)/1.15 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.npmeta{font-size:14px;color:var(--dim)}
+.npchev{width:30px;height:30px;border-radius:50%;border:2px solid currentColor;opacity:.55;position:relative;justify-self:end}
+.npchev::after{content:'';position:absolute;left:50%;top:44%;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translate(-50%,-50%) rotate(45deg);transition:transform .2s}
+.novpart[open] .npchev::after{transform:translate(-50%,-20%) rotate(-135deg)}
+.novpart.alecran{border-color:var(--acid)}
+.npcorps{padding:4px clamp(14px,4vw,40px) 22px;border-top:1px solid var(--line)}
+.npproj{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:10px 0 6px;font-size:13px;color:var(--dim)}
+.nptexte{max-width:68ch;margin:0 auto;font-size:17.5px;line-height:1.72}
+.nptexte>p{margin:0 0 1em}
+.nptexte>p:first-child:not(.heure)::first-letter,.nptexte>.heure:first-child+p::first-letter,.nptexte>figure:first-child+p::first-letter{float:left;font:700 3.1em/.85 'Barlow Condensed',sans-serif;margin:.06em .1em 0 0;color:var(--acid)}
+.nptexte .heure{display:inline-block;font:600 13px 'JetBrains Mono',monospace;letter-spacing:.06em;padding:3px 10px;border-radius:999px;background:rgba(127,127,127,.15);margin:.6em 0 .7em}
+.nptexte .sep{text-align:center;opacity:.5;letter-spacing:.5em;margin:1.4em 0}
+.npimg{margin:1.2em calc(-1 * clamp(0px,3vw,40px)) 1.1em;border-radius:8px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+.npimg img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.npsuite{display:block;margin:18px auto 0;max-width:68ch;width:100%}
+@media (max-width:640px){.novpart>summary{grid-template-columns:1fr 30px}.nphero{grid-column:1/-1}.nptexte{font-size:17px}}
 h2.sect{font-size:20px;text-transform:uppercase;margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--jeu);letter-spacing:.04em}.casier summary .nb{font:600 12px 'JetBrains Mono',monospace;color:#0a0c0d;background:var(--jeu);padding:1px 7px;margin-left:8px}
 #reglages{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}#reglages>div{background:var(--pan);border:1px solid var(--line);padding:14px 16px}
 .vig .oeil{position:absolute;right:6px;bottom:6px}
@@ -1241,6 +1268,11 @@ function ongletRuns(){
  return h+(sceneCourante==='ouverture'?vueOuverture():vueScene(M.scenes[sceneCourante]));
 }
 function vignettes(keys){return `<div class="vignettes">${keys.map(k=>{const it=itemImage(k);return `<div class="vig${/^visages\//.test(k)||(M.images[k]||{}).casier==='visages'?' portrait':''}"><div class="vimg"><img src="${esc(it.image)}" alt="${t(it.titre)}" loading="lazy">${oeil(it)}</div><small>${t(it.titre)}</small></div>`;}).join('')}</div>`;}
+// novela : une seule partie ouverte à la fois, gardée d'un affichage à l'autre
+let novOuverte=null;
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.novpart'))return;const i=+d.dataset.novpart;
+ if(d.open){novOuverte=i;document.querySelectorAll('details.novpart[open]').forEach(o=>{if(o!==d)o.open=false;});}else if(novOuverte===i)novOuverte=null;},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-novsuite]');if(!b)return;novOuverte=+b.dataset.novsuite;vueEve();requestAnimationFrame(()=>{const d=document.querySelector(`details.novpart[data-novpart="${novOuverte}"]`);if(d)d.scrollIntoView({behavior:'smooth',block:'start'});});});
 function vueOuverture(){
  const O=M.chapitre.ouverture;
  let h=`<h2 style="font-size:28px;text-transform:uppercase;margin:6px 0 12px">${t(O.titre)}</h2>${eveBtn('ouverture')}${edBtn('ouverture','modifier le récit d’ouverture et la novela')}
@@ -1252,11 +1284,17 @@ function vueOuverture(){
  if(O.note&&O.note.length)h+=`<div class="blk mj"><h3>EVE à Johnson · invisible aux Agents</h3>${paras(O.note)}</div>`;
  parties.forEach((p,i)=>{const it={ref:`lecture:ch1-ouverture-${i+1}`,type:'lecture',titre:p.titre,sous:O.titre,texte:p.texte,diapo:true,imgs:novImgs(i,p.texte),defimg:O.images&&O.images[0]?imgUrl(O.images[0]):''};
   const S=novSlides(p.texte),montre=etat.montre&&etat.montre.ref===it.ref,pg=montre?Math.min(etat.montre.page||0,S.length-1):0;
-  h+=`<div class="blk lirebox"><h3>Connexion aux Agents · ${t(p.titre)}${oeil(it)}</h3>${montre?`<div class="novctl" style="margin:0 0 12px"><div class="ligne"><button class="btn" data-novpage="${pg-1}" ${pg<=0?'disabled':''}>‹ Précédent<small>paragraphe</small></button><span class="novn" role="status">${pg+1} / ${S.length}</span><button class="btn" data-novpage="${pg+1}" ${pg>=S.length-1?'disabled':''}>Suivant ›<small>paragraphe</small></button></div><p class="aide">Le vidéoprojecteur affiche un paragraphe à la fois, avec son image. Les joueurs peuvent aussi faire glisser le texte sur leur téléphone ; ces boutons ramènent tous les écrans au paragraphe choisi.</p></div>`:''}${paras(p.texte)}</div>`;
-  const cles=S.filter(x=>NOVPROMPTS[i+':'+x.i]);const nb=cles.filter(x=>M.images[novKey(i,x.i)]).length;
+  // partie dépliante : une carte d'accroche (image, titre, durée), puis le récit illustré, paragraphe par paragraphe
+  const mots=(p.texte||[]).join(' ').split(/\s+/).filter(Boolean).length,min=Math.max(1,Math.round(mots/150));
+  const imgsP=S.map(x=>(M.images[novKey(i,x.i)]||{}).url).filter(Boolean),hero=imgsP[0]||it.defimg;
+  const ouvert=montre||novOuverte===i;
+  const corps=(p.texte||[]).map((x,k)=>{const im=(M.images[novKey(i,k)]||{}).url;const fig=im?`<figure class="npimg"><img src="${esc(im)}" alt="" loading="lazy"></figure>`:'';return fig+paras([x]);}).join('');
+  h+=`<details class="novpart${montre?' alecran':''}" data-novpart="${i}"${ouvert?' open':''}><summary><span class="nphero">${hero?`<img src="${esc(hero)}" alt="">`:''}</span><span class="npinfo"><span class="npnum">Récit d’ouverture · ${i+1} / ${parties.length}${montre?' · <b>à l’écran des Agents</b>':''}</span><span class="nptitre">${t(p.titre)}</span><span class="npmeta">environ ${min} min à voix haute · ${S.length} paragraphes${imgsP.length?' · '+imgsP.length+' image'+(imgsP.length>1?'s':''):''}</span></span><span class="npchev" aria-hidden="true"></span></summary>
+  <div class="npcorps"><div class="npproj"><span>Projeter cette partie aux Agents</span>${oeil(it)}</div>${montre?`<div class="novctl" style="margin:0 0 12px"><div class="ligne"><button class="btn" data-novpage="${pg-1}" ${pg<=0?'disabled':''}>‹ Précédent<small>paragraphe</small></button><span class="novn" role="status">${pg+1} / ${S.length}</span><button class="btn" data-novpage="${pg+1}" ${pg>=S.length-1?'disabled':''}>Suivant ›<small>paragraphe</small></button></div><p class="aide">Le vidéoprojecteur affiche un paragraphe à la fois, avec son image. Les joueurs peuvent aussi faire glisser le texte sur leur téléphone ; ces boutons ramènent tous les écrans au paragraphe choisi.</p></div>`:''}<div class="nptexte">${corps}</div>${i<parties.length-1?`<button class="btn npsuite" data-novsuite="${i+1}">Partie suivante ›<small>${t(parties[i+1].titre)}</small></button>`:''}</div>`;
+const cles=S.filter(x=>NOVPROMPTS[i+':'+x.i]);const nb=cles.filter(x=>M.images[novKey(i,x.i)]).length;
   h+=`<details class="casier novimgs"><summary>Images de la novela · ${t(p.titre)} <span class="nb">${nb}/${cles.length}</span></summary><p class="aide" style="margin:8px 0 0">Une scène forte par personnage, au format 16:9 ; les autres paragraphes reprennent l’image précédente, ou l’image du récit d’ouverture. « Copier le prompt » prépare la demande pour votre générateur d’images ; joignez-y les portraits indiqués.</p><div class="novgrid">`+
    S.map((x,k)=>{const im=M.images[novKey(i,x.i)];const cle=!!NOVPROMPTS[i+':'+x.i];if(!cle&&!im){let m=k;while(m>=0&&!NOVPROMPTS[i+':'+S[m].i])m--;return `<div class="novrow mince"><div class="novtx"><b>§ ${k+1}</b> ${m>=0?'reprend l’image du § '+(m+1):'image du récit d’ouverture'} · ${t(x.x.slice(0,70))}…</div></div>`;}return `<div class="novrow"><div class="novth">${im?`<img src="${esc(im.url)}" alt="Image du paragraphe ${k+1}">`:'<span aria-hidden="true">—</span>'}</div><div class="novtx"><b>§ ${k+1}</b>${(()=>{const q=NOVPROMPTS[i+':'+x.i];return q&&q.j.length?`<small class="novj">À joindre : portrait de ${t(q.j.join(', '))}</small>`:'';})()}${t(x.x.slice(0,140))}${x.x.length>140?'…':''}</div><div class="novact"><label class="btn">${im?'Remplacer':'Téléverser'}<small>image ${k+1}</small><input type="file" accept="image/*" data-novela="${novKey(i,x.i)}" data-novtitre="${esc(p.titre+' · § '+(k+1))}" style="position:absolute;opacity:0;width:1px;height:1px"></label><button class="btn" data-novprompt="${i}:${x.i}">Copier le prompt<small>générateur d’images</small></button></div></div>`;}).join('')+`</div></details>`;
-  if(p.encart)h+=`<div class="blk mj"><h3>EVE à Johnson · ${t(p.encart.titre)}</h3>${paras(p.encart.texte)}</div>`;});
+  if(p.encart)h+=`<div class="blk mj"><h3>EVE à Johnson · ${t(p.encart.titre)}</h3>${paras(p.encart.texte)}</div>`;h+='</details>';});
  return h;
 }
 function vueScene(s){
