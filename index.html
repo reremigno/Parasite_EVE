@@ -1382,7 +1382,7 @@ function jauge(k,id,o,nom){const v=Math.max(-2,Math.min(2,o.relation||0));
  <div class="jg" role="img" aria-label="Relation ${v} sur une échelle de moins 2 à plus 2">${[-2,-1,0,1,2].map(c=>`<i class="${c===0?'z':''}${c<0&&v<=c?' n':''}${c>0&&v>=c?' p':''}${c===0&&v===0?' on':''}"></i>`).join('')}</div>
  <button class="btn pm" data-rel="${k}:${esc(id)}" data-d="1" aria-label="Améliorer la relation avec ${t(nom)}">+</button></div></div>`;}
 const PRED=[
- {n:1,titre:'Les Fantômes de Tacoma',p:87.4,pdf:'./livres/Parasite_EVE_Chapitre1_v3.8.pdf',info:'Livre du MJ · v3.8 · 117 pages · PDF'},
+ {n:1,titre:'Les Fantômes de Tacoma',p:87.4,pdf:'./livres/Parasite_EVE_Chapitre1_v3.9.pdf',info:'Livre du MJ · v3.9 · 117 pages · PDF'},
  {n:2,titre:'Les Amants des Docklands',p:71.2,pdf:'./livres/Parasite_EVE_Chapitre2_v1.8.pdf',info:'Livre du MJ · v1.8 · 73 pages · PDF'},
  {n:3,titre:'L’Artefact de Glow City',p:58.9},
  {n:4,titre:'La Reine des Profondeurs',p:44.6},
@@ -1829,7 +1829,7 @@ function fermerCartePlein(){const ov=document.getElementById('carteplein');if(!o
 document.addEventListener('click',e=>{const b=e.target.closest('[data-plein]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const h=b.closest('.holo');if(h)ouvrirCartePlein(h);},true);
 
 // ---------- lecteur des livres du MJ dans la console (pages en images : marche partout, même hors ligne) ----------
-const LIVRES={'./livres/Parasite_EVE_Chapitre1_v3.8.pdf':{dir:'./livres/ch1/',n:117,titre:'Chapitre I · Les Fantômes de Tacoma'},'./livres/Parasite_EVE_Chapitre2_v1.8.pdf':{dir:'./livres/ch2/',n:73,titre:'Chapitre II · Les Amants des Docklands'}};
+const LIVRES={'./livres/Parasite_EVE_Chapitre1_v3.9.pdf':{dir:'./livres/ch1/',n:117,titre:'Chapitre I · Les Fantômes de Tacoma'},'./livres/Parasite_EVE_Chapitre2_v1.8.pdf':{dir:'./livres/ch2/',n:73,titre:'Chapitre II · Les Amants des Docklands'}};
 const livreDe=h=>{if(!h)return null;const k=Object.keys(LIVRES).find(p=>h===p||h.endsWith(p.slice(1)));return k?{pdf:k,...LIVRES[k]}:null;};
 function ouvrirLivre(L,page){fermerLivre();let larg=100;
  const ov=document.createElement('div');ov.id='pdfvue';ov.setAttribute('role','dialog');ov.setAttribute('aria-label',L.titre);
