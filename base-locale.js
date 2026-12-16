@@ -39,6 +39,9 @@
         if(L&&BL)['soy-joy','clinique'].forEach(k=>{if(L[k]&&BL[k])L[k].image=BL[k].image;});
         if(I&&BI)['lieux/soy-joy','lieux/clinique-suture'].forEach(k=>{if(I[k]&&BI[k])I[k].url=BI[k].url;});
         if(V&&BV&&V.suture&&BV.suture)V.suture.image=BV.suture.image;
+        if(D['mj/ch1']&&B['mj/ch1'])D['mj/ch1'].pdf=B['mj/ch1'].pdf;},
+      'marche-1216':()=>{const L=(D['mj/lieux']||{}).items,BL=(B['mj/lieux']||{}).items,I=(D['mj/images']||{}).items,BI=(B['mj/images']||{}).items;
+        if(L&&BL&&L.marche&&BL.marche)L.marche.image=BL.marche.image;const k='lieux/marche-des-cendres';if(I&&BI&&I[k]&&BI[k])I[k].url=BI[k].url;
         if(D['mj/ch1']&&B['mj/ch1'])D['mj/ch1'].pdf=B['mj/ch1'].pdf;}};
     const fait=D['mj/_maj']=D['mj/_maj']||{items:{}};
     Object.keys(MAJ).forEach(k=>{if(!fait.items[k]){MAJ[k]();fait.items[k]=1;n++;}});

@@ -1331,7 +1331,7 @@ function jauge(k,id,o,nom){const v=Math.max(-2,Math.min(2,o.relation||0));
  <div class="jg" role="img" aria-label="Relation ${v} sur une échelle de moins 2 à plus 2">${[-2,-1,0,1,2].map(c=>`<i class="${c===0?'z':''}${c<0&&v<=c?' n':''}${c>0&&v>=c?' p':''}${c===0&&v===0?' on':''}"></i>`).join('')}</div>
  <button class="btn pm" data-rel="${k}:${esc(id)}" data-d="1" aria-label="Améliorer la relation avec ${t(nom)}">+</button></div></div>`;}
 const PRED=[
- {n:1,titre:'Les Fantômes de Tacoma',p:87.4,pdf:'./livres/Parasite_EVE_Chapitre1_v3.6.pdf',info:'Livre du MJ · v3.6 · 117 pages · PDF'},
+ {n:1,titre:'Les Fantômes de Tacoma',p:87.4,pdf:'./livres/Parasite_EVE_Chapitre1_v3.7.pdf',info:'Livre du MJ · v3.7 · 117 pages · PDF'},
  {n:2,titre:'Les Amants des Docklands',p:71.2,pdf:'./livres/Parasite_EVE_Chapitre2_v1.8.pdf',info:'Livre du MJ · v1.8 · 73 pages · PDF'},
  {n:3,titre:'L’Artefact de Glow City',p:58.9},
  {n:4,titre:'La Reine des Profondeurs',p:44.6},
@@ -1777,11 +1777,11 @@ function fermerCartePlein(){const ov=document.getElementById('carteplein');if(!o
 document.addEventListener('click',e=>{const b=e.target.closest('[data-plein]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const h=b.closest('.holo');if(h)ouvrirCartePlein(h);},true);
 
 // ---------- lecteur des livres du MJ dans la console (pages en images : marche partout, même hors ligne) ----------
-const LIVRES={'./livres/Parasite_EVE_Chapitre1_v3.6.pdf':{dir:'./livres/ch1/',n:117,titre:'Chapitre I · Les Fantômes de Tacoma'},'./livres/Parasite_EVE_Chapitre2_v1.8.pdf':{dir:'./livres/ch2/',n:73,titre:'Chapitre II · Les Amants des Docklands'}};
+const LIVRES={'./livres/Parasite_EVE_Chapitre1_v3.7.pdf':{dir:'./livres/ch1/',n:117,titre:'Chapitre I · Les Fantômes de Tacoma'},'./livres/Parasite_EVE_Chapitre2_v1.8.pdf':{dir:'./livres/ch2/',n:73,titre:'Chapitre II · Les Amants des Docklands'}};
 const livreDe=h=>{if(!h)return null;const k=Object.keys(LIVRES).find(p=>h===p||h.endsWith(p.slice(1)));return k?{pdf:k,...LIVRES[k]}:null;};
 function ouvrirLivre(L,page){fermerLivre();let larg=100;
  const ov=document.createElement('div');ov.id='pdfvue';ov.setAttribute('role','dialog');ov.setAttribute('aria-label',L.titre);
- ov.innerHTML=`<div class="pvbar"><b class="pvt">${t(L.titre)}</b><span class="pvn" role="status">1 / ${L.n}</span><span class="pvsp"></span><button class="btn" data-pvz="-1" aria-label="Réduire">−</button><button class="btn" data-pvz="1" aria-label="Agrandir">+</button><button class="btn" data-pvdl="${esc(L.pdf)}">PDF<small>télécharger</small></button><button class="btn pvx" aria-label="Fermer le livre">✕</button></div><div class="pvpages">${Array.from({length:L.n},(_,i)=>`<img src="${L.dir}p${String(i+1).padStart(3,'0')}.webp?r=1216c" alt="Page ${i+1}" loading="lazy" data-pvp="${i+1}" width="1105" height="1430">`).join('')}</div>`;
+ ov.innerHTML=`<div class="pvbar"><b class="pvt">${t(L.titre)}</b><span class="pvn" role="status">1 / ${L.n}</span><span class="pvsp"></span><button class="btn" data-pvz="-1" aria-label="Réduire">−</button><button class="btn" data-pvz="1" aria-label="Agrandir">+</button><button class="btn" data-pvdl="${esc(L.pdf)}">PDF<small>télécharger</small></button><button class="btn pvx" aria-label="Fermer le livre">✕</button></div><div class="pvpages">${Array.from({length:L.n},(_,i)=>`<img src="${L.dir}p${String(i+1).padStart(3,'0')}.webp?r=1216d" alt="Page ${i+1}" loading="lazy" data-pvp="${i+1}" width="1105" height="1430">`).join('')}</div>`;
  document.body.appendChild(ov);document.body.classList.add('cpouvert');
  const zone=ov.querySelector('.pvpages'),nb=ov.querySelector('.pvn');
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nb.textContent=e.target.dataset.pvp+' / '+L.n;}),{root:zone,threshold:.5});
