@@ -1,4 +1,4 @@
-/* Parasite EVE · avancement du matériel des Agents au fil du chapitre 1.
+/* Parasite EVE · avancement du matériel des Agents au fil de la phase I.
    Le MJ coche les étapes franchies dans la console. Les fiches les lisent :
    - dans claude.ai, dans la base (public/etat.etapes), en direct ;
    - partout (copie GitHub comprise), par le QR de mise à jour du MJ (#maj-<codes>), gardé sur le téléphone. */

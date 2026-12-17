@@ -430,7 +430,7 @@ window.EVE_INTER={
 "role": "Decker de 19 ans, amie de Yuki Tanaka",
 "fiche": [
 "Hana a dix-neuf ans, un deck rafistolé et un talent brut pour la Matrice de Tacoma. Elle est la meilleure amie de Yuki Tanaka.",
-"Au chapitre 2, elle sait où se cache Yuki : si Kofi l’a déjà rencontrée, la piste s’ouvre plus vite."
+"À la phase II, elle sait où se cache Yuki : si Kofi l’a déjà rencontrée, la piste s’ouvre plus vite."
 ],
 "legende": "Hana « 404 », decker des bas quartiers. Elle connaît Tacoma par en dessous."
 },
