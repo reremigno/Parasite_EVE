@@ -276,6 +276,7 @@ body.lilith .segs i.f{background:#fff}
 
 <!-- ============ VUE DES AGENTS ============ -->
 <style>
+#runners .telmenu,#runners .telrevoir{position:sticky;top:8px;z-index:20;display:block;width:100%;margin:0 0 12px;text-align:left;background:var(--acid);color:#0a0c0d;border-color:var(--acid)}#runners .telmenu small,#runners .telrevoir small{color:#0a0c0d!important;opacity:.75}
 #runners{max-width:1400px;margin:0 auto;padding:18px clamp(12px,3vw,32px) 40px}
 .stage{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:start}
 .stage.solo{grid-template-columns:minmax(0,1fr)}
@@ -678,12 +679,14 @@ function vueRunners(){ vueRunners0(); qrs(); initDiapo(); }
 function vueRunners0(){
  const R=$('runners');
  const bandeau=etat.pas&&etat.pas.titre?`<div class="pasbandeau" role="status">EVE · ${t(etat.pas.titre)}</div>`:'';
- if(etat.montre){R.innerHTML=bandeau+rendreItem(etat.montre);return;}
+ const surTel=matchMedia('(max-width:760px),(pointer:coarse)').matches,refM=etat.montre?(etat.montre.ref||etat.montre.titre||'?'):null;
+ if(etat.montre&&!(surTel&&vueRunner.ecarte===refM)){R.innerHTML=bandeau+(surTel?`<button class="btn telmenu" data-quitter="${esc(refM)}">☰ Menu<small>onglets, datalog, équipe</small></button>`:'')+rendreItem(etat.montre);return;}
+ const revoir=etat.montre&&surTel?`<button class="btn telrevoir" data-revoir>◉ Écran partagé<small>revoir ce que montre Johnson</small></button>`:'';
  if(vueRunner.detail){const ag=vueRunner.detail.startsWith('agent:')?equipe.find(a=>'agent:'+a.id===vueRunner.detail):null;const it=ag?{...ag,ref:'agent:'+ag.id,type:'agent'}:carnet.find(c=>c.ref===vueRunner.detail);
   if(it){R.innerHTML=`<button class="btn" data-retour style="margin-bottom:14px">← Retour<small>${vueRunner.tab==='equipe'?'à l’équipe':vueRunner.tab==='lieux'?'aux lieux':vueRunner.tab==='visages'?'aux contacts':'au datalog'}</small></button>`+rendreItem(it);return;}}
  const tab=TABS.find(x=>x[0]===vueRunner.tab)||TABS[3];
  const L=tab[0]==='equipe'?equipe.map(a=>({ref:'agent:'+a.id,titre:a.nom,sous:a.sous,image:a.image})):carnet.filter(tab[3]);
- R.innerHTML=bandeau+`${carnet.length?'':`<div class="veille"><div><h2>PARASITE<b>//</b>${etat.synchro>=100?'LILITH':'EVE'}</h2><p class="kick">${t(String(etat.chapitreTitre||'En attente de transmission…').replace(/^Chapitre\b/,'Phase'))}</p></div></div>`}
+ R.innerHTML=bandeau+revoir+`${carnet.length?'':`<div class="veille"><div><h2>PARASITE<b>//</b>${etat.synchro>=100?'LILITH':'EVE'}</h2><p class="kick">${t(String(etat.chapitreTitre||'En attente de transmission…').replace(/^Chapitre\b/,'Phase'))}</p></div></div>`}
  <div class="tabs" role="tablist">${TABS.map(x=>`<button class="btn ${x[0]===tab[0]?'on':''}" role="tab" aria-selected="${x[0]===tab[0]}" data-tab="${x[0]}">${x[1]}<small>${x[2]}</small></button>`).join('')}</div>
  ${tab[0]==='lieux'?(()=>{const P=carnet.filter(c=>c.type==='lieu'&&c.x!=null);return carteHTML(P.map(c=>({ref:c.ref,titre:c.titre,x:c.x,y:c.y,lx:c.lx,ly:c.ly})),'assets');})():''}
  <div class="liste">${L.map(c=>`<button class="carte" data-voir="${esc(c.ref)}">${c.image?`<img src="${esc(c.image)}" alt="">`:''}<div><b>${t(c.titre)}</b><span>${t(c.sous||'')}</span></div></button>`).join('')||'<p class="vide">Rien pour l’instant.</p>'}</div>`;
@@ -691,8 +694,10 @@ function vueRunners0(){
 // carte sur téléphone : un premier toucher affiche le nom du lieu, un second (ou le nom) ouvre sa fiche
 $('runners').addEventListener('click',e=>{const pt=e.target.closest('.holo .pt[data-voir]');if(!pt||!matchMedia('(max-width:760px)').matches)return;const h=pt.closest('.holo'),lab=h.querySelector(`.lab[data-lref="${CSS.escape(pt.dataset.voir)}"]`);if(!lab||lab.classList.contains('on'))return;h.querySelectorAll('.lab.on,.pt.on').forEach(x=>x.classList.remove('on'));lab.classList.add('on');pt.classList.add('on');e.stopImmediatePropagation();},true);
 $('runners').addEventListener('click',e=>{
- const b=e.target.closest('[data-tab],[data-voir],[data-retour]');if(!b)return;
- if(b.dataset.tab){vueRunner={tab:b.dataset.tab,detail:null};}
+ const b=e.target.closest('[data-tab],[data-voir],[data-retour],[data-quitter],[data-revoir]');if(!b)return;
+ if(b.dataset.quitter!==undefined){vueRunner.ecarte=b.dataset.quitter;}
+ else if(b.dataset.revoir!==undefined){vueRunner.ecarte=null;}
+ else if(b.dataset.tab){vueRunner={tab:b.dataset.tab,detail:null,ecarte:vueRunner.ecarte};}
  else if(b.dataset.voir){vueRunner.detail=b.dataset.voir;}
  else vueRunner.detail=null;
  vueRunners();window.scrollTo(0,0);
