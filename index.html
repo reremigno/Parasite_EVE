@@ -322,7 +322,8 @@ h1.ongt{font-size:32px;text-transform:uppercase;margin:2px 0 12px;line-height:1.
 <!-- ============ CONSOLE D'EVE ============ -->
 <style>
 #eve{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:calc(100vh - 62px)}
-@media(max-width:1100px){#eve{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-content:start}#nav{align-self:start;height:auto}#nav .btn{height:auto}#nav{flex-direction:row!important;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line);align-items:stretch}#nav .btn{flex:0 0 auto;min-height:44px;padding:6px 14px;white-space:nowrap;text-align:center}#nav .btn small{display:none}#nav .mini{display:flex;flex:0 0 auto;align-items:stretch;margin:0;position:sticky;right:-10px;z-index:3;padding:0 10px 0 8px;background:#141414;box-shadow:-10px 0 12px rgba(0,0,0,.35)}#nav .mini .rt,#nav .mini #ecranmini{display:none}#nav .mini #liberermini{margin:0!important;width:auto!important}}
+@media(max-width:1100px){#eve{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-content:start}#nav{align-self:start;height:auto}#nav .btn{height:auto}#nav{flex-direction:row!important;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line);align-items:stretch}#nav .btn{flex:0 0 auto;min-height:44px;padding:6px 14px;white-space:nowrap;text-align:center}#nav .btn small{display:none}#nav .mini{display:flex;flex:0 0 auto;align-items:stretch;margin:0;position:sticky;right:-10px;z-index:3;padding:0 10px 0 8px;background:#141414;box-shadow:-10px 0 12px rgba(0,0,0,.35)}#nav .mini .rt,#nav .mini #ecranmini{display:none}#nav .mini #liberermini{margin:0!important;width:auto!important}#nav .mini.vide{display:none}}
+.btnlib{border-style:dashed!important;border-color:#e5484d!important;color:#e5484d!important}.btnlib small{color:inherit!important;opacity:.8}.btnlib:disabled{opacity:.35}
 #nav{display:flex;flex-direction:column;gap:6px;padding:14px 12px;border-right:1px solid var(--line);background:rgba(10,12,13,.7)}
 #nav .btn{text-align:left}
 #centre{padding:16px 22px 60px;background:rgba(10,12,13,.55)}
@@ -562,8 +563,8 @@ details>div p{margin:0 0 8px}
   <div>
    <div class="rt">À L’ÉCRAN DES AGENTS</div>
    <div class="ecran" id="ecran">—</div>
-   <button class="btn" id="liberer" style="width:100%;margin-top:8px">Libérer<small>refermer partout, navigation libre</small></button>
-   <p class="aide">Ce que la table voit en ce moment. « Libérer » referme ce qui est montré et rend la navigation libre aux joueurs. Le même témoin reste dans le menu pendant la partie, avec son bouton « Libérer ».</p>
+   <button class="btn btnlib" id="liberer" style="width:100%;margin-top:8px">✕ Libérer l’écran<small>refermer partout, navigation libre</small></button>
+   <p class="aide">Ce que la table voit en ce moment. « Libérer l’écran » referme ce qui est montré et rend la navigation libre aux joueurs. Le même témoin reste dans le menu pendant la partie, avec son bouton « Libérer l’écran ».</p>
   </div>
   <div class="hidden">
    <div class="rt">SYNCHRONISATION</div>
@@ -753,7 +754,7 @@ function alerte(m){const c=$('centre');c.insertAdjacentHTML('afterbegin',`<div c
 // ---------- CONSOLE D'EVE : onglets ----------
 const PHASES=[['ch1','I','Les Fantômes de Tacoma'],['ch2','II','Les Amants des Docklands']];
 const NAV=[['chang','Supervision','réglages et sauvegarde'],['runs','Opération en cours','phase'],['prediction','Prédictions','phases, manuel, fiche'],['carnet','Datalog','ce qu’ont vu les Agents'],['equipe','Équipe','les six Agents'],['sprawl','Sprawl','carte, lieux, planques'],['visages','Contacts','alliés, cibles, PNJ'],['puissances','Factions','corpos, syndicats, gangs']];
-function nav(){$('nav').innerHTML=NAV.map(n=>{const on=n[0]===onglet||(n[0]==='runs'&&onglet==='entre');return `<button class="btn ${on?'on':''}" data-nav="${n[0]}" aria-current="${on}">${n[1]}<small>${n[0]==='runs'?'Phase '+(PHASES.find(x=>x[0]===CH)||PHASES[0])[1]:n[2]}</small></button>`;}).join('')+`<div class="mini"><div class="rt">À L’ÉCRAN DES AGENTS</div><div id="ecranmini"></div><button class="btn" id="liberermini" style="width:100%;margin-top:6px">Libérer<small>navigation libre</small></button></div>`;}
+function nav(){$('nav').innerHTML=NAV.map(n=>{const on=n[0]===onglet||(n[0]==='runs'&&onglet==='entre');return `<button class="btn ${on?'on':''}" data-nav="${n[0]}" aria-current="${on}">${n[1]}<small>${n[0]==='runs'?'Phase '+(PHASES.find(x=>x[0]===CH)||PHASES[0])[1]:n[2]}</small></button>`;}).join('')+`<div class="mini"><div class="rt">À L’ÉCRAN DES AGENTS</div><div id="ecranmini"></div><button class="btn btnlib" id="liberermini" style="width:100%;margin-top:6px" hidden>✕ Libérer l’écran<small>retirer ce qui est montré</small></button></div>`;}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-allerA]');if(!g)return;onglet=g.dataset.allera||g.getAttribute('data-allerA');choix=null;vueEve();const c=$('centre');if(c)c.scrollTop=0;window.scrollTo(0,0);});
 $('nav').addEventListener('click',e=>{if(e.target.closest('#liberermini')){choix=null;refermer();return;}const b=e.target.closest('[data-nav]');if(!b)return;onglet=b.dataset.nav;choix=null;vueEve();$('centre').scrollTop=0;window.scrollTo(0,0);});
 
@@ -763,7 +764,7 @@ function ecran(){
  const m=etat.montre;
  $('ecran').innerHTML=m?`<span class="kick">MONTRÉ</span><b>${t(m.titre)}</b>${t(m.sous||'')}`:'<span class="kick">VEILLE</span><b>Navigation libre</b>';
  $('liberer').disabled=!m;
- const mi=$('ecranmini');if(mi){mi.innerHTML=m?`<span class="kick">MONTRÉ</span><b>${t(m.titre)}</b>`:'<span class="kick">VEILLE</span><b>Navigation libre</b>';$('liberermini').disabled=!m;}
+ const mi=$('ecranmini');if(mi){mi.innerHTML=m?`<span class="kick">MONTRÉ</span><b>${t(m.titre)}</b>`:'<span class="kick">VEILLE</span><b>Navigation libre</b>';$('liberermini').disabled=!m;$('liberermini').hidden=!m;mi.parentNode.classList.toggle('vide',!m);}
 }
 function ambiance(){
  if(!M)return;const sc=sceneCourante==='ouverture'?M.chapitre.ouverture:M.scenes[sceneCourante];
@@ -967,7 +968,7 @@ $('bqr').onclick=()=>{ouvrirFen('EVE · LIAISON TÉLÉPHONES',`<h2 id="fentitre"
 function ongletChang(){
  return `<div class="kick">CANAL PRIVÉ · M. JOHNSON · ACCRÉDITATION OMEGA</div><h1 class="ongt"><span class="surligne">Centre de supervision</span></h1>${eveBtn('chang','lire d’abord')}<div class="theme-sw" role="group" aria-label="Affichage de la console"><span class="lbl">Affichage</span><button class="btn${themeClair()?' on':''}" data-theme="clair" aria-pressed="${themeClair()}">Clair<small>papier</small></button><button class="btn${themeClair()?'':' on'}" data-theme="sombre" aria-pressed="${!themeClair()}">Sombre<small>terminal</small></button></div>
  <div class="blk mj" style="max-width:860px"><h3>Qui parle ?</h3><p>Vous incarnez <b>M. Johnson</b>. Son vrai nom était Ryan Chang, commandant EVO. Mais Mitsuhama l’a placé sous zéro-zone, comme les Agents : pour le monde, Ryan Chang est mort, et ce nom ne doit plus jamais être prononcé. Devant les Agents, il est Johnson, l’homme qui les guide depuis qu’ils sont sortis de la tour. Avant le Soy-Joy, il leur demande de l’oublier.</p><p>EVE vous parle à l’oreille à travers cette console. Le bandeau « Transmission d’EVE », sous le titre de chaque onglet et de chaque scène, ouvre ses messages : mode d’emploi, conseils, règles et approfondissements.</p><p>Rien de ce qui s’affiche ici n’apparaît sur l’écran des Agents, sauf ce que vous montrez avec l’œil.</p></div>
- <details class="regdet"><summary>Pendant la partie<small>ce que voient les Agents, « Libérer », ambiance, génériques</small></summary><div id="regieslot"></div></details>
+ <details class="regdet"><summary>Pendant la partie<small>ce que voient les Agents, « Libérer l’écran », ambiance, génériques</small></summary><div id="regieslot"></div></details>
  <h2 class="sect">Paramètres de la campagne</h2><div id="reglageslot"></div>
  <h2 class="sect">Sauvegarde de la campagne</h2><div class="blk" style="max-width:860px"><p style="margin:0 0 10px">Un fichier <b>.json</b> garde tout l’état de la campagne : scènes et textes modifiés, contacts et jauges de relation, factions, lieux et positions sur la carte, nuyens, fiches de l’équipe, Datalog, images ajoutées, ce qui est montré aux Agents, l’avancement du pilote, les intermèdes (textes modifiés et choix appliqués). Sauvegardez à la fin de chaque session.</p>
  <div class="ligne"><button class="btn on" data-sauvegarde>Sauvegarder<small>télécharger le fichier .json</small></button>${STOCKAGE_LOCAL?'<button class="btn" data-reinit>Repartir de zéro<small>effacer la campagne de cet ordinateur</small></button>':''}<label class="btn">Restaurer<small>depuis un fichier .json</small><input type="file" accept="application/json,.json" data-restaure style="position:absolute;opacity:0;width:1px;height:1px"></label><span class="aide" id="svmsg" role="status"></span></div>
@@ -977,7 +978,7 @@ function ongletChang(){
 
 let EVEDATA={};
 // Mode d'emploi pour Chang : EVE explique pas à pas, avec les icônes à cliquer. Pas de secret ici.
-const OEIL_EXPLIC='L’œil fonctionne en deux clics. Premier clic : [oeil] devient [oeil1] et clignote. Rien n’est encore montré, tu peux changer d’avis. Deuxième clic : [oeil2]. C’est affiché chez les Agents, et ça rejoint leur Datalog. Pour retirer de leur écran, reclique sur [oeil2], ou clique sur [liberer], toujours visible dans le menu.';
+const OEIL_EXPLIC='L’œil fonctionne en deux clics. Premier clic : [oeil] devient [oeil1] et clignote. Rien n’est encore montré, tu peux changer d’avis. Deuxième clic : [oeil2]. C’est affiché chez les Agents, et ça rejoint leur Datalog. Pour retirer de leur écran, reclique sur [oeil2], ou clique sur [liberer], qui apparaît dans le menu dès que quelque chose est montré.';
 const GUIDE={
  chang:['Bienvenue, Johnson. Cette page est ton poste de commandement. Ce que tu vois ici, les Agents ne le voient pas : ils ne voient que ce que tu leur montres avec l’œil [oeil].',
   OEIL_EXPLIC,
@@ -1037,7 +1038,7 @@ const GUIDE={
   'Tu peux montrer une faction aux Agents avec l’œil : ils ne verront que ce qui est public.']
 };
 const ICONES={oeil:`<span class="ico oeil">${OEIL}</span>`,oeil1:`<span class="ico oeil choix">${OEIL}</span>`,oeil2:`<span class="ico oeil montre">${OEIL}</span>`,
- liberer:'<span class="ico mbtn">Libérer</span>',connexion:'<span class="ico mbtn">Connexion aux Agents</span>',qr:'<span class="ico mbtn">QR</span>',retirer:'<span class="ico mbtn">Retirer</span>',
+ liberer:'<span class="ico mbtn">✕ Libérer l’écran</span>',connexion:'<span class="ico mbtn">Connexion aux Agents</span>',qr:'<span class="ico mbtn">QR</span>',retirer:'<span class="ico mbtn">Retirer</span>',
  runs:'<span class="ico mbtn">Opération en cours</span>',eve:'<span class="ico mbadge">● EVE</span>'};
 const icones=h=>h.replace(/\[(oeil1|oeil2|oeil|liberer|connexion|qr|retirer|runs|eve)\]/g,(m,k)=>ICONES[k]);
 function texteJet(){const r=(typeof etat!=='undefined'&&etat&&etat.regles)||'eve';
