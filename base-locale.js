@@ -52,13 +52,13 @@
     const fait=D['mj/_maj']=D['mj/_maj']||{items:{}};
     Object.keys(MAJ).forEach(k=>{if(!fait.items[k]){MAJ[k]();fait.items[k]=1;n++;}});
     if(n)ecrire();}}})();
- const prevenir=(p,loin)=>{Object.keys(L).forEach(k=>{if(k===p||p.startsWith(k+'/'))L[k].forEach(f=>f());});if(!loin&&canal)canal.postMessage(p);};
+ const prevenir=(p,loin)=>{Object.keys(L).forEach(k=>{if(k===p||p.startsWith(k+'/'))L[k].forEach(f=>f());});if(!loin&&canal)canal.postMessage(p);if(!loin&&window.ENVOYER_DIRECT)ENVOYER_DIRECT();};
  if(canal)canal.onmessage=e=>{D=lire()||D;prevenir(e.data,true);};
  window.addEventListener('storage',e=>{if(e.key===CLE){D=lire()||D;Object.values(L).forEach(a=>a.forEach(f=>f()));}});
  const snap=p=>({id:p.split('/').pop(),exists:D[p]!==undefined,data:()=>cp(D[p]),metadata:{fromCache:false}});
  const ecoute=(p,f)=>{(L[p]=L[p]||[]).push(f);pret.then(()=>setTimeout(f,0));return()=>{L[p]=L[p].filter(x=>x!==f);};};
  const doc=p=>({
-  get:async()=>{await pret;return snap(p);},
+  get:async()=>{await pret;if(p.startsWith('acces/')&&window.DOSSIER_ARRIVE)await DOSSIER_ARRIVE();return snap(p);},
   set:async d=>{await pret;D[p]=cp(d);ecrire();setTimeout(()=>prevenir(p),0);},
   update:async d=>{await pret;D[p]=Object.assign(D[p]||{},cp(d));ecrire();setTimeout(()=>prevenir(p),0);},
   delete:async()=>{await pret;delete D[p];ecrire();setTimeout(()=>prevenir(p),0);},
@@ -74,6 +74,27 @@
   return {docs,size:docs.length,empty:!docs.length};};
  const db={doc,collection:c=>coll(c)};
  const user={isOwner:async()=>true};
+ // ---- direct (relais-direct.js) : la console du MJ envoie ce qui est public et le secret de chaque Agent, les téléphones suivent
+ if(window.DIRECT&&DIRECT.possible()){
+  DIRECT.nom='parasite-eve';
+  const PUBLIC=k=>/^(public|carnet|equipe)\//.test(k), tous=()=>Object.values(L).forEach(a=>a.forEach(f=>f()));
+  const cote=/^#(runners|fiche|maj)/.test(location.hash)||/(fiche|sr5-\w+|sr6-\w+|anarchy-\w+)\.html$/.test(location.pathname);
+  let arrive;const attente=new Promise(ok=>{arrive=ok;setTimeout(ok,8000);});
+  if(cote){
+   window.DIRECT_JOUEUR=!!DIRECT.telephone({
+    table:o=>pret.then(()=>{Object.keys(D).filter(PUBLIC).forEach(k=>delete D[k]);Object.assign(D,o);tous();}),
+    dossier:d=>pret.then(()=>{D['acces/'+d.cle+'/f/secret']={agent:d.agent,secret:d.secret};arrive();tous();})});
+   if(DIRECT_JOUEUR)window.DOSSIER_ARRIVE=()=>attente;
+  }else pret.then(()=>{
+   const ids=()=>Object.keys(D).filter(k=>/^equipe\//.test(k)).map(k=>k.slice(7));
+   window.TABLE=DIRECT.table(ids());
+   window.ENVOYER_DIRECT=()=>{
+    const o=Object.fromEntries(Object.entries(D).filter(([k])=>PUBLIC(k))),M=(D['mj/equipe']||{}).items||{},I=ids();TABLE.ajouter(I);
+    o['public/etat']={...o['public/etat'],etapes:window.EVE_ETAPES?EVE_ETAPES.lire():''};
+    TABLE.envoyer(o,Object.fromEntries(I.filter(id=>M[id]).map(id=>[id,{agent:id,cle:M[id].cle,secret:M[id].secret}])));};
+   const poser=()=>{const q=document.getElementById('bqr');if(!q)return;const b=DIRECT.bouton(TABLE,ENVOYER_DIRECT,()=>{window.dispatchEvent(new Event('hashchange'));q.click();});b.className='btn mx';b.id='bdirect';q.after(b);};
+   document.readyState==='loading'?document.addEventListener('DOMContentLoaded',poser):poser();});
+ }
  window.claude={use:async n=>n==='db'?db:n==='user'?user:null};
  window.reinitialiserBaseLocale=()=>{localStorage.removeItem(CLE);location.reload();};
 })();

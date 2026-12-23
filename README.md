@@ -14,6 +14,7 @@ Console de meneur pour *Parasite EVE*, campagne Shadowrun en six chapitres (Prot
 | `fiche.html`, `anarchy-*.html`, `sr5-*.html`, `sr6-*.html` | Les fiches des six pré-tirés, selon la version des règles |
 | `base-locale.js` | La base de données de cette édition, enregistrée dans le navigateur |
 | `data/donnees.js` | L’état de départ de la campagne (chapitre 1 neuf) et les textes, embarqués pour fonctionner sans serveur (`data/*.json` en sont la version lisible) |
+| `relais-direct.js` | La liaison en direct entre la console et les téléphones |
 | `fonts/`, `lib/` | Les polices et le générateur de QR codes, inclus pour fonctionner hors ligne |
 | `img/` | Toutes les images, en fichiers séparés : `media/` (lieux, visages, scènes, pré-tirés), `emblemes/` (hologrammes des factions), `couv/` (couvertures) |
 | `livres/` | Le livre du MJ du chapitre 1, en PDF |
@@ -29,7 +30,9 @@ Console de meneur pour *Parasite EVE*, campagne Shadowrun en six chapitres (Prot
 
 - Ouvrez `index.html` sur votre ordinateur : c’est la console du MJ.
 - Le bouton **Connexion aux Agents** ouvre l’écran des Agents dans une nouvelle fenêtre : faites-la glisser sur le vidéoprojecteur. Les deux fenêtres restent synchronisées tant qu’elles sont ouvertes **dans le même navigateur, sur le même ordinateur**.
-- Les téléphones des joueurs peuvent scanner le **QR téléphones** si la console est en ligne (GitHub Pages, itch.io) : ils lisent l’écran des Agents et leur fiche, mais sans base partagée ils ne suivent pas la partie en direct. Après chaque étape franchie (Vory, Suture, Bohr), remontrez-leur le QR : il emporte l’état du matériel.
+- **Téléphones en direct** (console en ligne, GitHub Pages ou itch.io) : cliquez sur « Ouvrir le direct », à côté du QR téléphones. Chaque joueur scanne une seule fois le QR personnel de son Agent (onglet Équipe) : sa fiche, son secret, son matériel, les intermèdes et l’écran partagé suivent ensuite la partie. Rien à installer, aucun compte.
+- Le direct passe par trois relais publics gratuits (MQTT : Eclipse, HiveMQ, EMQX), prévus pour des essais et sans garantie. Tout part chiffré ; la clé n’est que dans les QR. La console du MJ doit rester ouverte. Les images ajoutées par le MJ dans son navigateur ne sont pas transmises.
+- **Sans le direct** : le QR téléphones emporte l’état du matériel, à remontrer après chaque étape franchie (Vory, Suture, Bohr).
 
 ## Sauvegarder la campagne
 

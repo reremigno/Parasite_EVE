@@ -477,7 +477,7 @@ window.EVE_INTER={
  I.actif=async(cb)=>{const defaut=I.intermedes[0].id;let db=null;
   try{db=window.claude&&window.claude.use?await window.claude.use('db'):null;}catch(e){}
   if(db){try{const q=await db.doc('public/intermedes').get();if(q.exists)I.appliquer(q.data());}catch(e){}}
-  if(!db||window.__LOCAL){cb(defaut,true);return;}
+  if(!db||(window.__LOCAL&&!window.DIRECT_JOUEUR)){cb(defaut,true);return;}
   try{
    db.doc('public/etat').onSnapshot(s=>{const e=s.exists?s.data():{};cb(e.intermede||'',false);},()=>cb(defaut,true));}catch(e){cb(defaut,true);}};
  I.monter=(el,pj)=>{I.style();el.classList.add('evint');

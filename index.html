@@ -599,7 +599,8 @@ details>div p{margin:0 0 8px}
 <dialog id="fen" aria-labelledby="fentitre"><header><span id="fenkick">EVE · CONNEXION</span><button class="xclose" id="fenfermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="fencorps"></div></dialog>
 <dialog id="evebox" aria-labelledby="evetitre"><header><span>TRANSMISSION · EVE → M. JOHNSON</span><button class="xclose" id="evefermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="evecorps"></div></dialog>
 <script src="./data/donnees.js?v=074"></script>
-<script src="./base-locale.js?v=074"></script>
+<script src="./relais-direct.js"></script>
+<script src="./base-locale.js?v=075"></script>
 <script src="./lib/qrcode.min.js"></script>
 <script src="./intermedes.js?v=074"></script>
 <script src="./etapes.js?v=074"></script>
@@ -657,8 +658,8 @@ function statsHTML(a){const st=a.stats||{};
  const p=[...PRIMS].sort((x,y)=>(st[y]||0)-(st[x]||0)).map(k=>`<tr${k===a.arch?' class="arch"':''}><td>${esc(k)}</td><td class="s">${st[k]??''}</td></tr>`).join('');
  const q=SECS.map(([n,x,y])=>`<tr><td>${esc(n)}</td><td class="s">${Math.floor(((st[x]||0)+(st[y]||0))/2)}</td></tr>`).join('');
  return `<div class="stats"><table class="jets"><thead><tr><th>Principales</th><th></th></tr></thead><tbody>${p}</tbody></table><table class="jets"><thead><tr><th>Secondaires</th><th></th></tr></thead><tbody>${q}<tr><td>PV</td><td class="s">12</td></tr></tbody></table></div>`;}
-function qrBox(id){const c=(equipeMJ[id]||{}).cle;return id&&c?`<div class="qrbox"><div class="qrc" data-qr="${esc(URL_ARTEFACT+'#fiche-'+id+'.'+c)}"></div><span>QR personnel de ${t(prenom(equipe.find(a=>a.id===id)||{nom:id}))}<br>à montrer à son seul joueur</span></div>`:'';}
-function qrs(){if(typeof QRCode==='undefined')return;document.querySelectorAll('[data-qr]:not([data-done])').forEach(n=>{n.dataset.done='1';try{new QRCode(n,{text:n.dataset.qr,width:+n.dataset.qrw||120,height:+n.dataset.qrw||120,colorDark:'#000000',colorLight:'#ffffff'});}catch(e){}});}
+function qrBox(id){const c=(equipeMJ[id]||{}).cle;return id&&c?`<div class="qrbox"><div class="qrc" ${window.TABLE&&TABLE.ouverte?`data-qrw="190" data-qr="${esc(TABLE.lien('#fiche-'+id+'.'+c,id))}"`:`data-qr="${esc(URL_ARTEFACT+'#fiche-'+id+'.'+c)}"`}></div><span>QR personnel de ${t(prenom(equipe.find(a=>a.id===id)||{nom:id}))}<br>à montrer à son seul joueur${window.TABLE&&TABLE.ouverte?', une seule fois : sa fiche et la partie suivent en direct':''}</span></div>`:'';}
+function qrs(){if(typeof QRCode==='undefined')return;document.querySelectorAll('[data-qr]:not([data-done])').forEach(n=>{n.dataset.done='1';try{new QRCode(n,{text:n.dataset.qr,width:+n.dataset.qrw||120,height:+n.dataset.qrw||120,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.L});}catch(e){}});}
 function rendreAgent(a){
  return `<div class="stage"><div class="cadre"><img src="${esc(a.image)}" alt="${t(a.nom)}"></div><div class="fiche panneau"><div class="kick">Dossier public EVO · ${t(a.sous)}</div><h2>${t(a.nom)}</h2><p class="kick" style="font-size:14px">${t(a.tags)}</p>${paras(a.hist)}<p><b>Voix</b>&nbsp;: ${t(a.voix)}</p><p style="font-style:italic;border-left:3px solid var(--acid);padding-left:12px">«&nbsp;${t(a.cit)}&nbsp;»</p><p style="font-size:15px;color:var(--dim)"><b>Chrome</b>&nbsp;: ${t(a.chrome)}</p><p class="rt" style="margin-top:14px;font-size:12px;letter-spacing:.06em">▸ Données personnelles chiffrées · connexion matricielle requise (QR remis par M.&nbsp;Johnson)</p></div></div>`;
 }
@@ -881,7 +882,7 @@ function jetHTML(s){
 const etapesCour=()=>(etat&&typeof etat.etapes==='string')?etat.etapes:(window.EVE_ETAPES?EVE_ETAPES.lire():'');
 function materielHTML(sc){const E=window.EVE_ETAPES;if(!E)return '';const c=etapesCour();
  const L=E.ETAPES.filter(x=>!sc||x.scene===sc);if(!L.length)return '';
- return `<div class="blk"><h3>Matériel des Agents${sc?'':' · fiches des joueurs'}</h3><p class="aide" style="margin:0 0 8px">${sc?'Quand les Agents en ressortent, cochez l’étape&nbsp;: les fiches des joueurs se mettent à jour.':'Au réveil, chrome, armes et focus sont inactifs. Cochez chaque étape franchie&nbsp;: les fiches des joueurs se mettent à jour d’elles-mêmes.'+(STOCKAGE_LOCAL?' Hors ligne, faites rescanner le QR téléphones&nbsp;: il emporte l’état du matériel.':'')}</p><div style="display:flex;flex-wrap:wrap;gap:8px">${L.map(x=>`<button class="btn${c.includes(x.c)?' on':''}" data-etape="${x.c}" aria-pressed="${c.includes(x.c)}">${c.includes(x.c)?'✓ ':''}${t(x.lieu)}<small>${t(x.quoi)}</small></button>`).join('')}${STOCKAGE_LOCAL?'<button class="btn" data-qrmaj="1">Remontrer le QR téléphones<small>à rescanner après chaque étape</small></button>':''}</div></div>`;}
+ return `<div class="blk"><h3>Matériel des Agents${sc?'':' · fiches des joueurs'}</h3><p class="aide" style="margin:0 0 8px">${sc?'Quand les Agents en ressortent, cochez l’étape&nbsp;: les fiches des joueurs se mettent à jour.':'Au réveil, chrome, armes et focus sont inactifs. Cochez chaque étape franchie&nbsp;: les fiches des joueurs se mettent à jour d’elles-mêmes.'+(STOCKAGE_LOCAL&&!(window.TABLE&&TABLE.ouverte)?' Sans le direct, faites rescanner le QR téléphones&nbsp;: il emporte l’état du matériel.':'')}</p><div style="display:flex;flex-wrap:wrap;gap:8px">${L.map(x=>`<button class="btn${c.includes(x.c)?' on':''}" data-etape="${x.c}" aria-pressed="${c.includes(x.c)}">${c.includes(x.c)?'✓ ':''}${t(x.lieu)}<small>${t(x.quoi)}</small></button>`).join('')}${STOCKAGE_LOCAL&&!(window.TABLE&&TABLE.ouverte)?'<button class="btn" data-qrmaj="1">Remontrer le QR téléphones<small>à rescanner après chaque étape</small></button>':''}</div></div>`;}
 async function sauverNuyens(){try{await db.doc('mj/equipe').set({items:equipeMJ});}catch(e){alerte('Nuyens non enregistrés ('+(e.code||e)+')');}}
 // saisie des nuyens : gardée à chaque frappe, enregistrée après une pause, et le champ survit aux mises à jour de l'écran
 let nyTimer=null;
@@ -889,7 +890,7 @@ document.addEventListener('input',e=>{const f=e.target.closest&&e.target.closest
  if(f.value!=='')m.nuyens=Math.max(0,Math.round(+f.value||0));clearTimeout(nyTimer);nyTimer=setTimeout(sauverNuyens,700);});
 document.addEventListener('change',e=>{const f=e.target.closest&&e.target.closest('[data-nyv]');if(!f)return;const id=f.dataset.nyv;const m=equipeMJ[id]=equipeMJ[id]||{};m.nuyens=Math.max(0,Math.round(+f.value||0));f.value=m.nuyens;clearTimeout(nyTimer);sauverNuyens();});
 async function basculerEtape(c){const E=window.EVE_ETAPES;if(!E)return;let v=etapesCour();v=E.norm(v.includes(c)?v.replace(c,''):v+c);
- etat.etapes=v;E.ecrire(v);vueEve();if(STOCKAGE_LOCAL||!db)return;try{await db.doc('public/etat').update({etapes:v});}catch(e){alerte('Écriture refusée ('+(e.code||e)+')');}}
+ etat.etapes=v;E.ecrire(v);if(window.ENVOYER_DIRECT)ENVOYER_DIRECT();vueEve();if(STOCKAGE_LOCAL||!db)return;try{await db.doc('public/etat').update({etapes:v});}catch(e){alerte('Écriture refusée ('+(e.code||e)+')');}}
 function qrMaj(){const E=window.EVE_ETAPES;if(!E)return;const c=etapesCour();
  const u=STOCKAGE_LOCAL?new URL('./fiche.html#maj-'+c,location.href).href:URL_ARTEFACT+'#maj-'+c;
  ouvrirFen('Mise à jour des fiches',`<div id="qrmaj" style="background:#fff;padding:12px;width:max-content;margin:0 auto"></div><p class="aide" style="text-align:center;margin-top:10px">Chaque joueur scanne ce QR&nbsp;: sa fiche enregistre l’état du matériel, puis se rouvre.<br>${t(E.ETAPES.map(x=>(c.includes(x.c)?'✓ ':'✗ ')+x.court).join(' · '))}</p>`);
@@ -963,8 +964,8 @@ $('bconnex').onclick=()=>ouvrirFen('EVE · CONNEXION AUX AGENTS',`<h2 id="fentit
  <li><b>Gardez cette console sur votre écran.</b> Tout ce que vous montrez avec l’œil apparaît aussitôt chez les Agents.</li></ol>
  <button class="lienplus" id="fenouvrir" style="width:100%;text-align:left;font:inherit"><span class="lp-ico" aria-hidden="true">▶</span><span class="lp-txt"><b>Ouvrir la fenêtre des Agents</b><small>Nouvelle fenêtre, à faire glisser sur le vidéoprojecteur</small></span><span class="lp-go" aria-hidden="true">⧉</span></button>
  <button class="btn" id="fencopier" style="width:100%;max-width:520px">Copier le lien<small>si la fenêtre ne s’ouvre pas</small></button>`);
-$('bqr').onclick=()=>{ouvrirFen('EVE · LIAISON TÉLÉPHONES',`<h2 id="fentitre">Connecter les téléphones des joueurs</h2><p>Les joueurs scannent ce code avec l’appareil photo de leur téléphone : ils suivent la partie et relisent le Datalog à tout moment.</p><div class="grandqr" id="grandqr"></div><p class="aide">Chaque Agent a aussi son propre QR, dans l’onglet Équipe, pour ouvrir sa fiche personnelle.</p>`);
- try{new QRCode($('grandqr'),{text:lienTel(),width:280,height:280,colorDark:'#000000',colorLight:'#ffffff'});}catch(e){$('grandqr').outerHTML=`<p>Le QR n’a pas pu se charger. Lien : ${t(lienRunners)}</p>`;}};
+$('bqr').onclick=()=>{ouvrirFen('EVE · LIAISON TÉLÉPHONES',`<h2 id="fentitre">Connecter les téléphones des joueurs</h2><p>${enDirect()?'Le direct est ouvert : un seul scan suffit. Les téléphones suivent la partie et relisent le Datalog à tout moment.':STOCKAGE_LOCAL?'Les joueurs scannent ce code avec l’appareil photo de leur téléphone. Pour qu’ils suivent la partie sans rescanner, cliquez d’abord sur « Ouvrir le direct ».':'Les joueurs scannent ce code avec l’appareil photo de leur téléphone : ils suivent la partie et relisent le Datalog à tout moment.'}</p><div class="grandqr" id="grandqr"></div><p class="aide">Chaque Agent a aussi son propre QR, dans l’onglet Équipe, pour ouvrir sa fiche personnelle.</p>`);
+ try{new QRCode($('grandqr'),{text:lienTel(),width:280,height:280,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.L});}catch(e){$('grandqr').outerHTML=`<p>Le QR n’a pas pu se charger. Lien : ${t(lienRunners)}</p>`;}};
 function ongletChang(){
  return `<div class="kick">CANAL PRIVÉ · M. JOHNSON · ACCRÉDITATION OMEGA</div><h1 class="ongt"><span class="surligne">Centre de supervision</span></h1>${eveBtn('chang','lire d’abord')}<div class="theme-sw" role="group" aria-label="Affichage de la console"><span class="lbl">Affichage</span><button class="btn${themeClair()?' on':''}" data-theme="clair" aria-pressed="${themeClair()}">Clair<small>papier</small></button><button class="btn${themeClair()?'':' on'}" data-theme="sombre" aria-pressed="${!themeClair()}">Sombre<small>terminal</small></button></div>
  <div class="blk mj" style="max-width:860px"><h3>Qui parle ?</h3><p>Vous incarnez <b>M. Johnson</b>. Son vrai nom était Ryan Chang, commandant EVO. Mais Mitsuhama l’a placé sous zéro-zone, comme les Agents : pour le monde, Ryan Chang est mort, et ce nom ne doit plus jamais être prononcé. Devant les Agents, il est Johnson, l’homme qui les guide depuis qu’ils sont sortis de la tour. Avant le Soy-Joy, il leur demande de l’oublier.</p><p>EVE vous parle à l’oreille à travers cette console. Le bandeau « Transmission d’EVE », sous le titre de chaque onglet et de chaque scène, ouvre ses messages : mode d’emploi, conseils, règles et approfondissements.</p><p>Rien de ce qui s’affiche ici n’apparaît sur l’écran des Agents, sauf ce que vous montrez avec l’œil.</p></div>
@@ -1201,7 +1202,7 @@ function pilFxTxt(fx){const J=joues(),n=(J.length||equipe.length);
   if(f[0]==='seuil')return `jet de la scène ${M.scenes[f[1]]?M.scenes[f[1]].num:f[1]} : seuil ${f[2]>0?'+':'−'}${Math.abs(f[2])}`;
   return '';}).filter(Boolean).join(' · ');}
 async function setEtape(c,on){const E=window.EVE_ETAPES;if(!E)return;let v=etapesCour();if(on===v.includes(c))return;v=E.norm(on?v+c:v.replace(c,''));
- etat.etapes=v;E.ecrire(v);if(STOCKAGE_LOCAL||!db)return;try{await db.doc('public/etat').update({etapes:v});}catch(e){alerte('Écriture refusée ('+(e.code||e)+')');}}
+ etat.etapes=v;E.ecrire(v);if(window.ENVOYER_DIRECT)ENVOYER_DIRECT();if(STOCKAGE_LOCAL||!db)return;try{await db.doc('public/etat').update({etapes:v});}catch(e){alerte('Écriture refusée ('+(e.code||e)+')');}}
 async function pilFx(fx,sg){
  const J=joues(),qui=J.length?equipe.filter(a=>J.includes(a.id)):equipe;let ny=false;
  for(const f of fx){
@@ -1569,7 +1570,8 @@ async function majSync(d){const v=Math.max(0,Math.min(100,(etat.synchro|0)+d));t
 $('syncm').onclick=()=>majSync(-5);$('syncm1').onclick=()=>majSync(-1);$('syncp1').onclick=()=>majSync(1);$('syncp').onclick=()=>majSync(5);
 const lienRunners=URL_ARTEFACT+'#runners';
 // QR unique des téléphones. Copie GitHub (sans base partagée) : il emporte aussi l'état du matériel, lu ensuite par les fiches du téléphone.
-const lienTel=()=>STOCKAGE_LOCAL?new URL('./index.html#runners-maj-'+etapesCour(),location.href).href:lienRunners;
+const enDirect=()=>!!(window.TABLE&&TABLE.ouverte);
+const lienTel=()=>enDirect()?TABLE.lien('#runners'):STOCKAGE_LOCAL?new URL('./index.html#runners-maj-'+etapesCour(),location.href).href:lienRunners;
 {const m=(location.hash||'').match(/^#runners-maj-([a-z]*)$/);if(m&&window.EVE_ETAPES)EVE_ETAPES.ecrire(m[1]);}
 $('lienrun').textContent=lienRunners;
 $('copier').onclick=async()=>{try{await navigator.clipboard.writeText(lienRunners);$('copier').innerHTML='Lien copié<small>collez-le dans un nouvel onglet</small>';}catch(e){$('copier').innerHTML='Copie bloquée<small>sélectionnez le lien ci-dessous</small>';}};
