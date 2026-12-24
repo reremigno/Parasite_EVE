@@ -595,12 +595,12 @@ details>div p{margin:0 0 8px}
  </div>
 </div>
 
-<div class="verpied hidden" id="verpied" aria-hidden="true">Console v077 · édition autonome · 24 déc. 2026</div>
+<div class="verpied hidden" id="verpied" aria-hidden="true">Console v078 · édition autonome · 24 déc. 2026</div>
 <dialog id="fen" aria-labelledby="fentitre"><header><span id="fenkick">EVE · CONNEXION</span><button class="xclose" id="fenfermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="fencorps"></div></dialog>
 <dialog id="evebox" aria-labelledby="evetitre"><header><span>TRANSMISSION · EVE → M. JOHNSON</span><button class="xclose" id="evefermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="evecorps"></div></dialog>
-<script src="./data/donnees.js?v=077"></script>
+<script src="./data/donnees.js?v=078"></script>
 <script src="./relais-direct.js"></script>
-<script src="./base-locale.js?v=077"></script>
+<script src="./base-locale.js?v=078"></script>
 <script src="./lib/qrcode.min.js"></script>
 <script src="./intermedes.js?v=074"></script>
 <script src="./etapes.js?v=074"></script>
@@ -1440,7 +1440,7 @@ function jauge(k,id,o,nom){const v=Math.max(-2,Math.min(2,o.relation||0));
 const PRED=[
  {n:1,titre:'Les Fantômes de Tacoma',p:87.4,pdf:'./livres/Parasite_EVE_Phase_I_v3.10.pdf',info:'Livre du MJ · v3.10 · 117 pages · PDF'},
  {n:2,titre:'Les Amants des Docklands',p:71.2,pdf:'./livres/Parasite_EVE_Phase_II_v1.10.pdf',info:'Livre du MJ · v1.10 · 73 pages · PDF'},
- {n:3,titre:'L’Artefact de Glow City',p:58.9,pdf:'./livres/Parasite_EVE_Phase_III_v1.0.pdf',info:'Livre du MJ · v1.0 · 60 pages · PDF'},
+ {n:3,titre:'L’Artefact de Glow City',p:58.9,pdf:'./livres/Parasite_EVE_Phase_III_v1.1.pdf',info:'Livre du MJ · v1.1 · 60 pages · PDF'},
  {n:4,titre:'La Reine des Profondeurs',p:44.6},
  {n:5,titre:'Le Réveil du Prophète',p:31.0},
  {n:6,titre:'La Voix de la Mère',p:19.8}];
@@ -1901,7 +1901,7 @@ function fermerCartePlein(){const ov=document.getElementById('carteplein');if(!o
 document.addEventListener('click',e=>{const b=e.target.closest('[data-plein]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const h=b.closest('.holo');if(h)ouvrirCartePlein(h);},true);
 
 // ---------- lecteur des livres du MJ dans la console (pages en images : marche partout, même hors ligne) ----------
-const LIVRES={'./livres/Parasite_EVE_Phase_I_v3.10.pdf':{dir:'./livres/ch1/',n:117,titre:'Phase I · Les Fantômes de Tacoma'},'./livres/Protocole_EVE_Le_Manuel_de_l_Agent_v2.1.pdf':{dir:'./livres/manuel/',n:28,titre:'Protocole EVE · Le Manuel de l’Agent'},'./livres/Fiche_Agent_Protocole_EVE_A4.pdf':{dir:'./livres/fiche/',n:1,titre:'Fiche d’Agent vierge · A4'},'./livres/Parasite_EVE_Phase_II_v1.10.pdf':{dir:'./livres/ch2/',n:73,titre:'Phase II · Les Amants des Docklands'},'./livres/Parasite_EVE_Phase_III_v1.0.pdf':{dir:'./livres/ch3/',n:60,titre:'Phase III · L’Artefact de Glow City'}};
+const LIVRES={'./livres/Parasite_EVE_Phase_I_v3.10.pdf':{dir:'./livres/ch1/',n:117,titre:'Phase I · Les Fantômes de Tacoma'},'./livres/Protocole_EVE_Le_Manuel_de_l_Agent_v2.1.pdf':{dir:'./livres/manuel/',n:28,titre:'Protocole EVE · Le Manuel de l’Agent'},'./livres/Fiche_Agent_Protocole_EVE_A4.pdf':{dir:'./livres/fiche/',n:1,titre:'Fiche d’Agent vierge · A4'},'./livres/Parasite_EVE_Phase_II_v1.10.pdf':{dir:'./livres/ch2/',n:73,titre:'Phase II · Les Amants des Docklands'},'./livres/Parasite_EVE_Phase_III_v1.1.pdf':{dir:'./livres/ch3/',n:60,titre:'Phase III · L’Artefact de Glow City'}};
 const livreDe=h=>{if(!h)return null;const k=Object.keys(LIVRES).find(p=>h===p||h.endsWith(p.slice(1)));return k?{pdf:k,...LIVRES[k]}:null;};
 function ouvrirLivre(L,page){fermerLivre();let larg=100;
  const ov=document.createElement('div');ov.id='pdfvue';ov.setAttribute('role','dialog');ov.setAttribute('aria-label',L.titre);
