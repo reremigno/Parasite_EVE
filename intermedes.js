@@ -645,7 +645,7 @@ window.EVE_INTER={
 "« M. Mancini organise une soirée spéciale, le 20 juin. Pas des reprises de deux minutes : un vrai combat, sans limite de temps, jusqu’à ce qu’un des deux ne se relève pas. Cinq mille nuyens pour le vainqueur. Les gens du Golden Dragon seront là, et des Russes, et des Japonais. Tout le monde veut voir le troll qui ne dit rien. »",
 "Il finit son café d’une gorgée.",
 "« Moi, je veux juste savoir. »",
-"Le soir même, sur votre commlink, un autre message, de Marcus Doyle : « J’ai besoin de quelqu’un qui sait entrer sans bruit. Une nuit, sans badge, sans rapport. Gino Lombardi n’a pas fini de nuire. »"
+"Le soir même, sur votre commlink, un autre message, de Declan Doyle : « J’ai besoin de quelqu’un qui sait entrer sans bruit. Une nuit, sans badge, sans rapport. Gino Lombardi n’a pas fini de nuire. »"
 ],
 "choix": [
 {
@@ -2563,7 +2563,7 @@ window.EVE_INTER={
  const I=window.EVE_INTER, esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const ny=v=>(v>0?'+':'−')+Math.abs(v).toLocaleString('fr-FR').replace(/\s/g,' ')+' ¥';
  I.effetTexte=(e,nom)=>e.t==='ny'?ny(e.v):e.t==='note'?(e.ph?'Phase '+e.ph+' : ':'')+e.txt:e.t==='sync'?'Synchronisation d’EVE '+(e.v>0?'+':'−')+Math.abs(e.v):e.t==='fac'?'Faction '+nom(e.id,1)+' '+(e.d>0?'+':'−')+Math.abs(e.d):e.t==='contact'&&e.ou?'Contact '+nom(e.id)+' : gagné, ou relation +1':e.t==='contact'?(e.op==='+'?'Contact gagné : ':'Contact perdu : ')+nom(e.id):'Relation '+nom(e.id)+' '+(e.d>0?'+':'−')+Math.abs(e.d);
- const NOMS={grizz:'Grizz',ratchet:'Ratchet',kumo:'Kumo',chang:'M. Johnson',lace:'Lace',chaman:'le Vieux Chaman',bohr:'Bohr',helga:'Helga',crank:'Crank',suture:'Suture',nadia:'Nadia',tonino:'Tonino',doyle:'Marcus Doyle',grigori:'Grigori',kael:'Kael',vasquez:'Isabela Vasquez',piotr:'Piotr',mct:'Mitsuhama',vory:'Vory',lonestar:'Lone Star',famiglia:'Famiglia',anneaux:'Anneaux de Séoulpas',tessaly:'Mère Tessaly',profondeurs:'Les Profondeurs'};
+ const NOMS={grizz:'Grizz',ratchet:'Ratchet',kumo:'Kumo',chang:'M. Johnson',lace:'Lace',chaman:'le Vieux Chaman',bohr:'Bohr',helga:'Helga',crank:'Crank',suture:'Suture',nadia:'Nadia',tonino:'Tonino',doyle:'Declan Doyle',grigori:'Grigori',kael:'Kael',vasquez:'Isabela Vasquez',piotr:'Piotr',mct:'Mitsuhama',vory:'Vory',lonestar:'Lone Star',famiglia:'Famiglia',anneaux:'Anneaux de Séoulpas',tessaly:'Mère Tessaly',profondeurs:'Les Profondeurs'};
  // *italique* dans les textes ; paragraphe réservé au cas où Tick a survécu
  I.html=s=>esc(s).replace(/\*([^*]+)\*/g,'<em>$1</em>');
  const SITICK=/^\*Si Tick est à bord[^*]*\*\s*/;
