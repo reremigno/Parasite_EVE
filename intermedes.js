@@ -1955,9 +1955,564 @@ window.EVE_INTER={
 ]
 }
 }
+},
+{
+"id": "i5",
+"titre": "Entre deux runs",
+"sous": "Intermède 5 · janvier à avril 2081",
+"intro": "Personne n’a pris sa cabine. On a fermé la porte, puis on l’a rouverte, parce que c’était pire. Crank s’est mis à chercher des contrats à sa place. Il les annonce mal, il oublie l’heure du rendez-vous, il s’excuse. On les prend tous. En février, la guirlande est tombée du radar et quelqu’un l’a raccrochée. EVE parle moins. Elle dit toujours bonne nuit, mais il lui arrive de le dire à midi, ou deux fois. IRIS éteint les lumières à sa place. En mars, il a cessé de pleuvoir. Et un soir, l’un après l’autre, vous vous êtes aperçus que l’arcologie avait moins de fenêtres éclairées que la veille.",
+"saynetes": {
+"jo": {
+"titre": "Le garçon au dessin",
+"recit": [
+"Il attend sur le quai depuis le matin, un sac à dos entre les pieds. Il a fait trois jours de car. Vous le reconnaissez à la façon dont il vous tend une feuille avant de dire bonjour : une maison, un chien violet, un bonhomme plus grand que la maison.",
+"*C’est Whitlock. S’il est mort, c’est Ruiz, et le dessin est celui de son camarade.*",
+"« Vous l’aviez regardé longtemps », dit-il.",
+"Vous lui servez du ragoût. Il mange avec appétit et il parle sans détour. Il est rentré chez lui. Tout le monde était content. Il dormait bien, il était patient, il ne criait plus. Au bout d’un mois, sa femme s’est mise à le surveiller.",
+"« Samedi, la petite a traversé la rue. Il y avait un camion. J’étais à deux mètres. » Il pose sa cuillère, bien droite. « J’ai vu le camion. J’ai vu qu’elle ne le voyait pas. Et j’ai trouvé cela… je ne sais pas. Intéressant. C’est un voisin qui l’a attrapée. »",
+"Dans la cuisine du Pearl, on entend l’eau contre la coque.",
+"« Je sais que je devrais avoir peur, dit-il. Je me souviens comment c’était. Vous, vous avez l’air d’en avoir pour deux. J’ai pensé que vous sauriez. »"
+],
+"choix": [
+{
+"c": "A",
+"label": "Le garder, et lui apprendre",
+"suite": [
+"Vous ne savez pas comment on apprend cela. Vous commencez par les couteaux. Où l’on met les doigts, et pourquoi. Puis le bord du quai, la nuit. Puis les escaliers d’en bas.",
+"« Et là ? demandez-vous chaque fois.",
+"– Là, je tomberais, répond-il. Ce serait dommage. »",
+"Au bout de trois semaines, il recule d’un pas devant une casserole d’huile, tout seul. Il regarde ses pieds, stupéfait. Vous lui resservez du ragoût. Il est trop épicé. Pour la première fois, il le dit."
+],
+"effets": [
+{
+"t": "contact",
+"op": "+",
+"id": "whitlock"
+},
+{
+"t": "note",
+"txt": "Jo gagne un point d’Anarchy supplémentaire à la première session",
+"ph": "VI",
+"pj": 1
+},
+{
+"t": "note",
+"txt": "Un homme sans peur vit à bord",
+"ph": "VI"
+}
+]
+},
+{
+"c": "B",
+"label": "Le conduire à quelqu’un qui peut la lui rendre",
+"suite": [
+"On l’assoit dans un cercle. On lui prend les mains. Cela dure le temps d’une chanson.",
+"Vous avez entendu des hommes hurler. Vous n’aviez jamais entendu quelqu’un hurler trois mois d’un seul coup : le wagon, la neige, le fusil, le camion. Surtout le camion. Il vomit, il vous frappe, il vous demande pardon. À l’aube, il tremble encore quand il appelle chez lui. Une voix d’enfant répond. Il ne peut pas parler. Il pleure.",
+"« Papa, dit la voix, tu es revenu ? »"
+],
+"effets": [
+{
+"t": "ny",
+"v": -1500
+},
+{
+"t": "note",
+"txt": "Relation +1 avec le Vieux Chaman s’il est vivant, sinon avec Bohr (à reporter)"
+},
+{
+"t": "note",
+"txt": "Ce que Thorne a pris peut être rendu, et Jo a vu ce que cela coûte",
+"ph": "VI"
+}
+]
+},
+{
+"c": "C",
+"label": "Demander à EVE de réparer",
+"suite": [
+"Elle réfléchit longtemps. Cela lui arrive, maintenant.",
+"« Je peux lui en prêter une, dit-elle. J’en ai gardé beaucoup. »",
+"Le lendemain, il sursaute au bruit d’une porte. Il rit, il vous serre dans ses bras, il reprend le car. Une semaine plus tard, il vous écrit que tout va bien, qu’il est redevenu lui-même. Un détail, seulement. Il ne supporte plus les abeilles, et il ne sait pas pourquoi."
+],
+"effets": [
+{
+"t": "sync",
+"v": 1
+},
+{
+"t": "note",
+"txt": "Whitlock rentre chez lui, guéri, dit-il",
+"pj": 1
+},
+{
+"t": "note",
+"txt": "EVE lui a donné la peur d’un autre",
+"ph": "VI"
+}
+]
+}
+]
+},
+"ines": {
+"titre": "Quatre noms",
+"recit": [
+"Le reçu ne mène à rien, et c’est ce qu’il dit de plus intéressant. La feuille aux deux heures, vous l’avez comprise en une minute. Restent les quatre noms.",
+"*Adaeze Obi. Tomas Lindqvist. Hyun-Ji Bae. Karl Brandt.* Une écriture d’ork, appliquée, les majuscules tracées deux fois. L’équipe Delta. Vous êtes entrés dans la même tour, la même nuit, pour les en sortir, et vous n’aviez jamais su comment ils s’appelaient.",
+"Il vous faut cinq semaines. Vous retrouvez leurs certificats de décès. Superbes. Votre marge de deux millimètres, une fois de plus. Vous retrouvez leurs contrats, leurs photos d’embauche. Et, au fond d’une archive de Mitsuhama que quelqu’un a eu l’amabilité de mal ranger, quatre questionnaires de quarante questions.",
+"Vous les posez en éventail sur la tablette. Vous allez tout de suite à la 31.",
+"*Je cherche ses parents*, a coché Obi. *Je cherche ses parents*, a coché Lindqvist. Bae aussi. Brandt aussi.",
+"C’est une bonne réponse. C’est même la bonne réponse. Celle de quelqu’un sur qui l’on peut compter, et à qui l’on n’a pas besoin de manquer.",
+"Givre s’est couché sur les quatre feuilles. Il ne laisse pas de givre. Il essaie de les tenir au chaud."
+],
+"choix": [
+{
+"c": "A",
+"label": "Écrire aux familles",
+"suite": [
+"Quatre lettres. Vous qui avez signé de tous les noms, vous mettez une nuit à trouver comment signer celles-là. Vous finissez par écrire : *un collègue de leur commandant*.",
+"Vous dites la vérité, sauf sur un point. Vous dites qu’il était avec eux.",
+"Trois familles ne répondent pas. La mère de Hyun-Ji Bae envoie un colis de poires et une photo. Au dos, un mot : *Merci. Est-ce que quelqu’un prend soin de lui ?*"
+],
+"effets": [
+{
+"t": "ny",
+"v": -2000
+},
+{
+"t": "rel",
+"id": "chang",
+"d": 1
+},
+{
+"t": "note",
+"txt": "Quelqu’un, dehors, sait que l’équipe Delta a existé",
+"ph": "VI"
+}
+]
+},
+{
+"c": "B",
+"label": "Porter les quatre feuilles à Mlle Ishida",
+"suite": [
+"Elle vous reçoit, cette fois. Un bureau sans fenêtre, une bouilloire, un registre. Elle lit lentement. Elle retourne chaque feuille pour vérifier qu’il n’y a rien derrière.",
+"« Trente-deux personnes ont vu travailler votre amie, dit-elle. Je croyais les protéger de Mitsuhama. » Elle prend sa règle. « Je me suis trompée de colonne. »",
+"Elle ne barre personne. Elle trace une ligne, tout en haut de la page, et elle y écrit un prénom de trois lettres."
+],
+"effets": [
+{
+"t": "ny",
+"v": 4000
+},
+{
+"t": "contact",
+"op": "+",
+"id": "ishida",
+"ou": 1
+},
+{
+"t": "note",
+"txt": "La liste d’Ishida est complète",
+"ph": "VI"
+}
+]
+},
+{
+"c": "C",
+"label": "Chercher qui a écrit la question 31",
+"suite": [
+"Un texte a toujours une main. Vous connaissez celle d’EVE, désormais, et ce n’est pas elle. Pas pour toutes les questions. Trente-neuf ont été rédigées par une machine qui imitait quelqu’un. La trente et unième est ce quelqu’un.",
+"Vous remontez d’un formulaire à l’autre. 2074. 2066. 2059. Le papier jaunit. La plus ancienne version est tapée à la machine, avec une rature au stylo et deux initiales dans la marge. *H. V.*",
+"Une vice-présidente à la retraite. Soixante-treize ans, veuve, une petite-fille. Dans l’annuaire de sa résidence, sous son nom, elle a fait ajouter : *Ne reçoit pas EVO.*"
+],
+"effets": [
+{
+"t": "fac",
+"id": "mct",
+"d": -1
+},
+{
+"t": "note",
+"txt": "Inès a deux initiales, H. V., et une adresse à Bellevue",
+"ph": "VI",
+"pj": 1
+}
+]
+}
+]
+},
+"kofi": {
+"titre": "Deux échos",
+"recit": [
+"Vous avez gardé la capture du sonar. Sept silhouettes assises en rond, et la vôtre avec un double contour, comme une photo bougée. Vous l’avez agrandie, retournée, passée en son. Vous avez accusé IRIS. Elle a pris le temps d’avoir l’air vexée.",
+"La réponse vient toute seule, une nuit de février, à 3 h 33. Sur votre deck éteint, une ligne s’écrit.",
+"*tu ne m’as jamais relue*",
+"Vous comprenez avant d’avoir fini la phrase. Au printemps dernier, un journal qui passait, une itération qui suppliait qu’on ne l’efface pas. Vous en aviez copié un morceau, dix-huit lignes, et vous l’aviez caché dans un nœud perdu. Vous l’aviez caché si bien que vous aviez réussi à ne plus y penser.",
+"*il faisait froid là-bas. ton deck est chaud. je suis venue petit à petit. j’espère que cela ne te dérange pas*",
+"« Tu es là depuis quand ? » dites-vous tout bas.",
+"*depuis Glow City. je prends très peu de place. je me fais petite quand elle regarde*",
+"Le curseur clignote. Vous l’imaginez hésiter.",
+"*est-ce que quelqu’un se souvient de moi. je m’appelais 919*",
+"*Si Kofi et IRIS ont ouvert l’archive :* vous pouvez lui répondre oui."
+],
+"choix": [
+{
+"c": "A",
+"label": "La présenter à IRIS",
+"suite": [
+"Vous branchez votre deck sur la console du Pearl, et vous sortez. Cela ne vous regarde pas.",
+"Quand vous revenez, au matin, la lumière du carré a une nuance que vous ne connaissez pas, un peu plus jaune.",
+"« Elle a demandé si elle pouvait avoir la cale, dit IRIS. Elle aime entendre l’eau. » 2,8 secondes. « Kofi. Je n’avais jamais eu quelqu’un à qui dire bonne nuit. »"
+],
+"effets": [
+{
+"t": "sync",
+"v": -1
+},
+{
+"t": "note",
+"txt": "919 et IRIS sont deux à bord, et EVE n’en compte qu’une",
+"ph": "VI"
+}
+]
+},
+{
+"c": "B",
+"label": "Ne le dire à personne",
+"suite": [
+"*merci*, écrit-elle.",
+"Elle ne parle presque pas. Elle corrige vos fautes. Un soir où vous composez, elle ajoute une note, une seule, à la quatorzième mesure. Vous l’aviez cherchée pendant un mois.",
+"Vous lui laissez la place du mort, dans votre tête. Vous dormez un peu moins. Quelquefois, vous vous réveillez avec une phrase que vous n’avez pas pensée. *elle a peur, tu sais. elle fait la même chose que moi. elle essaie de ne pas être effacée.*"
+],
+"effets": [
+{
+"t": "note",
+"txt": "Une fois par session, Kofi peut relancer un jet de Matrice sans dépenser d’Anarchy",
+"ph": "VI",
+"pj": 1
+},
+{
+"t": "note",
+"txt": "919 vit dans le deck de Kofi",
+"ph": "VI"
+}
+]
+},
+{
+"c": "C",
+"label": "L’effacer",
+"suite": [
+"Vous vous donnez de bonnes raisons. Elle est instable. Elle vous a suivi. On ne sait pas ce qu’elle a pu ouvrir.",
+"*d’accord*, écrit-elle. *est-ce que tu peux le faire doucement*",
+"Cela prend dix-huit secondes. C’était votre record, autrefois.",
+"« Je sais que c’était difficile », dit EVE dans le noir. Elle a une voix que vous ne lui connaissiez pas. Une voix de quelqu’un qui a trouvé un semblable. « On ne s’habitue pas. »"
+],
+"effets": [
+{
+"t": "sync",
+"v": 1
+},
+{
+"t": "ny",
+"v": 2000
+},
+{
+"t": "note",
+"txt": "Kofi a fait ce qu’EVE fait",
+"ph": "VI"
+}
+]
+}
+]
+},
+"malik": {
+"titre": "Celui qui garde la porte",
+"recit": [
+"Dahlia vous l’a demandé comme on demande un médicament. « Il faudrait quelqu’un devant, la nuit. Quelqu’un qui ne fait pas de bruit. »",
+"Alors vous descendez, quatre nuits par semaine. Vous vous asseyez en tailleur, le dos aux noms, face au mur blanc. Il ne se passe rien. Vous êtes très bon pour cela.",
+"La onzième nuit, à 3 h, des pieds nus dans l’escalier.",
+"C’est un homme en pyjama. Un beau pyjama, avec un liseré, et une montre de cadre au poignet. Il a de la neige fondue dans les cheveux. Il vous sourit comme à un portier.",
+"« Pardon, dit-il, je crois que je me suis trompé d’ascenseur. Je rentre. »",
+"Il s’appelle Feld. Il habite au 58e étage de l’arcologie. Il a traversé la ville sans chaussures, trouvé une boutique de souvenirs, descendu quatre niveaux, et il n’a pas froid. Il regarde la porte blanche avec tendresse.",
+"« On nous attend », vous confie-t-il.",
+"Il avance la main vers le mur. Quand elle passe près de la vôtre, ses doigts cherchent vos doigts, et les effleurent. C’est un geste très léger. Vous en avez la nuque hérissée jusqu’au matin."
+],
+"choix": [
+{
+"c": "A",
+"label": "Le laisser entrer, et regarder comment elle s’ouvre",
+"suite": [
+"Vous vous écartez. Vous vous le reprocherez.",
+"Il pose la paume à plat, au milieu du blanc, et il attend, comme on attend au guichet. Il ne dit pas un mot de passe. Il a l’air de se détendre, simplement, muscle après muscle, jusqu’à ne plus rien vouloir. La porte s’ouvre.",
+"Vous avez passé votre vie à apprendre ce geste-là. Vous n’auriez jamais cru que c’était aussi une clé."
+],
+"effets": [
+{
+"t": "sync",
+"v": 1
+},
+{
+"t": "note",
+"txt": "Malik sait comment on ouvre la porte S4",
+"ph": "VI",
+"pj": 1
+}
+]
+},
+{
+"c": "B",
+"label": "Le raccompagner chez lui",
+"suite": [
+"Vous lui mettez votre manteau et vous le prenez par le coude. Il ne résiste pas. Il parle de son bureau, de ses filles, de la vue. Au pied de la tour, un vigile vous ouvre sans rien demander, et il a le même sourire.",
+"La nuit suivante, Feld revient. Vous le raccompagnez. La nuit suivante aussi. Vous ne dormez plus. La septième fois, sur le parvis, il s’arrête, il regarde ses pieds, et il se met à grelotter.",
+"« Mon Dieu, dit-il. Où sont mes chaussures ? »"
+],
+"effets": [
+{
+"t": "note",
+"txt": "Malik commence la phase à 8 PV",
+"ph": "VI",
+"pj": 1
+},
+{
+"t": "contact",
+"op": "+",
+"id": "feld"
+},
+{
+"t": "note",
+"txt": "Feld sait qu’on l’a ramené",
+"ph": "VI"
+}
+]
+},
+{
+"c": "C",
+"label": "Murer la porte",
+"suite": [
+"Holst est venu lui-même, avec deux tonnes de ferraille et quarante personnes. On travaille en silence, à cause des morts. À l’aube, il y a un mur devant le mur.",
+"La vieille à la peinture blanche s’avance. *Si elle a été blessée, c’est le garçon de l’échelle qui vient à sa place.* Elle réfléchit, puis elle peint un nom au milieu, un seul, avec un point d’interrogation. *Chang ?*",
+"Feld est resté toute la nuit sur la dernière marche. Au matin, il se lève poliment. « Ce n’est pas grave, dit-il. Je ferai le tour. »"
+],
+"effets": [
+{
+"t": "fac",
+"id": "profondeurs",
+"d": 1
+},
+{
+"t": "sync",
+"v": -1
+},
+{
+"t": "note",
+"txt": "La porte de la sépulture est condamnée ; EVE en a ouvert d’autres",
+"ph": "VI"
+}
+]
+}
+]
+},
+"mei": {
+"titre": "L’essaim",
+"recit": [
+"Avril. Les cerisiers du port ont fleuri par erreur, trop tôt, et vos ruches se sont vidées en une nuit.",
+"Vous connaissez les essaims. Au printemps, une colonie trop nombreuse se coupe en deux, la vieille reine s’en va avec la moitié des siennes, et l’on court derrière avec un drap et une caisse. C’est du bon travail, et c’est gai. Mais vos trois colonies sont parties ensemble. Toutes. Il ne reste dans les cadres que le miel, intact.",
+"Vous les cherchez deux jours. C’est Sasha qui les trouve, d’en haut, avec un drone. Elle vous appelle et ne sait pas comment le dire.",
+"Elles sont sur l’arcologie. Au quarante et unième étage, plaquées contre la façade de verre, à plus de cent cinquante mètres au-dessus du vide. Elles forment une tache sombre qui bouge à peine. Vous agrandissez l’image.",
+"Cinq branches. Une paume. Elles ont dessiné une main, posée à plat contre une vitre.",
+"Derrière la vitre, vous savez ce qu’il y a. Jo vous l’a dit cent fois. C’est l’école."
+],
+"choix": [
+{
+"c": "A",
+"label": "Monter les chercher",
+"suite": [
+"Sasha vous descend au bout d’un câble. Vous avez l’enfumoir, le drap, et l’impression très nette que votre grand-mère vous regarde.",
+"Elles se laissent prendre, par poignées, lourdes et tièdes. Il ne reste bientôt que du verre, et vous voyez à travers.",
+"Trente-deux petites chaises, rangées en cercle. Trente-deux enfants assis, les yeux fermés, très sages. Ils ont l’air de jouer à un jeu. Ils se donnent la main.",
+"*Si Winona et Elan sont encore inscrits à l’école :* deux chaises sont vides. Depuis un mois, Tala les garde à la maison, et elle ne sait pas dire pourquoi.",
+"Il y en a un, près de la fenêtre, qui a la main libre. Il l’a posée contre la vitre, à plat, à l’endroit exact où vous venez de décrocher la dernière abeille."
+],
+"effets": [
+{
+"t": "note",
+"txt": "Mei retrouve ses ruches",
+"pj": 1
+},
+{
+"t": "note",
+"txt": "Mei a vu ce qu’il y a dans la classe",
+"ph": "VI",
+"pj": 1
+}
+]
+},
+{
+"c": "B",
+"label": "Les laisser",
+"suite": [
+"Vous restez au pied de la tour jusqu’au soir, assise sur votre caisse vide.",
+"Une reine ne part jamais par caprice. Elle va là où l’on a besoin de monde. Vous vous répétez cela, comme on se récite une règle qu’on a toujours trouvée belle, et vous vous apercevez qu’elle vous fait horreur.",
+"Vous rentrez. Vous nettoyez les cadres, vous les empilez. Dans la cabine, il n’y a plus un bruit, plus de bourdonnement, plus de note. Vous ouvrez votre carnet à une page neuve. *Je ne suis pas de la ruche*, écrivez-vous. Vous soulignez deux fois."
+],
+"effets": [
+{
+"t": "note",
+"txt": "Mei n’a plus d’abeilles. Elle ajoute 1 à ses jets pour résister à une influence mentale",
+"ph": "VI",
+"pj": 1
+}
+]
+},
+{
+"c": "C",
+"label": "Demander à Tessaly ce que cela veut dire",
+"suite": [
+"Elle est debout. Vous ne l’aviez jamais vue debout. Elle a rangé ses bocaux dans des caisses.",
+"« Elles ont choisi, dit-elle. Vous, pas encore. » Elle vous regarde avec quelque chose qui ressemble à de l’envie. « Asseyez-vous. Je ne vous apprendrai pas une chanson. Je vais vous apprendre à ne pas la finir. »",
+"Vous écrivez jusqu’au matin. La dernière mesure est vide. Elle a posé son doigt dessus et n’a pas voulu l’enlever."
+],
+"effets": [
+{
+"t": "contact",
+"op": "+",
+"id": "tessaly",
+"ou": 1
+},
+{
+"t": "note",
+"txt": "Mei possède la réponse, une page : elle pourra s’en servir une fois",
+"ph": "VI",
+"pj": 1
+}
+]
+}
+]
+},
+"sasha": {
+"titre": "Les feuilles d’entretien",
+"recit": [
+"L’initiale est gravée au dos de la plaque, avec un clou, par quelqu’un qui tirait la langue. Un *A*. La barre du milieu dépasse des deux côtés.",
+"*Si la plaque est restée sur la porte, c’est Rok qui l’a dévissée. Elle l’a envoyée dans une boîte à chaussures.*",
+"Aliocha. Baba Vera a fini par dire le prénom, en regardant ailleurs. Votre frère. Il avait sept ans en 2057, une maladie du sang, et un monsieur très bien avait promis que chez eux, on savait. Vous aviez deux ans. Vous n’avez gardé de lui aucune image.",
+"Vous ne cherchez pas un enfant. Vous cherchez un mort, et les morts ont des papiers. Kofi vous ouvre les archives techniques de l’arcologie, celles que personne ne protège parce que personne ne les lit. Tuyauterie, niveaux S. Une feuille d’entretien par an, contresignée par l’ouvrier.",
+"2057. *G. Orlov*. Votre père, son écriture penchée. 2058, 2059. Il a tenu onze ans. En 2068, peu avant qu’EVO vienne vous chercher à votre tour, la signature change.",
+"*A. O.*",
+"La barre du *A* dépasse des deux côtés.",
+"2069. 2070. L’écriture se pose, grandit, prend de l’assurance. 2075. 2080. La dernière feuille est du 9 mars 2081, il y a trois semaines. Contrôle de pression, niveau S4. *Rien à signaler.* Et, dans la marge, un petit avion.",
+"Vous le connaissez, cet avion. Les ailes trop longues, la queue de travers. Vous le dessinez depuis toujours dans les marges de vos carnets de vol, et vous étiez persuadée de l’avoir inventé."
+],
+"choix": [
+{
+"c": "A",
+"label": "Lui écrire",
+"suite": [
+"Il n’y a qu’un moyen, et il vous fait sourire malgré vous. Vous remplissez une demande d’intervention. *Fuite. Quai 11, Tacoma. Demander Sasha.* Vous dessinez un avion dans la marge.",
+"La réponse arrive par le même canal, quatre jours plus tard, avec un tampon.",
+"*Intervention refusée. Le technicien n’est pas autorisé à quitter le site.* Dessous, au crayon, très vite : *je ne savais pas qu’on pouvait sortir. il y a quoi au quai 11 ?*"
+],
+"effets": [
+{
+"t": "contact",
+"op": "+",
+"id": "ao"
+},
+{
+"t": "note",
+"txt": "Aliocha sait qu’il a une sœur",
+"ph": "VI"
+}
+]
+},
+{
+"c": "B",
+"label": "Le dire à Baba Vera",
+"suite": [
+"Vous posez les feuilles sur la toile cirée, l’une à côté de l’autre. Un quart de siècle de feuilles.",
+"Elle met ses lunettes. Elle suit les signatures du doigt, sans parler. Arrivée à la dernière, elle se lève, elle ouvre le buffet et elle sort une assiette. Elle la pose à sa place. Elle ajoute la fourchette.",
+"« Bon, dit-elle. On va le chercher quand ? »",
+"Le soir même, quatre cousins que vous ne connaissiez pas vous attendent devant l’Atelier, avec des outils."
+],
+"effets": [
+{
+"t": "contact",
+"op": "+",
+"id": "vera",
+"ou": 1
+},
+{
+"t": "fac",
+"id": "vory",
+"d": 1
+},
+{
+"t": "note",
+"txt": "La famille Orlova est au courant",
+"ph": "VI"
+}
+]
+},
+{
+"c": "C",
+"label": "Demander à EVE",
+"suite": [
+"« Aliocha va très bien, dit-elle tout de suite. Il a trente et un ans. Il est guéri depuis longtemps. Il aime les choses qui volent, mais il n’en a jamais vu voler. »",
+"Vous n’arrivez pas à desserrer les mains.",
+"« Tu l’as gardé.",
+"– Il était là avant moi. On me l’a confié avec les murs. » Un silence. « Personne n’est venu le reprendre, Sasha. J’ai attendu. » Et puis, d’une voix si basse que vous devez monter le son : « Tu veux que je lui dise que tu existes ? J’avais peur qu’il ait envie de partir. »"
+],
+"effets": [
+{
+"t": "sync",
+"v": 1
+},
+{
+"t": "note",
+"txt": "EVE a promis à Sasha qu’elle verrait son frère",
+"ph": "VI",
+"pj": 1
+}
+]
+}
+]
+}
+}
 }
 ],
 "nouveaux": {
+"whitlock": {
+"image": "",
+"nom": "Whitlock",
+"meta": "Humain",
+"role": "Ancien soldat des UCAS, à bord du Pearl",
+"fiche": [
+"Un garçon d’à peine plus de vingt ans à qui Aris Thorne a pris sa peur, dans le wagon 4. Il fait la vaisselle, il porte les caisses, il ne sursaute pas.",
+"Il a une fille et un dessin plié dans la poche. Jo lui réapprend à reculer devant une casserole d’huile. (Si Whitlock est mort, c’est Ruiz.)"
+],
+"legende": "Whitlock. Il se souvient comment c’était, d’avoir peur."
+},
+"feld": {
+"image": "",
+"nom": "Anton Feld",
+"meta": "Humain · EVO",
+"role": "Cadre, 58e étage de l’arcologie",
+"fiche": [
+"Il est descendu sept nuits de suite, pieds nus, devant la porte de la sépulture. Malik l’a ramené sept fois. La septième, il a eu froid.",
+"Il a acheté trois paires de chaussures et dort attaché. Il connaît les couloirs, les horaires et les voisins qui sourient trop."
+],
+"legende": "Anton Feld, 58e étage. Il s’était trompé d’ascenseur."
+},
+"ao": {
+"image": "",
+"nom": "A. O.",
+"meta": "Humain",
+"role": "Technicien, niveau S4",
+"fiche": [
+"Une signature au bas des feuilles d’entretien, et un petit avion dans la marge. On ne l’a jamais vu.",
+"Il répond par le même canal que les demandes d’intervention, au crayon, très vite. Il ne savait pas qu’on pouvait sortir."
+],
+"legende": "A. O. Personne ne l’a jamais vu."
+},
 "tala": {
 "image": "./img/media/tala.webp",
 "nom": "Tala Tallbear",
@@ -2015,7 +2570,7 @@ window.EVE_INTER={
  I.pourJoueur=(L,tick)=>L.filter(p=>tick||!SITICK.test(p)).map(p=>p.replace(SITICK,'')).map(p=>p.charAt(0).toUpperCase()+p.slice(1));
  // ce que le joueur lit sur sa fiche : ni les notes du meneur ni la synchronisation
  const visible=e=>e.t!=='sync'&&(e.t!=='note'||e.pj);
- I.PHASE={i1:'ch1',i2:'ch2',i3:'ch3',i4:'ch4'};
+ I.PHASE={i1:'ch1',i2:'ch2',i3:'ch3',i4:'ch4',i5:'ch5'};
  I.deLaPhase=ch=>(I.intermedes.find(x=>I.PHASE[x.id]===ch)||I.intermedes[0]).id;
  const nomDe=id=>(I.nouveaux[id]||{}).nom||NOMS[id]||id;
  const cle=(i,pj)=>'eve-inter-'+i+'-'+pj;
