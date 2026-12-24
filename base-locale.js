@@ -51,6 +51,7 @@
       'equipe-1216b':()=>{['ines','sasha','kofi','malik'].forEach(i=>{const a=D['equipe/'+i],b=B['equipe/'+i];if(a&&b){a.image=b.image;a.atout=b.atout;}});},
       'sasha-1216c':()=>{const a=D['equipe/sasha'],b=B['equipe/sasha'];if(a&&b)a.image=b.image;},
       'livre2-1224':()=>{if(D['mj/ch2']&&B['mj/ch2'])D['mj/ch2'].pdf=B['mj/ch2'].pdf;},
+      'phase-4':()=>{const L=(D['mj/lieux']||{}).items,I=(D['mj/images']||{}).items,BI=(B['mj/images']||{}).items;if(L&&L.pearl)L.pearl.chs=['ch1','ch2','ch3','ch4'];if(L&&L['domaine-tanaka'])L['domaine-tanaka'].chs=['ch2','ch4'];const k='lieux/arcologie-jour';if(I&&BI&&I[k]&&BI[k])I[k].legende=BI[k].legende;if(D['mj/ch3']&&B['mj/ch3'])D['mj/ch3'].pdf=B['mj/ch3'].pdf;},
       'livre3-1224':()=>{if(D['mj/ch3']&&B['mj/ch3'])D['mj/ch3'].pdf=B['mj/ch3'].pdf;}};
     const fait=D['mj/_maj']=D['mj/_maj']||{items:{}};
     Object.keys(MAJ).forEach(k=>{if(!fait.items[k]){MAJ[k]();fait.items[k]=1;n++;}});
