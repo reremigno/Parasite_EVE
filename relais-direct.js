@@ -117,10 +117,11 @@
   function telephone(f) {
     const c = clesDuTelephone(); if (!c) return null;
     const rendre = (s, m) => s === '-etat' ? f.table && f.table(m.o, m.n) : f.dossier && f.dossier(m.o, c.id, m.n);
-    ['-etat', '-dossier'].forEach(s => { const m = lire(nom(s)); if (m) rendre(s, m); });
+    const vu = {};   // dernière version affichée par CETTE page : plusieurs onglets du téléphone partagent la même mémoire
+    ['-etat', '-dossier'].forEach(s => { const m = lire(nom(s)); if (m) { vu[s] = m.n; rendre(s, m); } });
     suivre([c.t, c.a].filter(Boolean), (k, m) => {
-      if (!m || !m.n) return; const s = k === c.t ? '-etat' : '-dossier', av = lire(nom(s)); if (av && av.n >= m.n) return; // copie d'un autre relais, ou plus ancienne
-      poser(nom(s), m); rendre(s, m);
+      if (!m || !m.n) return; const s = k === c.t ? '-etat' : '-dossier', av = lire(nom(s)); if (vu[s] >= m.n) return; // copie d'un autre relais, ou plus ancienne
+      vu[s] = m.n; if (!av || av.n < m.n) poser(nom(s), m); rendre(s, m);
     }, f.liaison || (() => {}));
     return c;
   }
