@@ -2057,10 +2057,10 @@ window.EVE_INTER={
 "titre": "Quatre noms",
 "recit": [
 "Le reçu ne mène à rien, et c’est ce qu’il dit de plus intéressant. La feuille aux deux heures, vous l’avez comprise en une minute. Restent les quatre noms.",
-"*Adaeze Obi. Tomas Lindqvist. Hyun-Ji Bae. Karl Brandt.* Une écriture d’ork, appliquée, les majuscules tracées deux fois. L’équipe Delta. Vous êtes entrés dans la même tour, la même nuit, pour les en sortir, et vous n’aviez jamais su comment ils s’appelaient.",
+"*Adaeze Nwosu. Nils Lindqvist. Hyun-Ji Bae. Karl Brandt.* Une écriture d’ork, appliquée, les majuscules tracées deux fois. L’équipe Delta. Vous êtes entrés dans la même tour, la même nuit, pour les en sortir, et vous n’aviez jamais su comment ils s’appelaient.",
 "Il vous faut cinq semaines. Vous retrouvez leurs certificats de décès. Superbes. Votre marge de deux millimètres, une fois de plus. Vous retrouvez leurs contrats, leurs photos d’embauche. Et, au fond d’une archive de Mitsuhama que quelqu’un a eu l’amabilité de mal ranger, quatre questionnaires de quarante questions.",
 "Vous les posez en éventail sur la tablette. Vous allez tout de suite à la 31.",
-"*Je cherche ses parents*, a coché Obi. *Je cherche ses parents*, a coché Lindqvist. Bae aussi. Brandt aussi.",
+"*Je cherche ses parents*, a coché Nwosu. *Je cherche ses parents*, a coché Lindqvist. Bae aussi. Brandt aussi.",
 "C’est une bonne réponse. C’est même la bonne réponse. Celle de quelqu’un sur qui l’on peut compter, et à qui l’on n’a pas besoin de manquer.",
 "Givre s’est couché sur les quatre feuilles. Il ne laisse pas de givre. Il essaie de les tenir au chaud."
 ],
@@ -2394,7 +2394,7 @@ window.EVE_INTER={
 "recit": [
 "L’initiale est gravée au dos de la plaque, avec un clou, par quelqu’un qui tirait la langue. Un *A*. La barre du milieu dépasse des deux côtés.",
 "*Si la plaque est restée sur la porte, c’est Rok qui l’a dévissée. Elle l’a envoyée dans une boîte à chaussures.*",
-"Aliocha. Baba Vera a fini par dire le prénom, en regardant ailleurs. Votre frère. Il avait sept ans en 2057, une maladie du sang, et un monsieur très bien avait promis que chez eux, on savait. Vous aviez deux ans. Vous n’avez gardé de lui aucune image.",
+"Aliocha. Baba Vera a fini par dire le prénom, en regardant ailleurs. Votre frère. Il avait sept ans en 2057, une maladie du sang, et un monsieur très bien avait promis que chez eux, on savait. Vous aviez trois ans. Vous n’avez gardé de lui aucune image.",
 "Vous ne cherchez pas un enfant. Vous cherchez un mort, et les morts ont des papiers. Kofi vous ouvre les archives techniques de l’arcologie, celles que personne ne protège parce que personne ne les lit. Tuyauterie, niveaux S. Une feuille d’entretien par an, contresignée par l’ouvrier.",
 "2057. *G. Orlov*. Votre père, son écriture penchée. 2058, 2059. Il a tenu onze ans. En 2068, peu avant qu’EVO vienne vous chercher à votre tour, la signature change.",
 "*A. O.*",
