@@ -595,14 +595,14 @@ details>div p{margin:0 0 8px}
  </div>
 </div>
 
-<div class="verpied hidden" id="verpied" aria-hidden="true">Console v078 · édition autonome · 24 déc. 2026</div>
+<div class="verpied hidden" id="verpied" aria-hidden="true">Console v079 · édition autonome · 24 déc. 2026</div>
 <dialog id="fen" aria-labelledby="fentitre"><header><span id="fenkick">EVE · CONNEXION</span><button class="xclose" id="fenfermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="fencorps"></div></dialog>
 <dialog id="evebox" aria-labelledby="evetitre"><header><span>TRANSMISSION · EVE → M. JOHNSON</span><button class="xclose" id="evefermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="evecorps"></div></dialog>
 <script src="./data/donnees.js?v=078"></script>
 <script src="./relais-direct.js"></script>
 <script src="./base-locale.js?v=078"></script>
 <script src="./lib/qrcode.min.js"></script>
-<script src="./intermedes.js?v=074"></script>
+<script src="./intermedes.js?v=079"></script>
 <script src="./etapes.js?v=074"></script>
 <script>
 if(/^#fiche-[a-z0-9_]+(\.[0-9a-f]+)?$/.test(location.hash)||/^#maj-[a-z]*$/.test(location.hash))location.replace('./fiche.html'+location.hash);
@@ -756,7 +756,7 @@ function alerte(m){const c=$('centre');c.insertAdjacentHTML('afterbegin',`<div c
 const PHASES=[['ch1','I','Les Fantômes de Tacoma'],['ch2','II','Les Amants des Docklands'],['ch3','III','L’Artefact de Glow City']];
 const NAV=[['chang','Supervision','réglages et sauvegarde'],['runs','Opération en cours','phase'],['prediction','Prédictions','phases, manuel, fiche'],['carnet','Datalog','ce qu’ont vu les Agents'],['equipe','Équipe','les six Agents'],['sprawl','Sprawl','carte, lieux, planques'],['visages','Contacts','alliés, cibles, PNJ'],['puissances','Factions','corpos, syndicats, gangs']];
 function nav(){$('nav').innerHTML=NAV.map(n=>{const on=n[0]===onglet||(n[0]==='runs'&&onglet==='entre');return `<button class="btn ${on?'on':''}" data-nav="${n[0]}" aria-current="${on}">${n[1]}<small>${n[0]==='runs'?'Phase '+(PHASES.find(x=>x[0]===CH)||PHASES[0])[1]:n[2]}</small></button>`;}).join('')+`<div class="mini"><div class="rt">À L’ÉCRAN DES AGENTS</div><div id="ecranmini"></div><button class="btn btnlib" id="liberermini" style="width:100%;margin-top:6px" hidden>✕ Libérer l’écran<small>retirer ce qui est montré</small></button></div>`;}
-document.addEventListener('click',e=>{const g=e.target.closest('[data-allerA]');if(!g)return;onglet=g.dataset.allera||g.getAttribute('data-allerA');choix=null;vueEve();const c=$('centre');if(c)c.scrollTop=0;window.scrollTo(0,0);});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-allerA]');if(!g)return;onglet=g.dataset.allera||g.getAttribute('data-allerA');if(onglet==='entre')INTERSEL=null;choix=null;vueEve();const c=$('centre');if(c)c.scrollTop=0;window.scrollTo(0,0);});
 $('nav').addEventListener('click',e=>{if(e.target.closest('#liberermini')){choix=null;refermer();return;}const b=e.target.closest('[data-nav]');if(!b)return;onglet=b.dataset.nav;choix=null;vueEve();$('centre').scrollTop=0;window.scrollTo(0,0);});
 
 function vueEve(){const nyF=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.nyv:null,nyV=nyF?document.activeElement.value:null;try{vueEve0();}finally{if(nyF){const f=document.querySelector(`[data-nyv="${CSS.escape(nyF)}"]`);if(f){f.value=nyV;f.focus();try{f.setSelectionRange(nyV.length,nyV.length);}catch(e){}}}}}
@@ -1193,7 +1193,7 @@ function etapesParcours(){
    s.transmissions.forEach((tr,i)=>L.push({id:id+':tr'+i,sn,sess,titre:nom+' · '+tr.titre.replace(/^[\/\s]+/,'').replace(/\s+/g,' ').replace(/^TRANSMISSION\s*•\s*/,'Transmission '),faire:['La transmission défile chez les Agents : laissez les joueurs la lire.','Elle s’adresse aux joueurs, pas aux personnages : ne la commentez pas.'],scene:id,url:tr.url,
     proj:()=>({ref:`transmission:${id}-${i}`,type:'transmission',titre:tr.titre.replace(/^[\/\s]+/,'').replace(/\s+/g,' ').replace(/^TRANSMISSION\s*•\s*/,'Transmission '),sous:'Transmission interceptée',lignes:tr.lignes})}));});
   const der=si===C.sessions.length-1;
-  L.push({id:'fin'+sn,sn,sess,titre:der?'Fin de la phase '+C.numero:'Fin de la session '+sn,actions:der?[C.id==='ch1'?['entre','Ouvrir l’intermède','ses histoires et les choix des Agents']:['interlivre','Lire l’intermède','dans le livre de la phase '+C.numero]]:undefined,faire:der?finFaire(C):['L’écran de fin est projeté. Lancez « Obey » (lien ci-dessous) pour le générique.','Rien à noter : la console a gardé les jauges, les nuyens et le matériel.'],mus:'ob',proj:()=>itemPas('fin'+sn)});});
+  L.push({id:'fin'+sn,sn,sess,titre:der?'Fin de la phase '+C.numero:'Fin de la session '+sn,actions:der?[['entre','Ouvrir l’intermède','ses histoires et les choix des Agents'],...(C.id==='ch1'?[]:[['interlivre','Lire l’intermède','dans le livre de la phase '+C.numero]])]:undefined,faire:der?finFaire(C):['L’écran de fin est projeté. Lancez « Obey » (lien ci-dessous) pour le générique.','Rien à noter : la console a gardé les jauges, les nuyens et le matériel.'],mus:'ob',proj:()=>itemPas('fin'+sn)});});
  if(C.id==='ch3'){const mir=PIL.res.s6==='x',ot=mir?['s6:1','s9','epilogue:tr0']:['s9:1','epilogue:tr1'],E=id=>L.find(e=>e.id===id)||{};
   if(mir){E('s6').eve=E('s6:1').eve;E('s6').secrets=E('s6:1').secrets;}else{E('s9').eve=E('s9:1').eve;}
   return L.filter(e=>!ot.includes(e.id));}
@@ -1296,7 +1296,7 @@ async function actionPas(k){
  if(k==='connex'){$('bconnex').click();return;}
  if(k==='qrtel'){$('bqr').click();return;}
  if(k==='interlivre'){const L=livreDe(M.chapitre.pdf);if(L)ouvrirLivre(L,{ch2:61,ch3:48}[CH]||1);return;}
- if(k==='entre'){onglet='entre';choix=null;vueEve();window.scrollTo(0,0);return;}
+ if(k==='entre'){INTERSEL=EVE_INTER.deLaPhase(CH);onglet='entre';choix=null;vueEve();window.scrollTo(0,0);return;}
  const p=itemPas(k);if(p){if(etat.montre&&etat.montre.ref===p.ref){await refermer();}else await montrer(p);return;}
  let it=items.get(k);
  if(!it&&k.startsWith('image:'))it=itemImage(k.slice(6));
@@ -1316,7 +1316,7 @@ function rendrePas(it){return `<div class="panneau lecture fiche accueil"><div c
 function ongletRuns(){
  const C=M.chapitre;
  const nomSc=id=>id==='ouverture'?'Ouverture':id==='prologue'?'Prologue':id==='epilogue'?'Épilogue':'Scène '+M.scenes[id].num;
- let h=`<div class="theme-sw phasesw" role="group" aria-label="Phase en cours, pour toute la table"><span class="lbl">Phase de la table</span>${PHASES.map(([c,n,tt])=>`<button class="btn${CH===c?' on':''}" data-chap="${c}" aria-pressed="${CH===c}">Phase ${n}<small>${tt}</small></button>`).join('')}</div>${window.EVE_INTER&&EVE_INTER.intermedes&&EVE_INTER.intermedes.length?`<button class="btn interacces" data-allerA="entre">Intermède 1 · « Entre deux runs »<small>${etat.intermede?'ouvert aux Agents · appliquer leurs choix':CH==='ch1'?'à jouer à la fin de la phase I, avant la phase II':'joué entre la phase I et la phase II'}</small></button>`:''}<div class="kick">PHASE ${t(C.numero)}</div><h1 class="ongt"><span class="surligne">${t(C.titre)}</span></h1>${eveBtn('runs')}
+ let h=`<div class="theme-sw phasesw" role="group" aria-label="Phase en cours, pour toute la table"><span class="lbl">Phase de la table</span>${PHASES.map(([c,n,tt])=>`<button class="btn${CH===c?' on':''}" data-chap="${c}" aria-pressed="${CH===c}">Phase ${n}<small>${tt}</small></button>`).join('')}</div>${window.EVE_INTER&&EVE_INTER.intermedes&&EVE_INTER.intermedes.length?`<button class="btn interacces" data-allerA="entre">Intermèdes · « Entre deux runs »<small>${etat.intermede?'intermède '+etat.intermede.slice(1)+' ouvert aux Agents · appliquer leurs choix':'l’intermède '+EVE_INTER.deLaPhase(CH).slice(1)+' se joue à la fin de cette phase'}</small></button>`:''}<div class="kick">PHASE ${t(C.numero)}</div><h1 class="ongt"><span class="surligne">${t(C.titre)}</span></h1>${(chargerEntre(),notesInter(C.numero))}${eveBtn('runs')}
  `;
  if(niveau!=='expert'){h+=parcoursHTML();if(pilVoir)h+=`<div class="pilvoir">`+(sceneCourante==='ouverture'?vueOuverture():vueScene(M.scenes[sceneCourante]))+`</div>`;return h;}
  h+=`<details><summary>Résumé et livre du MJ</summary><div>${paras(C.synopsis)}<p>${C.pdf?`<a href="${esc(C.pdf)}" target="_blank" rel="noopener">Lire la phase complète ›</a>`:'PDF de la phase&nbsp;: bientôt disponible.'}</p></div></details><details class="matdet"><summary>Matériel des Agents · fiches des joueurs</summary><div>${materielHTML()}</div></details>`;
@@ -1766,34 +1766,58 @@ function bip(){if(!sonOn())return;try{AC=AC||new (window.AudioContext||window.we
  o.connect(g).connect(AC.destination);n.connect(fl).connect(gn).connect(AC.destination);o.start(t0);o.stop(t0+.18);n.start(t0+.02);}catch(e){}}
 
 // ---------- entre deux runs : intermèdes en « livre dont vous êtes le héros » ----------
-function interNom(id){const v=M.visages[id];return v?(v.nom||id).replace(/\s*\(.*\)$/,''):(window.EVE_INTER?EVE_INTER.nomDe(id):id);}
+function interNom(id,f){if(f){const p=M.puissances[id];return p?(p.nom||id).replace(/\s*\(.*\)$/,''):EVE_INTER.nomDe(id);}const v=M.visages[id];return v?(v.nom||id).replace(/\s*\(.*\)$/,''):(window.EVE_INTER?EVE_INTER.nomDe(id):id);}
+let INTERSEL=null;
+function chargerEntre(){if(M.entre===undefined){M.entre=null;db.doc('mj/entre').get().then(d=>{M.entre=d.exists?JSON.parse(JSON.stringify(d.data())):{};vueEve();}).catch(()=>{M.entre={};vueEve();});}}
+// notes laissées par les choix déjà appliqués ; ph : seulement celles qui visent cette phase
+function notesInter(ph){const I=window.EVE_INTER;if(!I||!M.entre)return '';const L=[];
+ I.intermedes.forEach((X,n)=>Object.entries(M.entre[X.id]||{}).forEach(([pj,c])=>{const S=X.saynetes[pj],C=S&&S.choix.find(x=>x.c===c);if(C)C.effets.forEach(e=>{if(e.t==='note'&&(!ph||e.ph===ph))L.push(`<li>${ph?'':`<b>${e.ph?'Phase '+t(e.ph):'À retenir'}</b> · `}${t(e.txt)} <small>(intermède ${n+1}, choix ${t(c)})</small></li>`);});}));
+ return L.length?`<div class="blk" style="margin:0 0 14px"><h3>${ph?'Suites des intermèdes dans cette phase':'Notes laissées par les choix'}</h3><ul style="margin:0;padding-left:18px">${L.join('')}</ul></div>`:'';}
 function ongletEntre(){const I=window.EVE_INTER;if(!I)return '<p class="aide">Textes des intermèdes introuvables.</p>';
- if(M.entre===undefined){M.entre=null;db.doc('mj/entre').get().then(d=>{M.entre=d.exists?JSON.parse(JSON.stringify(d.data())):{};vueEve();}).catch(()=>{M.entre={};vueEve();});}
+ chargerEntre();
  if(!M.entre)return '<p class="aide">Chargement…</p>';
- const X=I.intermedes[0],ouvert=etat.intermede===X.id,J=(etat.joues||[]),fait=M.entre[X.id]||{};
- let h=`<button class="btn" data-allerA="runs" style="margin-bottom:12px">← Opération en cours<small>revenir à la phase</small></button><div class="kick">ENTRE DEUX PHASES</div><h1 class="ongt"><span class="surligne">Intermèdes</span></h1><div class="kk" style="font:600 12px ui-monospace,monospace;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;margin-bottom:12px">${t(X.sous)}</div>
+ if(!INTERSEL)INTERSEL=etat.intermede||I.deLaPhase(CH);
+ const X=I.intermedes.find(x=>x.id===INTERSEL)||I.intermedes[0],tp=p=>t(p).replace(/\*([^*]+)\*/g,'<em>$1</em>'),ouvert=etat.intermede===X.id,J=(etat.joues||[]),fait=M.entre[X.id]||{};
+ let h=`<button class="btn" data-allerA="runs" style="margin-bottom:12px">← Opération en cours<small>revenir à la phase</small></button><div class="kick">ENTRE DEUX PHASES</div><h1 class="ongt"><span class="surligne">Intermèdes</span></h1><div class="theme-sw phasesw" role="group" aria-label="Choisir l’intermède"><span class="lbl">Intermède</span>${I.intermedes.map((x,k)=>`<button class="btn${x===X?' on':''}" data-intersel="${x.id}" aria-pressed="${x===X}">${k+1}${etat.intermede===x.id?' · ouvert':''}<small>${t(x.sous.split(' · ')[1])}</small></button>`).join('')}</div><div class="kk" style="font:600 12px ui-monospace,monospace;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;margin-bottom:12px">${t(X.sous)}</div>
  <p class="aide" style="max-width:820px">Entre deux phases, chaque Agent joué vit un ou deux mois dans les Ombres. Sur sa fiche, onglet « Intermède », il lit son histoire et fait un choix, seul et en secret. Il vous annonce ensuite sa lettre : cliquez sur « Appliquer » pour mettre à jour ses nuyens, ses contacts et les jauges. Pas de jet de dés.</p>
- <div class="ligne" style="margin:10px 0 18px"><button class="btn${ouvert?' on':''}" data-interouvre="${ouvert?'':X.id}">${ouvert?'Fermer l’intermède':'Ouvrir l’intermède aux Agents'}<small>${ouvert?'les fiches n’affichent plus l’histoire':'l’histoire apparaît sur chaque fiche'}</small></button></div>
- <p class="lirebox" style="padding:10px 14px;font-style:italic">${t(X.intro)}</p>${edBtn('inter','modifier le titre et l’introduction')}<div class="entre">`;
+ <div class="ligne" style="margin:10px 0 18px"><button class="btn${ouvert?' on':''}" data-interouvre="${ouvert?'':X.id}">${ouvert?'Fermer l’intermède':'Ouvrir l’intermède aux Agents'}<small>${ouvert?'les fiches n’affichent plus l’histoire':'l’histoire apparaît sur chaque fiche'}</small></button>${X.id==='i3'?`<button class="btn${etat.tick?' on':''}" data-intertick="${etat.tick?'':'1'}" aria-pressed="${!!etat.tick}">Tick a survécu : ${etat.tick?'oui':'non'}<small>change une phrase du récit de Mei</small></button>`:''}</div>${notesInter()}
+ <p class="lirebox" style="padding:10px 14px;font-style:italic">${t(X.intro)}</p>${edBtn('inter:'+X.id+'/','modifier le titre et l’introduction')}<div class="entre">`;
  const ags=(equipe.length?equipe:Object.keys(X.saynetes).map(id=>({id,nom:id})));
  ags.forEach(a=>{const S=X.saynetes[a.id];if(!S)return;const actif=!J.length||J.includes(a.id),app=fait[a.id];
-  h+=`<div class="ag${actif?'':' off'}"><div class="kk">${t(prenom(a))}${actif?'':' · non joué'}</div><h3>${t(S.titre)}</h3>${edBtn('inter:'+a.id,'modifier le récit et les choix')}
-  <details><summary>Lire le récit</summary>${S.recit.map(p=>`<p>${t(p)}</p>`).join('')}</details><div class="chx">`+
-  S.choix.map(c=>{const on=app===c.c;return `<div class="cx${on?' on':''}"><b class="l">${t(c.c)}</b><div><div>${t(c.label)}</div><div class="ef">${c.effets.map(e=>t(I.effetTexte(e,interNom))).join(' · ')}</div><details><summary>Suite</summary>${c.suite.map(p=>`<p>${t(p)}</p>`).join('')}</details></div>
+  h+=`<div class="ag${actif?'':' off'}"><div class="kk">${t(prenom(a))}${actif?'':' · non joué'}</div><h3>${t(S.titre)}</h3>${edBtn('inter:'+X.id+'/'+a.id,'modifier le récit et les choix')}
+  <details><summary>Lire le récit</summary>${S.recit.map(p=>`<p>${tp(p)}</p>`).join('')}</details><div class="chx">`+
+  S.choix.map(c=>{const on=app===c.c;return `<div class="cx${on?' on':''}"><b class="l">${t(c.c)}</b><div><div>${t(c.label)}</div><div class="ef">${c.effets.map(e=>t(I.effetTexte(e,interNom))).join(' · ')}</div><details><summary>Suite</summary>${c.suite.map(p=>`<p>${tp(p)}</p>`).join('')}</details></div>
    <div>${on?`<button class="btn" data-interannule="${X.id}:${a.id}">✓ Appliqué<small>annuler</small></button>`:app?'':`<button class="btn" data-interapp="${X.id}:${a.id}:${c.c}" ${actif?'':'disabled'}>Appliquer<small>choix ${t(c.c)}</small></button>`}</div></div>`;}).join('')+`</div></div>`;});
  return h+'</div>';}
-async function interEffets(iid,pj,c,sens){const I=window.EVE_INTER,X=I.intermedes.find(x=>x.id===iid),C=X.saynetes[pj].choix.find(x=>x.c===c);const vis=new Set();
- for(const e of C.effets){
-  if(e.t==='ny'){const m=equipeMJ[pj]=equipeMJ[pj]||{};m.nuyens=Math.max(0,(m.nuyens??500)+sens*e.v);}
-  else if(e.t==='rel'){const v=M.visages[e.id];if(v){v.relation=Math.max(-2,Math.min(2,(v.relation||0)+sens*e.d));vis.add(e.id);}}
+async function interEffets(iid,pj,c,sens){const I=window.EVE_INTER,X=I.intermedes.find(x=>x.id===iid),C=X.saynetes[pj].choix.find(x=>x.c===c);const vis=new Set(),fac=new Set();
+ // journal : ce qui a réellement changé, pour annuler exactement
+ M.entre._journal=M.entre._journal||{};const cj=iid+':'+pj,J=[],ancien=M.entre._journal[cj];
+ const borne=v=>Math.max(-2,Math.min(2,v)),rel=(o,d)=>{const a=o.relation||0;o.relation=borne(a+d);return o.relation-a;};
+ if(sens<0&&ancien){for(const [k,id,d] of ancien){
+   if(k==='ny'){const m=equipeMJ[pj]=equipeMJ[pj]||{};m.nuyens=Math.max(0,(m.nuyens??500)-d);}
+   else if(k==='rel'&&M.visages[id]){rel(M.visages[id],-d);vis.add(id);}
+   else if(k==='fac'&&M.puissances[id]){rel(M.puissances[id],-d);fac.add(id);}
+   else if(k==='gagne'&&M.visages[id]){M.visages[id].absent=true;vis.add(id);}
+   else if(k==='sync')await majSync(-d);}
+  delete M.entre._journal[cj];}
+ else{for(const e of C.effets){
+  if(e.t==='ny'){const m=equipeMJ[pj]=equipeMJ[pj]||{},a=m.nuyens??500;m.nuyens=Math.max(0,a+sens*e.v);J.push(['ny','',m.nuyens-a]);}
+  else if(e.t==='rel'){const v=M.visages[e.id];if(v){J.push(['rel',e.id,rel(v,sens*e.d)]);vis.add(e.id);}}
+  else if(e.t==='fac'){const p=M.puissances[e.id];if(p){J.push(['fac',e.id,rel(p,sens*e.d)]);fac.add(e.id);}}
+  else if(e.t==='sync'){const a=etat.synchro|0,b=Math.max(0,Math.min(100,a+sens*e.v));if(b!==a){await majSync(b-a);J.push(['sync','',b-a]);}}
   else if(e.t==='contact'){const gagne=(e.op==='+')===(sens>0);let v=M.visages[e.id];
-   if(gagne){if(!v){const n=I.nouveaux[e.id]||{nom:e.id};v=M.visages[e.id]={image:n.image||'',nom:n.nom,meta:n.meta||'',role:n.role||'',fiche:n.fiche||[],legende:n.legende||'',relation:0,scene:'',origine:iid};}if(!v.image&&(I.nouveaux[e.id]||{}).image)v.image=I.nouveaux[e.id].image;delete v.absent;}
+   if(gagne){if(v&&!v.absent&&e.ou){J.push(['rel',e.id,rel(v,1)]);vis.add(e.id);continue;}
+    if(!v||v.absent)J.push(['gagne',e.id,1]);
+    if(!v){const n=I.nouveaux[e.id]||{nom:e.id};v=M.visages[e.id]={image:n.image||'',nom:n.nom,meta:n.meta||'',role:n.role||'',fiche:n.fiche||[],legende:n.legende||'',relation:0,scene:'',origine:iid};}if(!v.image&&(I.nouveaux[e.id]||{}).image)v.image=I.nouveaux[e.id].image;v.absent=false;}
    else if(v){if(v.origine===iid&&e.op==='+')v.absent=true;else v.absent=e.op==='-';}
    vis.add(e.id);}}
- await sauverNuyens();for(const id of vis)await sauverUn('mj/visages',M.visages,id);}
+  if(sens>0)M.entre._journal[cj]=J;}
+ await sauverNuyens();for(const id of vis)await sauverUn('mj/visages',M.visages,id);for(const id of fac)await sauverUn('mj/puissances',M.puissances,id);}
 document.addEventListener('click',async e=>{
+ const sl=e.target.closest('[data-intersel]');if(sl){INTERSEL=sl.dataset.intersel;vueEve();return;}
+ const tk=e.target.closest('[data-intertick]');if(tk){try{await db.doc('public/etat').update({tick:!!tk.dataset.intertick});}catch(err){alerte('Écriture refusée ('+(err.code||err)+')');}return;}
  const o=e.target.closest('[data-interouvre]');
- if(o){try{await db.doc('public/etat').update({intermede:o.dataset.interouvre||null});}catch(err){alerte('Écriture refusée ('+(err.code||err)+')');}return;}
+ if(o){try{await db.doc('public/etat').update({intermede:o.dataset.interouvre||null,...(o.dataset.interouvre==='i3'&&CH==='ch3'&&etat.tick===undefined?{tick:PIL.res.s6==='x'}:{})});}catch(err){alerte('Écriture refusée ('+(err.code||err)+')');}return;}
  const a=e.target.closest('[data-interapp]');
  if(a){const [iid,pj,c]=a.dataset.interapp.split(':');a.disabled=true;try{await interEffets(iid,pj,c,1);M.entre[iid]=Object.assign(M.entre[iid]||{},{[pj]:c});await db.doc('mj/entre').set(M.entre);}catch(err){alerte('Application impossible ('+(err.code||err.message||err)+')');}vueEve();return;}
  const u=e.target.closest('[data-interannule]');
@@ -1838,8 +1862,8 @@ async function ouvrirEdit(cle){if(!M||niveau!=='expert')return;const [k,id]=cle.
  else if(k==='agent'){const a=equipe.find(x=>x.id===id);if(!a)return;titre=a.nom;C.push({doc:'equipe/'+id,obj:await edGet('equipe/'+id),keys:['nom','sous','tags','hist','voix','cit','chrome','atout']});
   const q=await edGet('mj/equipe');C.push({doc:'mj/equipe',item:id,obj:{secret:((q.items||{})[id]||{}).secret||''},keys:['secret'],label:'Pour le MJ'});}
  else if(k==='eve'){const d=await edGet('mj/eve');const E=(d.items||{})[id]||{};titre='Transmission d’EVE';C.push({doc:'mj/eve',item:id,obj:{murmure:E.murmure||'',conseils:E.conseils||[],approfondir:E.approfondir||[]},keys:['murmure','conseils','approfondir']});}
- else if(k==='inter'){const I=window.EVE_INTER,X=I&&I.intermedes[0];if(!X)return;
-  if(id){const S=X.saynetes[id];titre=S.titre;seeds.push({doc:'public/intermedes',item:X.id,path:['saynetes',id],value:JSON.parse(JSON.stringify(S))});C.push({doc:'public/intermedes',item:X.id,path:['saynetes',id],obj:S,keys:['titre','recit','choix']});}
+ else if(k==='inter'){const I=window.EVE_INTER,[iid,pj]=(id||'').split('/'),X=I&&I.intermedes.find(x=>x.id===iid);if(!X)return;
+  if(pj){const id=pj;const S=X.saynetes[id];titre=S.titre;seeds.push({doc:'public/intermedes',item:X.id,path:['saynetes',id],value:JSON.parse(JSON.stringify(S))});C.push({doc:'public/intermedes',item:X.id,path:['saynetes',id],obj:S,keys:['titre','recit','choix']});}
   else{titre=X.titre;C.push({doc:'public/intermedes',item:X.id,obj:X,keys:['titre','sous','intro']});}}
  else return;
  }catch(e){alerte('Lecture impossible ('+(e.code||e.message||e)+')');return;}
@@ -2144,12 +2168,12 @@ document.addEventListener('change',async e=>{
 function contactsInterHTML(){const I=window.EVE_INTER;if(!I||!I.nouveaux)return '';
  const L=Object.entries(I.nouveaux);if(!L.length)return '';
  const pris=([id])=>M.visages[id]&&!M.visages[id].absent;
- return `<div class="blk"><h3>Contacts de l’intermède 1</h3><p class="aide" style="margin:0 0 8px">Quand un choix de l’intermède (fin de la phase I) fait gagner un contact, ajoutez-le ici : il rejoint la liste avec une jauge à 0.</p><div class="ligne">${L.map(([id,n])=>pris([id])?`<button class="btn on" data-rmcontact="${esc(id)}">✓ ${t(n.nom)}<small>ajouté · retirer</small></button>`:`<button class="btn" data-ajcontact="${esc(id)}">${t(n.nom)}<small>${t(n.role.split(' · ')[0])}</small></button>`).join('')}</div></div>`;}
+ return `<div class="blk"><h3>Contacts des intermèdes</h3><p class="aide" style="margin:0 0 8px">Le bouton « Appliquer » d’un intermède ajoute ces contacts tout seul. Vous pouvez aussi les ajouter ou les retirer ici ; ils arrivent avec une jauge à 0.</p><div class="ligne">${L.map(([id,n])=>pris([id])?`<button class="btn on" data-rmcontact="${esc(id)}">✓ ${t(n.nom)}<small>ajouté · retirer</small></button>`:`<button class="btn" data-ajcontact="${esc(id)}">${t(n.nom)}<small>${t(n.role.split(' · ')[0])}</small></button>`).join('')}</div></div>`;}
 document.addEventListener('click',async e=>{
  const a=e.target.closest('[data-ajcontact],[data-rmcontact]');if(!a)return;const I=window.EVE_INTER;if(!I)return;
  if(a.dataset.ajcontact){const id=a.dataset.ajcontact,n=I.nouveaux[id];let v=M.visages[id];
   if(!v)v=M.visages[id]={image:n.image||'',nom:n.nom,meta:n.meta||'',role:n.role||'',fiche:n.fiche||[],legende:n.legende||'',relation:0,scene:'',origine:'i1'};
-  delete v.absent;vueEve();await sauverUn('mj/visages',M.visages,id);return;}
+  v.absent=false;vueEve();await sauverUn('mj/visages',M.visages,id);return;}
  if(!confirmerX(a))return;const id=a.dataset.rmcontact;if(M.visages[id]){M.visages[id].absent=true;vueEve();await sauverUn('mj/visages',M.visages,id);}
 });
 
