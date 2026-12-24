@@ -49,7 +49,8 @@
         if(D['mj/ch1']&&B['mj/ch1'])D['mj/ch1'].pdf=B['mj/ch1'].pdf;},
       'ines-givre-1216':()=>{if(D['equipe/ines']&&B['equipe/ines'])D['equipe/ines'].image=B['equipe/ines'].image;},
       'equipe-1216b':()=>{['ines','sasha','kofi','malik'].forEach(i=>{const a=D['equipe/'+i],b=B['equipe/'+i];if(a&&b){a.image=b.image;a.atout=b.atout;}});},
-      'sasha-1216c':()=>{const a=D['equipe/sasha'],b=B['equipe/sasha'];if(a&&b)a.image=b.image;}};
+      'sasha-1216c':()=>{const a=D['equipe/sasha'],b=B['equipe/sasha'];if(a&&b)a.image=b.image;},
+      'livre2-1224':()=>{if(D['mj/ch2']&&B['mj/ch2'])D['mj/ch2'].pdf=B['mj/ch2'].pdf;}};
     const fait=D['mj/_maj']=D['mj/_maj']||{items:{}};
     Object.keys(MAJ).forEach(k=>{if(!fait.items[k]){MAJ[k]();fait.items[k]=1;n++;}});
     if(n)ecrire();}}})();
