@@ -34,6 +34,7 @@
         const e=D['public/etat'];if(e&&e.chapitre==='ch2')e.chapitreTitre='Chapitre II · '+B['mj/ch2'].titre;},
       'couverture-ch2b':()=>{const a=(D['mj/images']||{}).items,b=(B['mj/images']||{}).items,k='scenes/ch2-couverture';
         if(a&&b&&a[k]&&b[k]){a[k].url=b[k].url;a[k].legende=b[k].legende;}if(D['mj/ch2']&&B['mj/ch2'])D['mj/ch2'].pdf=B['mj/ch2'].pdf;},
+      'phase-3':()=>{const a=(D['mj/lieux']||{}).items;if(a&&a.pearl)a.pearl.chs=['ch1','ch2','ch3'];},
       'lieux-par-livre':()=>{const a=(D['mj/lieux']||{}).items;if(!a)return;['lovelace','pearl'].forEach(k=>{if(a[k])a[k].chs=['ch1','ch2'];});['arcologie-evo','mont-rainier'].forEach(k=>{if(a[k])a[k].ch='tous';});},
       'images-1216':()=>{const L=(D['mj/lieux']||{}).items,BL=(B['mj/lieux']||{}).items,I=(D['mj/images']||{}).items,BI=(B['mj/images']||{}).items,V=(D['mj/visages']||{}).items,BV=(B['mj/visages']||{}).items;
         if(L&&BL)['soy-joy','clinique'].forEach(k=>{if(L[k]&&BL[k])L[k].image=BL[k].image;});
