@@ -1508,19 +1508,19 @@ window.EVE_INTER={
  I.actif=async(cb)=>{const defaut=I.intermedes[0].id;let db=null;
   try{db=window.claude&&window.claude.use?await window.claude.use('db'):null;}catch(e){}
   if(db){try{const q=await db.doc('public/intermedes').get();if(q.exists)I.appliquer(q.data());}catch(e){}}
-  if(db&&window.__LOCAL&&!window.DIRECT_JOUEUR){try{const q=await db.doc('public/etat').get(),e=q.exists?q.data():{};cb(e.intermede||I.deLaPhase(e.chapitre),true,!!e.tick);}catch(e){cb(defaut,true);}return;}
-  if(!db){let e={};try{e=(JSON.parse(localStorage.getItem('parasite-eve-base')||'{}')||{})['public/etat']||{};}catch(x){}cb(e.intermede||I.deLaPhase(e.chapitre),true,!!e.tick);return;}
+  if(db&&window.__LOCAL&&!window.DIRECT_JOUEUR){try{const q=await db.doc('public/etat').get(),e=q.exists?q.data():{};cb(e.intermede||I.deLaPhase(e.chapitre),true,!!e.tick,!!e.intermede);}catch(e){cb(defaut,true);}return;}
+  if(!db){let e={};try{e=(JSON.parse(localStorage.getItem('parasite-eve-base')||'{}')||{})['public/etat']||{};}catch(x){}cb(e.intermede||I.deLaPhase(e.chapitre),true,!!e.tick,!!e.intermede);return;}
   try{
-   db.doc('public/etat').onSnapshot(s=>{const e=s.exists?s.data():{};cb(e.intermede||'',false,!!e.tick);},()=>cb(defaut,true));}catch(e){cb(defaut,true);}};
- I.monter=(el,pj)=>{I.style();el.classList.add('evint');
-  const peindre=(iid,horsLigne,tick)=>{const X=I.intermedes.find(x=>x.id===iid),S=X&&X.saynetes[pj];
+   db.doc('public/etat').onSnapshot(s=>{const e=s.exists?s.data():{};cb(e.intermede||'',false,!!e.tick,!!e.intermede);},()=>cb(defaut,true));}catch(e){cb(defaut,true);}};
+ I.monter=(el,pj,quand)=>{I.style();el.classList.add('evint');
+  const peindre=(iid,horsLigne,tick,ouvert)=>{const X=I.intermedes.find(x=>x.id===iid),S=X&&X.saynetes[pj];if(quand)quand(!!(ouvert&&S));
    if(!X||!S){el.innerHTML=`<h2>Intermède</h2><p class="attente">Aucun intermède en cours. Quand Johnson ouvrira le prochain, votre histoire apparaîtra ici.</p>`;return;}
    const choisi=lire(cle(iid,pj)),C=S.choix.find(c=>c.c===choisi);
    let h=`<div class="k">${esc(X.sous)}</div><h2>${esc(S.titre)}</h2><p class="intro">${esc(X.intro)}</p><div class="recit">${I.pourJoueur(S.recit,tick).map(p=>`<p>${I.html(p)}</p>`).join('')}</div>`;
    if(C){h+=`<div class="suite"><div class="k" style="margin-bottom:6px">Votre choix · ${esc(C.c)}</div>${C.suite.map(p=>`<p>${I.html(p)}</p>`).join('')}<div class="annonce">Annoncez à Johnson : choix ${esc(C.c)}</div><div class="eff">${C.effets.filter(visible).map(e=>esc(I.effetTexte(e,nomDe))).join(' · ')}</div></div>`;}
    else h+=`<div class="ch" role="group" aria-label="Votre choix">${S.choix.map(c=>`<button data-evc="${esc(c.c)}"><b>${esc(c.c)}</b>${esc(c.label)}</button>`).join('')}</div><p class="attente" style="margin-top:10px">Choisissez seul, sans en parler aux autres. Votre choix est définitif.</p>`;
    el.innerHTML=h;
-   el.querySelectorAll('[data-evc]').forEach(b=>b.onclick=()=>{const c=b.dataset.evc;if(!confirm('Choix '+c+' : c’est définitif. Confirmer ?'))return;ecrire(cle(iid,pj),c);peindre(iid,horsLigne,tick);el.scrollIntoView({behavior:'smooth',block:'start'});});};
+   el.querySelectorAll('[data-evc]').forEach(b=>b.onclick=()=>{const c=b.dataset.evc;if(!confirm('Choix '+c+' : c’est définitif. Confirmer ?'))return;ecrire(cle(iid,pj),c);peindre(iid,horsLigne,tick,ouvert);el.scrollIntoView({behavior:'smooth',block:'start'});});};
   I.actif(peindre);};
  I.notes=(el,pj)=>{I.style();el.classList.add('evnotes');const k='eve-notes-'+pj;
   el.innerHTML=`<label for="evnotes-${esc(pj)}">Notes personnelles</label><textarea id="evnotes-${esc(pj)}" placeholder="Ce que vous voulez retenir : noms, dettes, promesses, soupçons… Ces notes restent sur ce téléphone."></textarea>`;

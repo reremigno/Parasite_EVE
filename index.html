@@ -595,15 +595,16 @@ details>div p{margin:0 0 8px}
  </div>
 </div>
 
-<div class="verpied hidden" id="verpied" aria-hidden="true">Console v080 · édition autonome · 24 déc. 2026</div>
+<div class="verpied hidden" id="verpied" aria-hidden="true">Console v081 · édition autonome · 24 déc. 2026</div>
 <dialog id="fen" aria-labelledby="fentitre"><header><span id="fenkick">EVE · CONNEXION</span><button class="xclose" id="fenfermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="fencorps"></div></dialog>
 <dialog id="evebox" aria-labelledby="evetitre"><header><span>TRANSMISSION · EVE → M. JOHNSON</span><button class="xclose" id="evefermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="evecorps"></div></dialog>
 <script src="./data/donnees.js?v=078"></script>
 <script src="./relais-direct.js?v=080"></script>
 <script src="./base-locale.js?v=078"></script>
 <script src="./lib/qrcode.min.js"></script>
-<script src="./intermedes.js?v=079"></script>
+<script src="./intermedes.js?v=081"></script>
 <script src="./etapes.js?v=074"></script>
+<script src="./notes.js?v=081"></script>
 <script>
 if(/^#fiche-[a-z0-9_]+(\.[0-9a-f]+)?$/.test(location.hash)||/^#maj-[a-z]*$/.test(location.hash))location.replace('./fiche.html'+location.hash);
 </script>
@@ -695,7 +696,7 @@ function vueRunners0(){
  R.innerHTML=bandeau+revoir+`${carnet.length?'':`<div class="veille"><div><h2>PARASITE<b>//</b>${etat.synchro>=100?'LILITH':'EVE'}</h2><p class="kick">${t(String(etat.chapitreTitre||'En attente de transmission…').replace(/^Chapitre\b/,'Phase'))}</p></div></div>`}
  <div class="tabs" role="tablist">${TABS.map(x=>`<button class="btn ${x[0]===tab[0]?'on':''}" role="tab" aria-selected="${x[0]===tab[0]}" data-tab="${x[0]}">${x[1]}<small>${x[2]}</small></button>`).join('')}</div>
  ${tab[0]==='lieux'?(()=>{const P=carnet.filter(c=>c.type==='lieu'&&c.x!=null);return carteHTML(P.map(c=>({ref:c.ref,titre:c.titre,x:c.x,y:c.y,lx:c.lx,ly:c.ly})),'assets');})():''}
- <div class="liste">${L.map(c=>`<button class="carte" data-voir="${esc(c.ref)}">${c.image?`<img src="${esc(c.image)}" alt="">`:''}<div><b>${t(c.titre)}</b><span>${t(c.sous||'')}</span></div></button>`).join('')||'<p class="vide">Rien pour l’instant.</p>'}</div>`;
+ <div class="liste">${L.map(c=>`<button class="carte" data-voir="${esc(c.ref)}">${c.image?`<img src="${esc(c.image)}" alt="">`:''}<div><b>${t(c.titre)}</b><span>${t(c.sous||'')}</span></div></button>`).join('')||'<p class="vide">Rien pour l’instant.</p>'}</div><div class="ligne" style="margin-top:20px"><button class="btn" data-note="monde">Le Sixième Monde<small>Seattle en 2080, EVO et vous</small></button></div>`;
 }
 // carte sur téléphone : un premier toucher affiche le nom du lieu, un second (ou le nom) ouvre sa fiche
 $('runners').addEventListener('click',e=>{const pt=e.target.closest('.holo .pt[data-voir]');if(!pt||!matchMedia('(max-width:760px)').matches)return;const h=pt.closest('.holo'),lab=h.querySelector(`.lab[data-lref="${CSS.escape(pt.dataset.voir)}"]`);if(!lab||lab.classList.contains('on'))return;h.querySelectorAll('.lab.on,.pt.on').forEach(x=>x.classList.remove('on'));lab.classList.add('on');pt.classList.add('on');e.stopImmediatePropagation();},true);
@@ -967,7 +968,7 @@ $('bconnex').onclick=()=>ouvrirFen('EVE · CONNEXION AUX AGENTS',`<h2 id="fentit
 $('bqr').onclick=()=>{ouvrirFen('EVE · LIAISON TÉLÉPHONES',`<h2 id="fentitre">Connecter les téléphones des joueurs</h2><p>${enDirect()?'Le direct est ouvert : un seul scan suffit. Les téléphones suivent la partie et relisent le Datalog à tout moment.':STOCKAGE_LOCAL?'Les joueurs scannent ce code avec l’appareil photo de leur téléphone. Pour qu’ils suivent la partie sans rescanner, cliquez d’abord sur « Ouvrir le direct ».':'Les joueurs scannent ce code avec l’appareil photo de leur téléphone : ils suivent la partie et relisent le Datalog à tout moment.'}</p><div class="grandqr" id="grandqr"></div><p class="aide">Chaque Agent a aussi son propre QR, dans l’onglet Équipe, pour ouvrir sa fiche personnelle.</p>`);
  try{new QRCode($('grandqr'),{text:lienTel(),width:280,height:280,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.L});}catch(e){$('grandqr').outerHTML=`<p>Le QR n’a pas pu se charger. Lien : ${t(lienRunners)}</p>`;}};
 function ongletChang(){
- return `<div class="kick">CANAL PRIVÉ · M. JOHNSON · ACCRÉDITATION OMEGA</div><h1 class="ongt"><span class="surligne">Centre de supervision</span></h1>${eveBtn('chang','lire d’abord')}<div class="theme-sw" role="group" aria-label="Affichage de la console"><span class="lbl">Affichage</span><button class="btn${themeClair()?' on':''}" data-theme="clair" aria-pressed="${themeClair()}">Clair<small>papier</small></button><button class="btn${themeClair()?'':' on'}" data-theme="sombre" aria-pressed="${!themeClair()}">Sombre<small>terminal</small></button></div>
+ return `<div class="kick">CANAL PRIVÉ · M. JOHNSON · ACCRÉDITATION OMEGA</div><h1 class="ongt"><span class="surligne">Centre de supervision</span></h1>${eveBtn('chang','lire d’abord')}<div class="ligne" style="margin:0 0 12px"><button class="btn" data-note="mj">Note d’intention<small>pour le meneur de jeu</small></button><button class="btn" data-note="monde">Le Sixième Monde<small>la présentation lue par les joueurs</small></button></div><div class="theme-sw" role="group" aria-label="Affichage de la console"><span class="lbl">Affichage</span><button class="btn${themeClair()?' on':''}" data-theme="clair" aria-pressed="${themeClair()}">Clair<small>papier</small></button><button class="btn${themeClair()?'':' on'}" data-theme="sombre" aria-pressed="${!themeClair()}">Sombre<small>terminal</small></button></div>
  <div class="blk mj" style="max-width:860px"><h3>Qui parle ?</h3><p>Vous incarnez <b>M. Johnson</b>. Son vrai nom était Ryan Chang, commandant EVO. Mais Mitsuhama l’a placé sous zéro-zone, comme les Agents : pour le monde, Ryan Chang est mort, et ce nom ne doit plus jamais être prononcé. Devant les Agents, il est Johnson, l’homme qui les guide depuis qu’ils sont sortis de la tour. Avant le Soy-Joy, il leur demande de l’oublier.</p><p>EVE vous parle à l’oreille à travers cette console. Le bandeau « Transmission d’EVE », sous le titre de chaque onglet et de chaque scène, ouvre ses messages : mode d’emploi, conseils, règles et approfondissements.</p><p>Rien de ce qui s’affiche ici n’apparaît sur l’écran des Agents, sauf ce que vous montrez avec l’œil.</p></div>
  <details class="regdet"><summary>Pendant la partie<small>ce que voient les Agents, « Libérer l’écran », ambiance, génériques</small></summary><div id="regieslot"></div></details>
  <h2 class="sect">Paramètres de la campagne</h2><div id="reglageslot"></div>
@@ -1660,13 +1661,14 @@ async function chargerMJ(){
 
 // ---------- démarrage ----------
 function mode(){return /^#runners/.test(location.hash)||!owner?'runners':'eve';}
-let glisse=false,aRefaire=false;
+let glisse=false,aRefaire=false,NOTEVUE=false;
 function themeClair(){try{return localStorage.getItem('eve-theme')!=='sombre';}catch(e){return true;}}
 function appliquerTheme(){document.body.classList.toggle('clair',mode()!=='runners'&&themeClair());}
 function afficher(){if(glisse){aRefaire=true;return;}appliquerTheme();
  const m=mode();$('runners').classList.toggle('hidden',m!=='runners');$('eve').classList.toggle('hidden',m!=='eve');$('hautbtns').classList.toggle('hidden',m!=='eve');
  $('soustitre').textContent=m==='eve'?'EVE · CANAL PRIVÉ DE M. JOHNSON':String(etat.chapitreTitre||'').replace(/^Chapitre\b/,'Phase');$('spoiler').classList.toggle('hidden',m!=='eve');$('verpied').classList.toggle('hidden',m!=='eve');
  entete();majRegles();m==='eve'?vueEve():vueRunners();
+ if(window.EVE_NOTES&&!NOTEVUE){NOTEVUE=true;const k=m==='eve'?'mj':(!owner||matchMedia('(max-width:760px),(pointer:coarse)').matches)?'monde':'';if(k&&!EVE_NOTES.vu(k)&&!/^#runners-maj-/.test(location.hash))EVE_NOTES.ouvrir(k);}
 }
 window.addEventListener('hashchange',afficher);
 entete();

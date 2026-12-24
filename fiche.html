@@ -176,6 +176,7 @@ h2.dtitle{font-size:12px;letter-spacing:6px;color:var(--ui-mag);text-transform:u
   letter-spacing:3px;text-transform:uppercase;cursor:pointer;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:4px}
 #nav button .ic{font-size:17px;line-height:1}
+#nav.six button{min-width:0;padding-left:1px;padding-right:1px;font:600 12.5px/1.2 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.02em}
 #nav button.on{color:var(--ui-acc);text-shadow:0 0 12px rgba(0,216,255,.7)}
 #nav button.on .ic{filter:drop-shadow(0 0 8px rgba(0,216,255,.8))}
 
@@ -311,6 +312,7 @@ h2.dtitle{font-size:12px;letter-spacing:6px;color:var(--ui-mag);text-transform:u
 
 <div id="menu">
   <button id="m_console">‹ Retour à la console</button>
+  <button data-note="monde">◎ Le Sixième Monde</button>
   <button id="m_night">◐ Mode nuit</button>
   <button id="m_save">⇩ Exporter (.json)</button>
   <button id="m_load">⇧ Importer (.json)</button>
@@ -342,7 +344,8 @@ h2.dtitle{font-size:12px;letter-spacing:6px;color:var(--ui-mag);text-transform:u
 
 <script src="./relais-direct.js?v=080"></script>
 <script>DIRECT.nom='parasite-eve';if(DIRECT.possible()&&DIRECT.clesDuTelephone())document.write('<script src="./data/donnees.js"><\/script><script src="./base-locale.js?v=080"><\/script>');</script>
-<script src="./intermedes.js?v=079"></script>
+<script src="./intermedes.js?v=081"></script>
+<script src="./notes.js?v=081"></script>
 <script src="./etapes.js"></script>
 <div id="majv" hidden></div>
 <script type="text/plain" id="fichemain">
@@ -862,7 +865,7 @@ function applyAll(){
   fillDossier(); showPortrait(); render(); fit();
 }
 load();
-(function(){ return; /* intermèdes : désormais en fin de livre */ if(!PRETIRES[PJ]||/^p_/.test(PJ)||!window.EVE_INTER) return; document.getElementById('naventre').hidden=false; window.EVE_INTER.monter(document.getElementById('entrebox'),PJ); })();
+(function(){ /* onglet « Intermède » : visible seulement quand le MJ ouvre un intermède */ if(!PRETIRES[PJ]||/^p_/.test(PJ)||!window.EVE_INTER) return; const nv=document.getElementById('naventre'); window.EVE_INTER.monter(document.getElementById('entrebox'),PJ,o=>{ if(!o&&nv.classList.contains('on')) document.querySelector('#nav button[data-p="pg-fiche"]').click(); if(o&&nv.hidden) toast('◇ Intermède ouvert'); nv.hidden=!o; document.getElementById('nav').classList.toggle('six',o); }); })();
 (function(){ const p=PRETIRES[PJ]; if(!p||S._init) return;
   S.nom=p.nom; S.sous=p.sous; Object.assign(S,p.stats);
   S.anarchy=1; S.reputation=0; S.d_credits='0';
