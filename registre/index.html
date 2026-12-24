@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<title>Le registre des lits · Parasite EVE, phase VI</title>
+<style>
+:root{--nuit:#0b1016;--drap:#e9e1d0;--encre:#c9c3b4;--pale:#8d8a80;--lampe:#ffc36b;--trait:#232b33}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--nuit);color:var(--encre);font:400 1.2rem/1.45 'Source Serif 4',Georgia,serif;display:flex;flex-direction:column;overflow:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(60vmax 46vmax at 86% -6%,rgba(255,183,88,.24),transparent 70%);pointer-events:none}
+header,main,footer{position:relative;width:min(1080px,100%);margin:0 auto;padding:0 28px}
+header{padding-top:30px;padding-bottom:18px}
+h1{font-weight:400;font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.1;color:var(--drap)}
+.sous{color:var(--pale);margin-top:6px;font-style:italic}
+form{display:flex;gap:14px;align-items:baseline;margin-top:22px;border-bottom:2px solid var(--lampe)}
+label{color:var(--lampe);white-space:nowrap}
+input[type=search]{flex:1;min-width:0;background:none;border:0;color:#fff;font:inherit;font-size:1.5rem;padding:8px 0;outline:none}
+input[type=search]::-webkit-search-cancel-button{filter:invert(1)}
+form:focus-within{box-shadow:0 14px 30px -18px rgba(255,195,107,.75)}
+#n{color:var(--pale);font-size:1rem;white-space:nowrap}
+main{flex:1;min-height:0;overflow-y:auto;scrollbar-color:#4a4436 transparent}
+#h{position:relative}
+.l{position:absolute;left:0;right:0;height:58px;display:grid;grid-template-columns:6.2em minmax(9em,1fr) 1.15fr 1.35fr;gap:18px;align-items:center;border-bottom:1px solid var(--trait)}
+.l>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.l .no{color:var(--pale);font-variant-numeric:tabular-nums}
+.l .nom{color:var(--drap);font-size:1.3rem}
+.l .d{color:var(--pale)}
+.l .m{font-style:italic;color:var(--lampe)}
+.l.b s{color:var(--pale)}
+.l.vide{border-bottom-style:dashed}
+#dit{padding:34px 0;font-size:1.5rem;font-style:italic;color:var(--drap);max-width:28em}
+footer{padding-top:12px;padding-bottom:16px;color:var(--pale);font-size:1rem;display:flex;justify-content:space-between;gap:20px}
+footer button{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+:focus-visible{outline:2px solid var(--lampe);outline-offset:3px}
+dialog{margin:auto;width:min(700px,94vw);max-height:92vh;overflow:auto;background:#141a21;color:var(--encre);border:1px solid #4a4436;padding:26px}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h2{font-weight:400;color:var(--drap);font-size:1.6rem;margin-bottom:6px}
+dialog table{width:100%;border-collapse:collapse;margin:16px 0}dialog td,dialog th{padding:6px 4px;border-bottom:1px solid var(--trait);text-align:left;font-weight:400}
+dialog select{background:#0b1016;color:inherit;border:1px solid #4a4436;font:inherit;padding:4px 8px;max-width:100%}
+dialog .c{display:block;padding:5px 0;white-space:normal;color:inherit}dialog .ok{margin-top:16px;background:var(--lampe);color:#1a1206;border:0;font:inherit;padding:9px 22px;cursor:pointer}
+@media(max-width:760px){header,main,footer{padding-left:16px;padding-right:16px}.l{grid-template-columns:4.6em 1fr;grid-template-rows:1fr 1fr;gap:0 10px;height:74px;font-size:1rem}.l .no{grid-row:1/3}.l .d{display:none}.l .m{grid-column:2}form{flex-wrap:wrap}}
+@media print{body{display:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Registre des lits</h1>
+<p class="sous">Arcologie d’EVO, Seattle, niveau S4. 17&nbsp;avril 2081. La lumière est restée allumée.</p>
+<form role="search" onsubmit="return false"><label for="q">Qui cherchez-vous&#8239;?</label><input type="search" id="q" autocomplete="off" spellcheck="false" autofocus><span id="n" aria-live="polite"></span></form>
+</header>
+<main id="z" tabindex="0" aria-label="Liste des lits"><div id="h"></div></main>
+<footer><span>Un nom, un étage ou un numéro de lit.</span><button id="mj" type="button">Meneur</button></footer>
+<dialog id="dlg"><form method="dialog" style="display:block;border:0;margin:0;box-shadow:none">
+<h2>Réglages du meneur</h2><p>Cachez l’écran, réglez, fermez. Rien ne s’enregistre en ligne.</p>
+<table><tbody id="ag"></tbody></table>
+<label class="c"><input type="checkbox" id="fehn"> Marcus Fehn est parti avec les gardiennes</label>
+<label class="c"><input type="checkbox" id="tala"> Winona et Elan sont restés chez Tala</label>
+<label class="c"><input type="checkbox" id="frere"> EVE a promis à Sasha qu’elle verrait son frère</label>
+<label class="c"><input type="checkbox" id="k919"> Kofi a effacé 919</label>
+<label class="c"><input type="checkbox" id="loke"> Loke a franchi la porte blanche</label>
+<button class="ok">Fermer</button></form></dialog>
+<script>
+'use strict';
+const T=56350,AG=[['ines','Valadier','Inès',1],['jo','Tallbear','Jo',2],['kofi','Asante','Kofi',3],['malik','Diallo','Malik',4],['mei','Zhao','Mei',5],['sasha','Orlova','Sasha',6]];
+const P='Adam Adèle Aiko Ama Amir Ana Anders Anjali Anton Aya Basil Beatriz Bram Carla Cem Chloé Clara Dae-Jung Dana Dario Deepa Denis Dora Edgar Elif Emeka Emma Erik Esther Fatou Félix Feng Gita Grace Greta Hana Hannah Hugo Ibrahim Igor Ilse Imani Irena Ivan Iwona Jae Jamal Jana Jin João Jonas Joy Julia Kaito Karim Katya Ken Kwame Lars Laura Leila Lena Li Lin Lucia Luca Maï Marek Maria Marta Mateo Milan Mina Moussa Nadia Naoko Nils Nina Noah Olga Omar Oscar Pablo Paula Pedro Petra Priya Rafael Rania Ravi Rosa Ruth Sami Sara Selma Seo-Yun Simon Sofia Sunil Tarek Tess Theo Thu Tomas Uma Vera Victor Wei Wanda Yann Yasmin Yuki Yusuf Zoé'.split(' ');
+const N='Abara Acosta Adler Ahmed Alvarez Andersen Bakker Banerjee Barnes Becker Bell Bianchi Boateng Brooks Cardoso Castillo Chen Cho Clarke Cohen Costa Cruz Dang Danso Diaz Dubois Dufour Eklund Ellis Endo Farah Ferrari Fischer Flores Fofana Foster Garcia Ghosh Gomez Grant Gupta Haas Haddad Hall Hansen Hara Hassan Hayes Herrera Hoang Horvath Huang Hughes Ito Ivanov Jansen Jensen Joshi Kaplan Kato Keita Keller Khan Kim Klein Koch Kovacs Kumar Kuznetsov Lam Lang Larsen Lee Lemoine Lindgren Lopez Lund Mansour Martin Mbeki Mehta Mendoza Meyer Mori Moreau Morgan Müller Nakamura Nair Ndiaye Nguyen Novak Nowak Okafor Olsen Ortiz Osman Park Patel Pavlov Pereira Perez Petrov Pham Popov Price Quinn Ramos Reyes Ricci Rivera Romano Rossi Roy Sahin Sato Schmidt Shah Silva Singh Sokolov Song Soto Suzuki Takeda Tan Torres Toure Tran Turner Varga Vasquez Vogel Volkov Wagner Wang Ward Weber Weiss West Wolf Wood Wu Yamada Yang Yilmaz Young Zhang Ziegler'.split(' ').filter(x=>x!=='Vasquez'&&x!=='Varga');
+const NOTE=['Dort sur le côté gauche.','N’aime pas le noir complet.','A demandé si on pouvait garder ses lunettes.','Parle en dormant. Des recettes.','Deux oreillers.','Ronfle. Le voisin dit que ça le berce.','A rangé ses chaussures toute seule.','Avait froid aux pieds.','Attendait un appel. Je l’ai pris.','Tient la main de sa sœur.','A ri avant de s’endormir.','Son chat est au 12e, avec les autres.','Allergique aux noix. Sans objet.','Ne voulait déranger personne.','Voulait finir son chapitre. Je le lui lis.','N’avait pas dîné depuis jeudi.','A dit merci deux fois.','Cherchait quelqu’un à qui le dire.','Première nuit sans cauchemar.','Dort mieux depuis qu’on a rapproché les lits.'];
+const CL='Léo,Amina,Petit Paul,Yuki,Sofia,Moussa,Lena,Theo,Priya,Jonas,Aya,Mateo,Nina,Kwame,Elif,Oscar,Rosa,Ravi,Maï,Milan,Imani,Luca,Hana,Sami,Clara,Emeka,Wei,Zoé,Noah'.split(',');
+// tirage fixe : le même registre pour tout le monde, à chaque ouverture
+const al=i=>{let x=Math.imul(i^0x9e3779b9,0x85ebca6b);x^=x>>>13;x=Math.imul(x,0xc2b2ae35);x^=x>>>16;return x>>>0};
+const prng=(i,k,m)=>al(i*7+k)%m;
+const ddn=i=>{const m=['janvier','février','mars','avril'];if(i>51847){const k=prng(i,5,3);return (1+prng(i,6,k===2?16:28))+' '+m[k+1]}const k=prng(i,5,2)+2;return (1+prng(i,6,k===3?17:31))+' '+m[k]};
+const D1=d=>d.replace(/^1 /,'1er ');
+let R={ag:{}};
+try{const q=new URLSearchParams(location.search);const l=k=>(q.get(k)||'').split(',').filter(Boolean);l('signe').forEach(a=>R.ag[a]='s');l('vide').forEach(a=>R.ag[a]='v');l('marque').forEach(a=>R.ag[a]='m');['fehn','tala','frere','k919','loke'].forEach(k=>{if(q.has(k))R[k]=1});if(!q.toString())R={...R,...JSON.parse(localStorage.getItem('pe-registre')||'{}')}}catch(e){}
+const FIX={};let FIN=[];
+function regler(){
+ for(const k in FIX)delete FIX[k];
+ FIX[1]={nom:'Chang, Ryan',ou:'Le Pearl',le:'11 janvier',m:'Ne dort pas.'};
+ for(let i=0;i<32;i++)FIX[i+2]={nom:i<29?CL[i]:['Winona','Elan','Mina'][i-29],ou:'41e étage, la classe',le:'15 avril',m:'Petits. Laisser une lumière.'};
+ [FIX[31],FIX[32],FIX[33]]=[{...FIX[33],nom:'Winona'},{...FIX[33],nom:'Elan'},{...FIX[33],nom:'Mina'}];
+ if(R.tala){FIX[31]={nom:'',vide:1,m:'Une peluche.'};FIX[32]={nom:'',vide:1,m:'Une peluche.'}}
+ FIX[30118]={nom:'Marchetti, Olen',ou:'47e étage',le:'2 avril',m:'Répare encore un peu, la nuit.'};
+ FIX[41207]={nom:'Le dentiste',ou:'33e étage',le:'16 avril',m:'Avait la file de la soupe à finir.'};
+ FIX[52004]={nom:'Le boulanger',ou:'Profondeurs, niveau 2',le:'9 février',m:'Se lève à trois heures. Se recouche.'};
+ FIX[53390]={nom:'Le tailleur',ou:'Profondeurs, niveau 2',le:'27 mars',m:'A repris trois ourlets avant de s’endormir.'};
+ FIX[54466]={nom:'Stomak (la mère)',ou:'Profondeurs, niveau 3',le:'11 avril',m:'Demande des nouvelles de Dahlia.'};
+ if(R.loke)FIX[51848]={nom:'Loke, sergent',ou:'Fort Lewis',le:'11 janvier',m:'Dort sur le dos, les deux mains prises.'};
+ if(R.fehn)FIX[56344]={nom:'Fehn, Marcus',ou:'Profondeurs, niveau 5',le:'16 avril',m:'A demandé pardon à tout le monde.'};
+ FIN=[];
+ for(const [id,n,p,c] of AG){const e=R.ag[id]||'';if(!e)continue;
+  if(e==='v')FIN.push({vide:1,id});
+  else FIN.push({no:'Cabine '+c,nom:n+', '+p,ou:'Le Pearl',le:'',m:e==='m'?'Lit fait. Deux noms.':'Lit fait.',second:e==='m'})}
+ if(R.k919)FIN.push({no:'',nom:'919',barre:1,ou:'',le:'',m:'Merci d’avoir été doux.'});
+ if(R.frere)FIN.push({no:'Pas de lit',nom:'Orlov, Aliocha',ou:'Niveau S4',le:'',m:'Il a dit qu’il attendait quelqu’un.'});
+ FIN.push({no:'',nom:'EVE',ou:'',le:'demain',m:'Encore un peu de temps.'});
+}
+const lit=i=>{if(i>T)return FIN[i-T-1];const f=FIX[i];if(f)return {no:'Lit '+i,...f};
+ const pr=i>51847;return {no:'Lit '+i,nom:N[prng(i,1,N.length)]+', '+P[prng(i,2,P.length)],ou:pr?['Tacoma','Everett','Renton','Bellevue','Auburn','Puyallup','Redmond','Profondeurs, niveau 1'][prng(i,3,8)]:(1+prng(i,3,70)).toString().replace(/^1$/,'1er').replace(/^(\d+)$/,'$1e')+' étage',le:ddn(i),m:prng(i,4,5)===0?NOTE[prng(i,8,NOTE.length)]:''}};
+const sa=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/’/g,"'");
+let IDX=null,V=null;
+const z=document.getElementById('z'),h=document.getElementById('h'),q=document.getElementById('q'),nb=document.getElementById('n');
+const HL=()=>innerWidth<=760?74:58,fr=n=>n.toLocaleString('fr-FR');
+const esc=s=>String(s||'').replace(/[&<]/g,c=>c==='&'?'&amp;':'&lt;');
+function ligne(l,y,H){if(l.vide&&!l.no)return `<div class="l vide" style="top:${y}px;height:${H}px"></div>`;
+ const n=l.barre?`<s>${esc(l.nom)}</s>`:esc(l.nom)+(l.second?' et <span aria-label="nom non rempli">…</span>':'');
+ return `<div class="l${l.barre?' b':''}" style="top:${y}px;height:${H}px"><span class="no">${esc(l.no).replace(/(\d)(?=(\d{3})+$)/,'$1\u00a0')}</span><span class="nom">${n}</span><span class="d">${esc(l.ou)}${l.le?(l.ou?', ':'')+D1(l.le):''}</span><span class="m">${esc(l.m)}</span></div>`}
+function peindre(){const H=HL(),L=V?V.length:T+FIN.length;h.style.height=L*H+'px';const a=Math.max(0,Math.floor(z.scrollTop/H)-4),b=Math.min(L,a+Math.ceil(z.clientHeight/H)+9);let s='';for(let i=a;i<b;i++)s+=ligne(V?lit(V[i]):lit(i+1),i*H,H);h.innerHTML=s}
+const VOIX={iris:'«\u00a0Ce n’est pas la peine. J’ai déjà regardé.\u00a0»',eve:null,johnson:'chang','m. johnson':'chang',tessaly:'Il n’y a personne de ce nom. Quelqu’un a laissé une chaise.',crank:'Pas de lit. Il est venu une fois, il a réparé la porte, il est reparti.',thorne:'Pas de lit. Il traduit.',vorster:'Pas de lit. Elle n’a jamais voulu s’asseoir.'};
+function chercher(){let t=sa(q.value.trim());h.className='';if(typeof VOIX[t]==='string'&&VOIX[VOIX[t]]===undefined&&VOIX[t].length<8)t=VOIX[t];
+ if(!t){V=null;nb.textContent=fr(T)+'\u00a0lits';z.scrollTop=0;return peindre()}
+ if(typeof VOIX[t]==='string')return dire(VOIX[t]);
+ const ag=AG.find(a=>sa(a[2])===t||sa(a[1])===t);
+ if(!IDX){IDX=[];for(let i=1;i<=T+FIN.length;i++){const l=lit(i);IDX.push(' '+sa([l.no,l.nom,l.ou,FIX[i]?l.m:'',(i===31||i===32)&&R.tala?['winona','elan'][i-31]:''].join(' ')).replace(/[(),.]/g,' '))}}
+ const num=/^(lit )?\d+$/.test(t)?+t.replace(/\D/g,''):0;V=[];
+ const px=FIN.findIndex(l=>sa(l.nom||'')===t);if(px>=0)V=[T+1+px];else if(num&&num<=T)V=[num];else{const mots=t.split(/[\s,]+/).filter(Boolean);for(let i=0;i<IDX.length;i++)if(mots.every(m=>IDX[i].includes(' '+m)))V.push(i+1)}
+ if(ag){const e=R.ag[ag[0]]||'',F=V.filter(i=>i>T&&(lit(i).nom||'').includes(ag[1]));if(e==='v'){V=null;const k=FIN.findIndex(l=>l.vide&&l.id===ag[0]);nb.textContent='';return dire('',1)}if(!e&&!V.length)return dire('Pas encore.');if(e)V=F}
+ V.sort((a,b)=>(b>T)-(a>T)||(!!FIX[b])-(!!FIX[a])||a-b);
+ nb.textContent=V.length?fr(V.length)+(V.length>1?'\u00a0noms':'\u00a0nom'):'';z.scrollTop=0;
+ if(!V.length)return dire('Personne de ce nom. Je peux garder une place.');peindre()}
+function dire(t,blanc){V=[];nb.textContent='';h.style.height='auto';h.innerHTML=blanc?'<div style="height:58px;position:relative"><div class="l vide" style="top:0" aria-label="Une ligne blanche"></div></div>':`<p id="dit">${t}</p>`}
+let att;q.addEventListener('input',()=>{clearTimeout(att);att=setTimeout(chercher,90)});
+let pt=0;z.addEventListener('scroll',()=>{if(!pt&&!(V&&!V.length)){pt=1;requestAnimationFrame(()=>{pt=0;peindre()})}});
+addEventListener('resize',()=>{if(!(V&&!V.length))peindre()});
+const dlg=document.getElementById('dlg'),CH=['fehn','tala','frere','k919','loke'];
+document.getElementById('mj').onclick=()=>{document.getElementById('ag').innerHTML=AG.map(([id,n,p])=>`<tr><th scope="row">${p}</th><td><select data-a="${id}" aria-label="${p}">${[['','pas joué, ou rien à montrer'],['s','a signé la tablette'],['v','a laissé la case vide'],['m','est marqué']].map(([v,l])=>`<option value="${v}"${(R.ag[id]||'')===v?' selected':''}>${l}</option>`).join('')}</select></td></tr>`).join('');CH.forEach(k=>document.getElementById(k).checked=!!R[k]);dlg.showModal()};
+dlg.addEventListener('close',()=>{document.querySelectorAll('[data-a]').forEach(s=>R.ag[s.dataset.a]=s.value);CH.forEach(k=>R[k]=document.getElementById(k).checked?1:0);try{localStorage.setItem('pe-registre',JSON.stringify(R))}catch(e){}IDX=null;regler();chercher();q.focus()});
+regler();chercher();
+</script>
+</body>
+</html>

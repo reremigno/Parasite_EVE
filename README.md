@@ -18,7 +18,8 @@ Console de meneur pour *Parasite EVE*, campagne Shadowrun en six phases (Protoco
 | `relais-direct.js` | La liaison en direct entre la console et les téléphones |
 | `fonts/`, `lib/` | Les polices et le générateur de QR codes, inclus pour fonctionner hors ligne |
 | `img/` | Toutes les images, en fichiers séparés : `media/` (lieux, visages, scènes, pré-tirés), `emblemes/` (hologrammes des factions), `couv/` (couvertures) |
-| `livres/` | Les livres du MJ des phases I à V et le Manuel de l’Agent, en PDF |
+| `registre/` | Le registre des lits (phase VI, scène 5), à projeter : 56 350 noms |
+| `livres/` | Les livres du MJ des phases I à VI et le Manuel de l’Agent, en PDF |
 
 ## Ouvrir ou publier la console
 

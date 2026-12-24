@@ -595,14 +595,14 @@ details>div p{margin:0 0 8px}
  </div>
 </div>
 
-<div class="verpied hidden" id="verpied" aria-hidden="true">Console v083 · édition autonome · 24 déc. 2026</div>
+<div class="verpied hidden" id="verpied" aria-hidden="true">Console v084 · édition autonome · 24 déc. 2026</div>
 <dialog id="fen" aria-labelledby="fentitre"><header><span id="fenkick">EVE · CONNEXION</span><button class="xclose" id="fenfermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="fencorps"></div></dialog>
 <dialog id="evebox" aria-labelledby="evetitre"><header><span>TRANSMISSION · EVE → M. JOHNSON</span><button class="xclose" id="evefermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="evecorps"></div></dialog>
-<script src="./data/donnees.js?v=083"></script>
+<script src="./data/donnees.js?v=084"></script>
 <script src="./relais-direct.js?v=080"></script>
-<script src="./base-locale.js?v=083"></script>
+<script src="./base-locale.js?v=084"></script>
 <script src="./lib/qrcode.min.js"></script>
-<script src="./intermedes.js?v=083"></script>
+<script src="./intermedes.js?v=084"></script>
 <script src="./etapes.js?v=074"></script>
 <script src="./notes.js?v=081"></script>
 <script>
@@ -754,7 +754,7 @@ async function refermer(){try{await db.doc('public/etat').update({montre:null});
 function alerte(m){const c=$('centre');c.insertAdjacentHTML('afterbegin',`<div class="alerte" role="alert">${esc(m)}</div>`);}
 
 // ---------- CONSOLE D'EVE : onglets ----------
-const PHASES=[['ch1','I','Les Fantômes de Tacoma'],['ch2','II','Les Amants des Docklands'],['ch3','III','L’Artefact de Glow City'],['ch4','IV','La Reine des Profondeurs'],['ch5','V','Le Réveil du Prophète']];
+const PHASES=[['ch1','I','Les Fantômes de Tacoma'],['ch2','II','Les Amants des Docklands'],['ch3','III','L’Artefact de Glow City'],['ch4','IV','La Reine des Profondeurs'],['ch5','V','Le Réveil du Prophète'],['ch6','VI','La Voix de la Mère']];
 const NAV=[['chang','Supervision','réglages et sauvegarde'],['runs','Opération en cours','phase'],['prediction','Prédictions','phases, manuel, fiche'],['carnet','Datalog','ce qu’ont vu les Agents'],['equipe','Équipe','les six Agents'],['sprawl','Sprawl','carte, lieux, planques'],['visages','Contacts','alliés, cibles, PNJ'],['puissances','Factions','corpos, syndicats, gangs']];
 function nav(){$('nav').innerHTML=NAV.map(n=>{const on=n[0]===onglet||(n[0]==='runs'&&onglet==='entre');return `<button class="btn ${on?'on':''}" data-nav="${n[0]}" aria-current="${on}">${n[1]}<small>${n[0]==='runs'?'Phase '+(PHASES.find(x=>x[0]===CH)||PHASES[0])[1]:n[2]}</small></button>`;}).join('')+`<div class="mini"><div class="rt">À L’ÉCRAN DES AGENTS</div><div id="ecranmini"></div><button class="btn btnlib" id="liberermini" style="width:100%;margin-top:6px" hidden>✕ Libérer l’écran<small>retirer ce qui est montré</small></button></div>`;}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-allerA]');if(!g)return;onglet=g.dataset.allera||g.getAttribute('data-allerA');if(onglet==='entre')INTERSEL=null;choix=null;vueEve();const c=$('centre');if(c)c.scrollTop=0;window.scrollTo(0,0);});
@@ -1228,10 +1228,65 @@ async function pilAg(k,id){const c='ag:'+k+':'+id,on=!PIL.res[c];
  if(k==='signe'){const m=equipeMJ[id]=equipeMJ[id]||{};m.nuyens=Math.max(0,(m.nuyens??500)+(on?25000:-25000));await sauverNuyens();}
  pilSauve();vueEve();}
 const pilSignes=()=>pilAgQui('signe').filter(a=>PIL.res['ag:signe:'+a.id]);
-const PILD={ch1:{f:PILFAIRE1,r:PILRAPPEL1,res:PILRES1},ch2:{f:PILFAIRE2,r:{},res:PILRES2},ch3:{f:PILFAIRE3,r:{},res:PILRES3},ch4:{f:PILFAIRE4,r:{},res:PILRES4},ch5:{f:PILFAIRE5,r:{},res:PILRES5}};
+const PILFAIRE6={
+ 'prologue:0':{f:["Dites aux joueurs les deux phrases de l’encart « Avant de jouer », puis éteignez la lumière du plafond.","Lisez le texte. Posez ensuite la question autour de la table : qui s’est levé cette nuit ?"],jouer:/La vérité|Pour qui travaillent|La seconde veine|Si Dahlia|Avant de jouer|Rappel d’ouverture|Qui s’est|Crank|Suite|Message|Prenez/},
+ 's1:0':{f:["Lisez le texte. Servez du café si vous pouvez.","Répondez franchement à toutes les questions : ce contrat est honnête."],jouer:/Ce qu’elle|Le contrat|^Tessaly|refuse/},
+ 's1:1':{f:["Lisez les deux phrases de Tessaly. Il faut qu’elles soient entendues : « Vous direz non. Tout haut. »","Laissez une journée au marché : Boran, Varga, la file de la soupe.","Faites lancer le jet de Vigilance."],jouer:/Le marché|L’éclat|Suite|Fin de journée/},
+ 's2:0':{f:["Distribuez les sandwichs de Krug.","Lisez le texte, puis donnez un compagnon de route à chaque joueur. Ne raccourcissez pas."],jouer:/La route|Pourquoi Fehn|Stonedeep|Le signal/},
+ 's2:1':{f:["Lisez le texte. Choisissez l’Agent qui a porté EM-7.","Accordez trois questions à Olen, une de plus si le jet de la scène 1 est réussi.","Faites lancer le jet de Pilotage."],ag:['cristal'],jouer:/Olen|Ce qu’il répond|Le cristal|S’il est|Après/},
+ 's3:0':{f:["Lisez le texte. Laissez explorer la salle.","« Trois minutes. » C’est aux Agents de décider : creuser, ou remonter tout de suite."],ch:['marteau'],jouer:/La salle|Le regard|Trois minutes/},
+ 's3:1':{f:["Parlez de plus en plus bas. Tendez la main au-dessus de la table, paume ouverte, et attendez qu’on réponde.","Lisez lentement « il se met devant » : un Agent peut se jeter entre les deux.","Demandez à voix basse au joueur isolé s’il accepte la marque. S’il hésite, c’est non.","Faites lancer le jet de Tir."],jet:true,ch:['krug'],ag:['marque'],jouer:/Ce qu’elles|Sauver|Krug|La marque|combat|La sortie/},
+ 's3:2':{f:["Lisez le texte. Ne dites rien après."]},
+ 's3:3':{f:["Lisez le texte et adaptez-le : qui est assis à cette table ?","Demandez qui va prévenir Dahlia, et jouez-le en trois phrases."],vote:true,ch:['fehn'],jouer:/Adapter|Inazi|À la porte|^Dahlia/},
+ 's3:4':{f:["Lisez le texte. Comptez les étages avec eux : six, puis cinq.","Remettez en main propre le mot du soir à l’Agent marqué."],jouer:/Message/},
+ 's4:0':{f:["Lisez le texte. Demandez aux joueurs quelle couleur ils auraient choisie."],jouer:/Après la|^Dahlia|La sacoche|L’adresse|intermède|Sur la route|La vérité|offre/},
+ 's4:1':{f:["Krug est vivant : lisez le texte."],jouer:/Après la|^Dahlia|La sacoche|L’adresse|intermède|Sur la route|La vérité|offre/},
+ 's4:2':{f:["Attachez un fil de laine à votre poignet avant de lire.","Laissez-la réciter ses dates."],jouer:/Ce qu’elle|Suite des phases/},
+ 's4:3':{f:["Posez la main à plat sur la table et laissez-la là.","Lisez le texte, puis faites lancer le jet de Social."],ch:['main'],jouer:/Le carnet/},
+ 's5:0':{f:["Avant le toit, proposez le temple ou la clinique, et l’appel à Helga : quelques minutes, sans jet.","Lisez le texte. Notez ce que l’on dit à Vasquez : l’heure de l’incendie en dépend.","Faites lancer le jet de Matrice, puis projetez le registre et laissez chercher des noms."],ch:['vasquez'],reg:true,jouer:/Le temple|Inazi|Suture|Payer|Vasquez|Mitsuhama|propose|Loke|registre|Vos lits|Suite/},
+ 's6:0':{f:["Une bougie, pas de musique. Regardez enfin les joueurs dans les yeux.","Lisez le texte, puis racontez son histoire sans vous presser.","Elle souffle la bougie : faites lancer le jet de Sorcellerie."],jet:true,jouer:/Ce qu’elle dit|Ce qu’il lui|Si on|Suite/},
+ 's6:1':{f:["Lisez le texte. IRIS répond à toutes les questions.","Laissez choisir le chemin."],ch:['chemin'],jouer:/Les questions|Par où|Anton/},
+ 's6:2':{f:["Lisez le texte. Les tresses tombent dans l’eau, une à une."],jouer:/Message/},
+ 's7:0':{f:["Dites la phrase de l’encart : chacun pourra décider pour son personnage.","Lisez le texte. Laissez dix minutes de silence et de portes ouvertes.","Si personne n’y pense, IRIS demande : « Qui connaissez-vous qui s’occupe de l’air ? »"],ch:['feu'],jouer:/Avant de jouer|Un seul chemin|Le vide|Les étages|Ce qui brûle|incendie|Si personne/},
+ 's7:1':{f:["Lisez le texte. Distribuez les six enveloppes en même temps, et sortez cinq minutes.","Faites lancer le jet d’Infiltration."],ch:['porte'],jouer:/L’école|Les casiers|Suite/},
+ 's8:0':{f:["Lisez le texte. Si Sasha est jouée, laissez-les faire."],jouer:/^Aliocha/},
+ 's8:1':{f:["Proposez de se donner la main autour de la table pendant la lecture.","Chaque joueur peut nommer une personne : Aliocha sait où elle est."],jouer:/Celles qui|Toucher|Qui l’on/},
+ 's8:2':{f:["Lisez le texte. Pas de jet : il faut seulement que quelqu’un les conduise."],ch:['enfants'],jouer:/Les réveiller|Il faut que|Les enfants|Partir/},
+ 's8:3':{f:["Lisez le texte à celui qui conduit, ou à tous quand la radio répond.","Faites lancer le jet de Sorcellerie, si l’on veut réveiller quelqu’un."],ch:['aide'],jouer:/Pendant la lecture|Suite des phases/},
+ 's9:0':{f:["Ni jet ni combat. Lisez le texte.","Thorne répond à tout. Dites à chacun ce qu’il voit autour de la petite."],jouer:/Thorne explique|une place/},
+ 's9:1':{f:["Lisez le texte. Il a eu sa réponse."],ch:['johnson'],jouer:/Ce qu’il veut|Selon|Le ramener/},
+ 's9:2':{f:["Lisez le texte. Tendez la main à chaque joueur, et demandez seulement : « Que fait-il ? »","Annoncez le prix de chaque réponse. Une minute de parole chacun, puis un vote à main levée.","Notez la réponse du groupe : l’étape suivante est la bonne fin."],ag:['entre'],ch:['fin'],jouer:/La question|voix haute|Les réponses|La réponse|arguments|le nom|se divise|^Mère Tessaly/},
+ 'epilogue:0':{f:["Lisez le texte jusqu’au nom. Laissez celui qui l’a trouvé le dire."],jouer:/Le degré|Les enfants/},
+ 'epilogue:1':{f:["Lisez la suite. Puis racontez le degré, sans l’annoncer."],jouer:/^Rendre|Tessaly|^EVE|Ce que deviennent/},
+ 'epilogue:2':{f:["L’échange avec IRIS vient d’être projeté. Lisez le texte, lentement."],jouer:/^Lui faire dire|Les deux voix|Le degré|Les enfants|Ce que deviennent/},
+ 'epilogue:3':{f:["Demandez qui le fait, avant de lire la fin du texte."],jouer:/Pendant la lecture|^La faire taire|Le degré|Les enfants|Ce que deviennent/},
+ 'epilogue:4':{f:["Deux personnes tournent les clés ensemble. Lisez le texte."],jouer:/Le degré|Les enfants/},
+ 'epilogue:5':{f:["Lisez le texte. Il est minuit, et il fait jour."],jouer:/^Ouvrir|Ce que deviennent/},
+ 'epilogue:6':{f:["Reposez la question une dernière fois. Puis lisez le texte."],jouer:/Le degré|Les enfants/},
+ 'epilogue:7':{f:["Lisez le texte. La chaleur, sur le visage, comme un four que l’on ouvre."],jouer:/^Attendre|Ce que deviennent/},
+ 'epilogue:8':{f:["À voix basse, à l’Agent qui s’allonge. Demandez-lui qui est assis en face."],jouer:/^Entrer/},
+ 'epilogue:9':{f:["Lisez le texte. Un seul joueur répond à Crank."],jouer:/^Le matin/},
+ 'epilogue:10':{f:["Lisez le texte. Puis ne dites plus rien.","Versez la paie, distribuez les papiers de la boîte bleue si Johnson est à +2.","Donnez à chaque joueur sa dernière page : trois phrases à compléter."],jouer:/La paie|La boîte|en route/}};
+const PILRES6={"prologue": {"r": [], "e": []}, "s1": {"r": [["ny", 25000]], "e": [["ny", 25000]], "rsous": "il saura les reconnaître", "esous": "2 PV, et les lacets défaits", "opt": "c6s1", "x": {"lab": "L’équipe retient l’un des neuf", "sous": "un dentiste, 33e étage", "ok": 1, "fx": [["ny", 25000]], "suite": "Il se laisse faire. C’est un dentiste, il habite au 33e étage de l’arcologie. On peut l’attacher, le nourrir, l’asseoir au milieu de ses filles. Il est poli avec tout le monde. À 3 h, il tire doucement sur la corde, vers le bas, sans se fâcher, jusqu’à ce qu’on le détache ou qu’il se blesse."}}, "s2": {"r": [], "e": [], "rsous": "une carte des galeries", "esous": "le drone est perdu, 2 PV", "x": {"lab": "Un Agent entre lui-même", "sous": "l’air sent le sucre", "fx": [], "suite": "Il avance plié en deux. Au bout de cinquante mètres, l’air sent le sucre et les fleurs. Au bout de cent, quelqu’un respire devant lui, sans se cacher. S’il dit « non », tout haut, il peut faire demi-tour."}}, "s3": {"r": [], "e": [], "rsous": "dix secondes, on attrape Fehn", "esous": "4 PV, Fehn s’en va", "opt": "c6s3", "x": {"lab": "L’équipe ne tire pas", "sous": "chacun dit non, tout haut", "ok": 1, "fx": [], "suite": "C’est possible, et c’est la meilleure idée. Chacun dit non. On porte Krug, qui n’a rien demandé, et elles s’écartent. Fehn, lui, a répondu oui, et il faudra le laisser. Boran vous regarde pendant que vous décidez."}}, "s4": {"r": [["seuil", "s5", -1]], "e": [["sync", 1]], "rsous": "elle donne le carnet", "esous": "le téléphone sonne", "x": {"lab": "L’équipe prend le carnet de force", "sous": "elle décrochera", "fx": [["sync", 1], ["seuil", "s5", -1]], "suite": "Elle laisse faire. Une fois la porte refermée, on l’entend décrocher le téléphone. Synchronisation d’EVE +1, et la petite-fille descendra la nuit prochaine."}}, "s5": {"r": [], "e": [["sync", 1]], "rsous": "56 350 noms, une lumière allumée", "esous": "4 PV, « Tu cherches quelqu’un ? »", "opt": "c6s5", "x": {"lab": "L’équipe n’essaie pas", "sous": "Vasquez tend une feuille", "ok": 1, "fx": [], "suite": "Vasquez tend une feuille imprimée. Ce sont les trente-deux noms de la classe du 41e. « Je n’ai demandé que ceux-là. »"}}, "s6": {"r": [["rel", "v", "tessaly", 1]], "e": [["sync", 1]], "rsous": "il sait où elle se trompe", "esous": "3 PV, la petite sait qu’il existe", "x": {"lab": "L’équipe refuse d’écouter", "sous": "« C’est raisonnable. »", "fx": [], "suite": "Tessaly rallume la bougie. « C’est raisonnable. » Elle viendra quand même. Il faudra seulement qu’elle devine."}}, "s7": {"r": [], "e": [], "rsous": "on ne pourra plus l’endormir de force", "esous": "2 PV, il arrivera pieds nus", "x": {"lab": "L’équipe force la porte", "sous": "tout le monde a sursauté", "fx": [["sync", 1]], "suite": "Une charge, un vérin, l’épaule de Bantar. Elle cède. Le câble tient. En bas, cinquante-six mille personnes ont sursauté en même temps. Synchronisation d’EVE +1."}}, "s8": {"r": [], "e": [], "rsous": "quelqu’un ouvre les yeux", "esous": "4 PV, il s’est rendormi", "x": {"lab": "L’équipe ne réveille personne", "sous": "cela se comprend", "ok": 1, "fx": [], "suite": "Cela se comprend. Olen Marchetti est au bout de la galerie, dans un cocon entrouvert. Il a laissé une main dehors. Il fait un petit signe."}}, "s9": {"r": [], "e": []}, "epilogue": {"r": [], "e": [], "libre": 1, "opt": "c6fin"}};
+Object.assign(RELJ,{"c6s1": {"a": [["Ils préviennent Dahlia", [["v", "dahlia", 1]]]]}, "c6s3": {"a": [["Toute l’équipe de la Coopérative est remontée", [["ny", 5000]]]]}, "c6s5": {"a": [["Helga a eu sa réponse, la dette est payée", [["f", "vory", 1]]]]}, "c6fin": {"a": [["La paie : « Pour les chaussures. »", [["ny", 10000]]]]}});
+Object.assign(PILAG,{"cristal": ["Le cristal d’Olen : qui l’a pris ?", "et l’a trouvé agréable"], "marque": ["La marque : qui la porte ?", "avec l’accord du joueur, un Agent ou deux"], "entre": ["Qui entre dans son cocon ?", "pour lui seul, à tout moment"]});
+// phase VI : les choix à réponse unique, dont la fin de la campagne
+const PILCH={"marteau": ["Les trois minutes de Fehn", [["refuse", "Ils refusent", "Fehn range son marteau", [["seuil", "s3", -2]]], ["creuse", "Ils acceptent", "le filon s’éteint", []]]], "krug": ["Krug se met devant", [["mort", "Personne ne bouge à temps", "il meurt", []], ["vivant", "Un Agent prend le coup", "6 PV, Krug est vivant", []]]], "fehn": ["Marcus Fehn", [["la", "Il est remonté", "les lacets noués ensemble", []], ["parti", "Il est parti", "pieds nus, tout heureux", []]]], "main": ["Un Agent parle de sa propre main, à la question 31", [["oui", "Oui", "seuil du jet −2", [["seuil", "s4", -2]]]]], "vasquez": ["Ce que l’on dit à Vasquez", [["tout", "Tout", "l’incendie attendra minuit", [["v", "vasquez", 1]]], ["partie", "Une partie", "l’incendie est pour 23 h", []], ["mensonge", "Un mensonge, ou rien", "l’incendie est pour 22 h", []]]], "chemin": ["Par où l’on descend", [["mer", "Par la mer", "IRIS restera entendue", []], ["parking", "Par le parking", "les codes de Vasquez", []], ["fond", "Par les Profondeurs", "la Vory au bout du tunnel", []]]], "feu": ["Qui arrête l’incendie ?", [["holst", "Gregor Holst", "il retient l’air", []], ["vasquez", "Vasquez", "elle demande un ordre écrit", []], ["loke", "Loke", "une balle dans la vanne", []], ["kofi", "Kofi", "la pompe se croit vide", []], ["non", "Personne", "2 PV par scène après l’heure dite", []]]], "porte": ["Malik ou Mei connaît déjà cette porte", [["oui", "Oui", "seuil du jet −2", [["seuil", "s7", -2]]]]], "enfants": ["Les trente-deux", [["boran", "Boran et Bantar les conduisent", "« Tout le monde rentre. »", []], ["agent", "Un Agent les conduit", "il quitte la descente", []], ["reste", "Ils restent", "l’équipe passe", []]]], "aide": ["L’Agent est marqué, ou aidé par Aliocha", [["oui", "Oui", "seuil du jet −2", [["seuil", "s8", -2]]]]], "johnson": ["M. Johnson", [["laisse", "On le laisse", "il voulait rester", []], ["ramene", "On le ramène", "« S’il vous plaît. »", []]]], "fin": ["La réponse du groupe", [["rendre", "Rendre l’enfant", "Tessaly, EM-7, un nom", []], ["non", "Lui faire dire non", "trois arguments, trois voix", []], ["deux", "Les deux voix", "les deux réponses réunies", []], ["taire", "La faire taire", "l’interrupteur", []], ["sortie", "Ouvrir la sortie", "le cœur de fusion", []], ["attendre", "Attendre", "ou repartir avant la Chambre", []]]]};
+const chx=k=>PIL.res['ch:'+k]||'',chFx=(k,v)=>((PILCH[k]||[0,[]])[1].find(o=>o[0]===v)||[])[3]||[];
+function pilChHTML(k){const [q,o]=PILCH[k],cur=chx(k);return `<div class="pilopt"><p class="aide">${t(q)}</p>${o.map(([v,l,sb])=>`<button class="btn${cur===v?' on':''}" data-pilch="${k}:${v}" aria-pressed="${cur===v}">${cur===v?'✓ ':''}${t(l)}<small>${t(sb)}</small></button>`).join('')}</div>`;}
+async function pilCh(k,v){const av=chx(k);if(av)await pilFx(optFx(chFx(k,av)),-1);
+ if(av===v)delete PIL.res['ch:'+k];else{PIL.res['ch:'+k]=v;await pilFx(optFx(chFx(k,v)),1);}
+ pilSauve();vueEve();}
+const pilVI=()=>{const S=((PILDB||{}).ch5||{}).res||{},J=joues(),q=equipe.filter(a=>!J.length||J.includes(a.id)),connu=q.some(a=>S['ag:signe:'+a.id])||S.s8;
+ return {signe:q.filter(a=>S['ag:signe:'+a.id]),vide:connu?q.filter(a=>!S['ag:signe:'+a.id]):[],offre:q.filter(a=>S['ag:offre:'+a.id]),marque:q.filter(a=>PIL.res['ag:marque:'+a.id]),entre:q.filter(a=>PIL.res['ag:entre:'+a.id])};};
+function pilDegre(){let d=0;const w=[],s8=PIL.res.s8==='r',feu=chx('feu'),sy=etat.synchro|0;
+ if(s8){d++;w.push('quelqu’un a été réveillé, +1');}if(chx('fin')==='deux'){d++;w.push('les deux voix se sont jointes, +1');}
+ if(!feu||feu==='non'){d--;w.push('personne n’a arrêté l’incendie, −1');}if(sy>=96){d--;w.push('synchronisation à '+sy+' %, −1');}
+ d=Math.max(-1,Math.min(1,d));return 'Le degré de cette fin\u00a0: '+['sévère','juste','clément'][d+1]+(w.length?' ('+w.join(' ; ')+')':'')+'. Ne l’annoncez pas.';}
+const PILD={ch1:{f:PILFAIRE1,r:PILRAPPEL1,res:PILRES1},ch2:{f:PILFAIRE2,r:{},res:PILRES2},ch3:{f:PILFAIRE3,r:{},res:PILRES3},ch4:{f:PILFAIRE4,r:{},res:PILRES4},ch5:{f:PILFAIRE5,r:{},res:PILRES5},ch6:{f:PILFAIRE6,r:{},res:PILRES6}};
 let PILFAIRE,PILRAPPEL,PILRES;function pilChap(){const d=PILD[CH]||PILD.ch1;PILFAIRE=d.f;PILRAPPEL=d.r;PILRES=d.res;}pilChap();
 const CHNEXT={ch1:['II','1','I'],ch2:['III','2','II'],ch3:['IV','3','III'],ch4:['V','4','IV'],ch5:['VI','5','V']};
-function finFaire(C){const n=CHNEXT[C.id]||['suivant','',C.numero];return ['L’écran de fin est projeté : la phase '+C.numero+' est terminée.','Lancez « Obey » (lien ci-dessous) pour le générique.','Avant la phase '+n[0]+', jouez l’intermède '+n[1]+' « Entre deux runs » : bouton ci-dessous (texte complet en fin du livre de la phase '+n[2]+').'];}
+function finFaire(C){if(C.id==='ch6')return ['L’écran de fin est projeté. La campagne est terminée.','Ne rallumez pas tout de suite. Quand quelqu’un se lève, c’est fini.','Lancez « Obey » (lien ci-dessous) pour le générique, si la table le veut.'];const n=CHNEXT[C.id]||['suivant','',C.numero];return ['L’écran de fin est projeté : la phase '+C.numero+' est terminée.','Lancez « Obey » (lien ci-dessous) pour le générique.','Avant la phase '+n[0]+', jouez l’intermède '+n[1]+' « Entre deux runs » : bouton ci-dessous (texte complet en fin du livre de la phase '+n[2]+').'];}
 function etapesParcours(){
  if(!M)return [];
  const C=M.chapitre,L=[];
@@ -1251,12 +1306,12 @@ function etapesParcours(){
    const A=s.alire.length?s.alire:[{titre:'',texte:[]}];
    const jk=(()=>{const i=A.findIndex((_,k)=>(PILFAIRE[id+':'+k]||{}).jet);return i<0?A.length-1:i;})();
    A.forEach((a,k)=>{const der=k===A.length-1,P=PILFAIRE[id+':'+k]||{f:['Lisez le texte projeté.']};
-    L.push({id:id+(k?':'+k:''),sn,sess,titre:a.titre&&A.length>1?nom+' · '+a.titre:nom+' · '+s.titre,lieu:s.lieu,faire:P.f,jouer:P.jouer,scene:id,jet:k===jk&&s.jet?id:null,vote:(PILRES[id]&&PILRES[id].libre&&der)||P.vote?id:null,ag:P.ag||null,eve:der&&s.eve&&s.eve.length,secrets:der?(s.secrets||[]):[],
+    L.push({id:id+(k?':'+k:''),sn,sess,titre:a.titre&&A.length>1?nom+' · '+a.titre:nom+' · '+s.titre,lieu:s.lieu,faire:P.f,jouer:P.jouer,scene:id,jet:k===jk&&s.jet?id:null,vote:(PILRES[id]&&PILRES[id].libre&&der)||P.vote?id:null,ag:P.ag||null,ch:P.ch||null,reg:P.reg||null,eve:der&&s.eve&&s.eve.length,secrets:der?(s.secrets||[]):[],
      proj:a.texte.length?()=>({ref:`lecture:${id}-${k}`,type:'lecture',titre:a.titre||s.titre,sous:s.lieu.replace(/^Lieu\s*:\s*/,''),texte:a.texte,image:a.image||s.images[0]?imgUrl(a.image||s.images[0]):''}):(s.images[0]?()=>itemImage(s.images[0]):null)});});
    s.transmissions.forEach((tr,i)=>L.push({id:id+':tr'+i,sn,sess,titre:nom+' · '+tr.titre.replace(/^[\/\s]+/,'').replace(/\s+/g,' ').replace(/^TRANSMISSION\s*•\s*/,'Transmission '),faire:['La transmission défile chez les Agents : laissez les joueurs la lire.','Elle s’adresse aux joueurs, pas aux personnages : ne la commentez pas.'],scene:id,url:tr.url,
     proj:()=>({ref:`transmission:${id}-${i}`,type:'transmission',titre:tr.titre.replace(/^[\/\s]+/,'').replace(/\s+/g,' ').replace(/^TRANSMISSION\s*•\s*/,'Transmission '),sous:'Transmission interceptée',lignes:tr.lignes})}));});
   const der=si===C.sessions.length-1;
-  L.push({id:'fin'+sn,sn,sess,titre:der?'Fin de la phase '+C.numero:'Fin de la session '+sn,actions:der?[['entre','Ouvrir l’intermède','ses histoires et les choix des Agents'],...(C.id==='ch1'?[]:[['interlivre','Lire l’intermède','dans le livre de la phase '+C.numero]])]:undefined,faire:der?finFaire(C):['L’écran de fin est projeté. Lancez « Obey » (lien ci-dessous) pour le générique.','Rien à noter : la console a gardé les jauges, les nuyens et le matériel.'],mus:'ob',proj:()=>itemPas('fin'+sn)});});
+  L.push({id:'fin'+sn,sn,sess,titre:der?'Fin de la phase '+C.numero:'Fin de la session '+sn,actions:der?C.id==='ch6'?[['interlivre','Relire les fins','dans le livre de la phase VI']]:[['entre','Ouvrir l’intermède','ses histoires et les choix des Agents'],...(C.id==='ch1'?[]:[['interlivre','Lire l’intermède','dans le livre de la phase '+C.numero]])]:undefined,faire:der?finFaire(C):['L’écran de fin est projeté. Lancez « Obey » (lien ci-dessous) pour le générique.','Rien à noter : la console a gardé les jauges, les nuyens et le matériel.'],mus:'ob',proj:()=>itemPas('fin'+sn)});});
  if(C.id==='ch3'){const mir=PIL.res.s6==='x',ot=mir?['s6:1','s9','epilogue:tr0']:['s9:1','epilogue:tr1'],E=id=>L.find(e=>e.id===id)||{};
   if(mir){E('s6').eve=E('s6:1').eve;E('s6').secrets=E('s6:1').secrets;}else{E('s9').eve=E('s9:1').eve;}
   return L.filter(e=>!ot.includes(e.id));}
@@ -1266,6 +1321,22 @@ function etapesParcours(){
   if(v.s6==='r'||v.s6==='x')ot.push('s6:2');else if(v.s6==='y')ot.push('s6:1');
   ['epilogue:tr0','epilogue:tr1','epilogue:tr2'].forEach((x,i)=>{if(i!==(n===0?2:n===N?1:0))ot.push(x);});
   return L.filter(e=>!ot.includes(e.id));}
+ if(C.id==='ch6'){const v=PIL.res,k=chx('krug'),f=chx('fin'),ot=[],V=pilVI(),noms=a=>a.map(prenom).join(', '),sy=Object.entries(v).reduce((n,[a,r])=>n+(/^s\d$/.test(a)?pilFxDe(a,r).filter(x=>x[0]==='sync').length:0),0);
+  L.forEach(e=>{e.faire=e.faire.slice();});const E=id=>L.find(e=>e.id===id)||{faire:[]};
+  if(k==='vivant')ot.push('s3:2','s4','s3:tr0');else ot.push('s4:1','s3:tr1');
+  if(chx('enfants')==='reste'){ot.push('s8:3');E('s8:2').jet='s8';E('s8:2').ch=['enfants','aide'];}
+  if(V.offre.length){E('prologue').faire.push('A accepté l’offre de Thorne en phase V : '+noms(V.offre)+'. Prenez ce joueur à part (encart « Suite de l’offre de Thorne »).');}
+  if(V.signe.length||V.vide.length){const x='D’après la phase V, ont signé la tablette : '+(noms(V.signe)||'personne')+'. Case laissée vide : '+(noms(V.vide)||'personne')+'.';E('s5').faire.push(x);E('s9').faire.push(x);}
+  if(V.marque.length)E('s9').faire.push('Porte la marque : '+noms(V.marque)+'.');
+  const g=(a,b)=>b.length?a+'='+b.map(x=>x.id).join(','):'';E('s5').lien=['Projeter le registre des lits','https://reremigno.github.io/Parasite_EVE/registre/?'+[g('signe',V.signe.filter(x=>!V.marque.includes(x))),g('vide',V.vide.filter(x=>!V.marque.includes(x))),g('marque',V.marque),chx('fehn')==='parti'?'fehn=1':''].filter(Boolean).join('&')];
+  E('s6:2').faire.push('Réglez la synchronisation à '+(91+sy)+' % : 91, plus un point par +1 reçu depuis le début de la phase.');
+  const T={rendre:['epilogue','epilogue:1'],non:['epilogue:tr0','epilogue:2'],deux:['epilogue:tr0','epilogue','epilogue:1'],taire:['epilogue:3'],sortie:['epilogue:4','epilogue:5'],attendre:['epilogue:6','epilogue:7']}[f]||[],tr={rendre:1,non:2,deux:2,taire:3,sortie:4,attendre:5}[f]||3;
+  const ep=[...T,...(V.entre.length?['epilogue:8']:[]),'epilogue:9','epilogue:10','epilogue:tr'+tr];
+  if(T.length)E(T[0]).faire.push(pilDegre());else E('epilogue:9').faire.unshift('Aucune réponse n’est cochée à la scène 9 : revenez-y pour obtenir la bonne fin.');
+  if(V.entre.length)E('epilogue:8').faire.push('Est entré : '+noms(V.entre)+'.');
+  const avant=L.filter(e=>!e.id.startsWith('epilogue')&&!ot.includes(e.id)),q=avant.findIndex(e=>e.id==='fin3'),fin=avant.splice(q,1);
+  const i=avant.findIndex(e=>e.id==='prologue:tr0');if(i>0){const [x]=avant.splice(i,1);avant.splice(avant.findIndex(e=>e.id==='prologue'),0,x);}
+  return [...avant,...ep.map(x=>L.find(e=>e.id===x)).filter(Boolean),...fin];}
  return L;
 }
 function itemPas(id){
@@ -1273,12 +1344,12 @@ function itemPas(id){
  if(id==='accueil')return {ref:'pas:accueil',type:'pas',titre:'Parasite EVE',sous:M?'Phase '+M.chapitre.numero+' · '+M.chapitre.titre:'',texte:['Bienvenue, Agents.','Scannez ce QR avec l’appareil photo de votre téléphone : vous suivrez la partie et relirez le Datalog à tout moment.'],qr:typeof lienTel==='function'?lienTel():''};
  if(id==='choix')return {ref:'pas:choix',type:'choix',titre:'Choisissez votre Agent',sous:'Six dossiers EVO · un par joueur',pris:joues()};
  let m=id.match(/^deb(\d)$/);if(m)return {ref:'pas:'+id,type:'pas',titre:'Session '+m[1],sous:st(+m[1]),texte:['Reconnexion au canal EVE…','Les Agents sont en ligne. La partie reprend.']};
- m=id.match(/^fin(\d)$/);if(m){const der=+m[1]===S.length;return {ref:'pas:'+id,type:'pas',titre:der?'Fin de la phase '+M.chapitre.numero:'Fin de la session '+m[1],sous:st(+m[1]),texte:der?(M.chapitre.id==='ch1'?['Le Pearl est à vous. IRIS veille.']:M.chapitre.id==='ch3'?['Vert. Vert. Vert.']:M.chapitre.id==='ch4'?['Est-ce qu’on vote, nous ?']:M.chapitre.id==='ch5'?['Le café était très bon.','Il ne vous l’avait jamais dit.']:['Tacoma continue. La pluie aussi.']).concat(['Fin de la phase '+M.chapitre.numero+' · '+M.chapitre.titre+'.']):['Vous êtes vivants. EVE veille.','À la prochaine session.']};}
+ m=id.match(/^fin(\d)$/);if(m){const der=+m[1]===S.length;return {ref:'pas:'+id,type:'pas',titre:der?'Fin de la phase '+M.chapitre.numero:'Fin de la session '+m[1],sous:st(+m[1]),texte:der?(M.chapitre.id==='ch1'?['Le Pearl est à vous. IRIS veille.']:M.chapitre.id==='ch3'?['Vert. Vert. Vert.']:M.chapitre.id==='ch4'?['Est-ce qu’on vote, nous ?']:M.chapitre.id==='ch5'?['Le café était très bon.','Il ne vous l’avait jamais dit.']:M.chapitre.id==='ch6'?['Bonjour.','Je t’entends.']:['Tacoma continue. La pluie aussi.']).concat(['Fin de la phase '+M.chapitre.numero+' · '+M.chapitre.titre+'.']):['Vous êtes vivants. EVE veille.','À la prochaine session.']};}
  if(id==='fin')return itemPas('fin1');
  return null;
 }
 // seuil du jet, ajusté par les résultats précédents (le prologue modifie la scène 1)
-function pilMod(sc){let d=0;Object.entries(PILRES).forEach(([k,R])=>{const r=PIL.res[k];if(!r)return;const fx=r==='x'||r==='y'?(R[r]||{}).fx||[]:R[r]||[];fx.forEach(f=>{if(f[0]==='seuil'&&f[1]===sc)d+=f[2];});});return d;}
+function pilMod(sc){let d=0;Object.entries(PILRES).forEach(([k,R])=>{const r=PIL.res[k];if(!r)return;const fx=r==='x'||r==='y'?(R[r]||{}).fx||[]:R[r]||[];fx.forEach(f=>{if(f[0]==='seuil'&&f[1]===sc)d+=f[2];});});Object.keys(PILCH).forEach(k=>{if(chx(k))chFx(k,chx(k)).forEach(f=>{if(f[0]==='seuil'&&f[1]===sc)d+=f[2];});});return d;}
 function pilJet(s){const j=s.jet,d=pilMod(s.id),S=j.seuil+d;
  const lab=anarchy()?`${CMAP[j.competence]||j.competence}, ${SUC[S]||Math.max(1,S-4)} succès`:(sr5()||sr6())?`${(((sr5()?C5:C6)[j.competence])||[j.competence])[0]}, seuil ${SEUIL5[S]||Math.max(1,S-5)}`:`${j.competence}, seuil ${S}`;
  const J=joues(),cand=(j.assets||[]).map(agentPour).filter(Boolean),dispo=J.length?cand.filter(a=>J.includes(a.id)):cand;
@@ -1287,6 +1358,7 @@ function pilJet(s){const j=s.jet,d=pilMod(s.id),S=j.seuil+d;
 function pilFxTxt(fx){const J=joues(),n=(J.length||equipe.length);
  return fx.map(f=>{if(f[0]==='rel'){const o=(f[1]==='f'?M.puissances:M.visages)[f[2]];return o?`${(o.nom||f[2]).replace(/\s*\(.*\)$/,'')} ${f[3]>0?'+':'−'}${Math.abs(f[3])}`:'';}
   if(f[0]==='ny')return `${f[1]>0?'+':'−'}${Math.abs(f[1]).toLocaleString('fr-FR')} ¥ par Agent`;
+  if(f[0]==='sync')return 'synchronisation d’EVE +'+f[1];
   if(f[0]==='nys')return `+${f[1].toLocaleString('fr-FR')} ¥ par signataire`;
   if(f[0]==='nyp')return `${f[1]>0?'+':'−'}${Math.abs(f[1]).toLocaleString('fr-FR')} ¥ pour l’équipe (${Math.round(Math.abs(f[1])/n)} ¥ chacun)`;
   if(f[0]==='mat'){const x=window.EVE_ETAPES&&EVE_ETAPES.info(f[1]);return x?'fiches : '+x.quoi.toLowerCase():'';}
@@ -1300,6 +1372,7 @@ async function pilFx(fx,sg){
   if(f[0]==='rel'){const src=f[1]==='f'?M.puissances:M.visages,o=src[f[2]];if(!o)continue;o.relation=Math.max(-2,Math.min(2,(o.relation||0)+sg*f[3]));await sauverUn(f[1]==='f'?'mj/puissances':'mj/visages',src,f[2]);}
   else if(f[0]==='ny'||f[0]==='nyp'){const v=f[0]==='ny'?f[1]:Math.round(f[1]/qui.length);qui.forEach(a=>{const m=equipeMJ[a.id]=equipeMJ[a.id]||{};m.nuyens=Math.max(0,(m.nuyens??500)+sg*v);});ny=true;}
   else if(f[0]==='nys'){pilSignes().forEach(a=>{const m=equipeMJ[a.id]=equipeMJ[a.id]||{};m.nuyens=Math.max(0,(m.nuyens??500)+sg*f[1]);});ny=true;}
+  else if(f[0]==='sync')await majSync(sg*f[1]);
   else if(f[0]==='mat')await setEtape(f[1],sg>0);}
  if(ny)await sauverNuyens();}
 const pilFxDe=(sc,r)=>{const R=PILRES[sc];if(!R||!r)return [];return r==='x'||r==='y'?(R[r]?R[r].fx:[]):(R[r]||[]);};
@@ -1346,7 +1419,7 @@ function parcoursHTML(){
  const J=joues(),sec=(e.secrets||[]).filter(x=>{const a=equipe.find(q=>prenom(q).toLowerCase()===x.agent.toLowerCase());return !J.length||!a||J.includes(a.id);});
  const secH=sec.map(x=>`<details class="pilsec"><summary>Secret de ${t(x.agent)} à effleurer</summary><div>${paras(x.texte)}</div></details>`).join('');
  const act=(e.actions||[]).map(([k,lab,sous])=>`<button class="btn" data-pasact="${esc(k)}">${t(lab)}<small>${t(sous)}</small></button>`).join('')
-  +(e.url?lienPlus(e.url,'▶','Lancer la transmission animée','plein écran, en plus'):'')
+  +(e.url?lienPlus(e.url,'▶','Lancer la transmission animée','plein écran, en plus'):'')+(e.lien?lienPlus(e.lien[1],'▶',e.lien[0],'à projeter, dans un nouvel onglet'):'')
   +(e.eve&&s?`<button class="btn" data-pasact="eve:${esc(s.id)}">Message d’EVE<small>si les Agents hésitent</small></button>`:'');
  if(e.eve&&s)reg({ref:`eve:${s.id}`,type:'lecture',titre:'Message d’EVE',sous:'Commlink jetable · canal chiffré',texte:[...s.eve,'— EVE']});
  // barre : un segment par étape, regroupé par session
@@ -1355,7 +1428,7 @@ function parcoursHTML(){
  <h2 class="piltitre">${t(e.titre)}</h2>${e.lieu?`<p class="pillieu">${t(e.lieu.replace(/^Lieu\s*:\s*/,''))}</p>`:''}${proj}
  <ol class="pas">${e.faire.map(x=>`<li>${t(x)}</li>`).join('')}</ol>${pilMus(e.mus,s&&!e.id.includes(':tr')&&!/:\d/.test(e.id)?s:null)}${e.rappel?`<div class="blk lirebox pillire"><h3>Rappel à lire à voix haute</h3>${paras(e.rappel)}</div>`:''}${nov}${ag}${qr}${enc}
  ${s&&e.jouer?pilJouer(s,e.jouer):''}${secH}
- ${e.jet&&s?pilJet(s)+pilResHTML(s):e.vote&&s?pilResHTML(s):''}${(e.ag||[]).map(pilAgHTML).join('')}
+ ${e.jet&&s?pilJet(s)+pilResHTML(s):e.vote&&s?pilResHTML(s):''}${(e.ch||[]).map(pilChHTML).join('')}${(e.ag||[]).map(pilAgHTML).join('')}
  ${act?`<div class="ligne" style="margin-top:12px">${act}</div>`:''}
  <div class="ligne pasnav"><button class="btn" data-pasn="${pasN-1}" ${pasN?'':'disabled'}>‹ Précédente<small>${pasN?t(L[pasN-1].titre):'début'}</small></button>${e.scene?`<button class="lienmini" data-pilvoir="1">${pilVoir?'masquer la scène complète':'voir la scène complète'}</button>`:''}<button class="btn on" data-pasn="${pasN+1}" ${pasN<L.length-1?'':'disabled'}>Étape suivante ›<small>${pasN<L.length-1?t(L[pasN+1].titre)+(L[pasN+1].proj?' · projetée aux Agents':''):'fin de la phase'}</small></button></div></div>`;
 }
@@ -1368,7 +1441,7 @@ async function allerPas(n){const L=etapesParcours();if(!L.length)return;const av
 async function actionPas(k){
  if(k==='connex'){$('bconnex').click();return;}
  if(k==='qrtel'){$('bqr').click();return;}
- if(k==='interlivre'){const L=livreDe(M.chapitre.pdf);if(L)ouvrirLivre(L,{ch2:61,ch3:48,ch4:65,ch5:61}[CH]||1);return;}
+ if(k==='interlivre'){const L=livreDe(M.chapitre.pdf);if(L)ouvrirLivre(L,{ch2:61,ch3:48,ch4:65,ch5:61,ch6:59}[CH]||1);return;}
  if(k==='entre'){INTERSEL=EVE_INTER.deLaPhase(CH);onglet='entre';choix=null;vueEve();window.scrollTo(0,0);return;}
  const p=itemPas(k);if(p){if(etat.montre&&etat.montre.ref===p.ref){await refermer();}else await montrer(p);return;}
  let it=items.get(k);
@@ -1389,7 +1462,7 @@ function rendrePas(it){return `<div class="panneau lecture fiche accueil"><div c
 function ongletRuns(){
  const C=M.chapitre;
  const nomSc=id=>id==='ouverture'?'Ouverture':id==='prologue'?'Prologue':id==='epilogue'?'Épilogue':'Scène '+M.scenes[id].num;
- let h=`<div class="theme-sw phasesw" role="group" aria-label="Phase en cours, pour toute la table"><span class="lbl">Phase de la table</span>${PHASES.map(([c,n,tt])=>`<button class="btn${CH===c?' on':''}" data-chap="${c}" aria-pressed="${CH===c}">Phase ${n}<small>${tt}</small></button>`).join('')}</div>${window.EVE_INTER&&EVE_INTER.intermedes&&EVE_INTER.intermedes.length?`<button class="btn interacces" data-allerA="entre">Intermèdes · « Entre deux runs »<small>${etat.intermede?'intermède '+etat.intermede.slice(1)+' ouvert aux Agents · appliquer leurs choix':'l’intermède '+EVE_INTER.deLaPhase(CH).slice(1)+' se joue à la fin de cette phase'}</small></button>`:''}<div class="kick">PHASE ${t(C.numero)}</div><h1 class="ongt"><span class="surligne">${t(C.titre)}</span></h1>${(chargerEntre(),notesInter(C.numero))}${eveBtn('runs')}
+ let h=`<div class="theme-sw phasesw" role="group" aria-label="Phase en cours, pour toute la table"><span class="lbl">Phase de la table</span>${PHASES.map(([c,n,tt])=>`<button class="btn${CH===c?' on':''}" data-chap="${c}" aria-pressed="${CH===c}">Phase ${n}<small>${tt}</small></button>`).join('')}</div>${window.EVE_INTER&&EVE_INTER.intermedes&&EVE_INTER.intermedes.length?`<button class="btn interacces" data-allerA="entre">Intermèdes · « Entre deux runs »<small>${etat.intermede?'intermède '+etat.intermede.slice(1)+' ouvert aux Agents · appliquer leurs choix':(CH==='ch6'?'ils se jouent entre les phases I à VI':'l’intermède '+EVE_INTER.deLaPhase(CH).slice(1)+' se joue à la fin de cette phase')}</small></button>`:''}<div class="kick">PHASE ${t(C.numero)}</div><h1 class="ongt"><span class="surligne">${t(C.titre)}</span></h1>${(chargerEntre(),notesInter(C.numero))}${eveBtn('runs')}
  `;
  if(niveau!=='expert'){h+=parcoursHTML();if(pilVoir)h+=`<div class="pilvoir">`+(sceneCourante==='ouverture'?vueOuverture():vueScene(M.scenes[sceneCourante]))+`</div>`;return h;}
  h+=`<details><summary>Résumé et livre du MJ</summary><div>${paras(C.synopsis)}<p>${C.pdf?`<a href="${esc(C.pdf)}" target="_blank" rel="noopener">Lire la phase complète ›</a>`:'PDF de la phase&nbsp;: bientôt disponible.'}</p></div></details><details class="matdet"><summary>Matériel des Agents · fiches des joueurs</summary><div>${materielHTML()}</div></details>`;
@@ -1498,7 +1571,7 @@ function ficheJeu(v){const j=v.jeu,r=v.relation||0;
  <div class="fjr">${[-2,-1,0,1,2].map(n=>`<div class="${n===r?'on':''}"><b>${n>0?'+':''}${n}</b><span>${t((j.reac||{})[String(n)]||'')}</span></div>`).join('')}</div></div>`;}
 function ongletVisages(){
  const titreFiche=x=>/^[A-ZÀ-ÖØ-Ý«»’'\s.\-—]+$/.test(x)&&x.length<60;
- const nomScene=id=>!id||!M.scenes[id]?'':id==='prologue'?'Prologue':id==='epilogue'?'Épilogue':'Scène '+M.scenes[id].num;const nomSc=v=>(v.ch||'ch1')!==CH?'Phase '+({ch1:'I',ch2:'II',ch3:'III',ch4:'IV',ch5:'V'}[v.ch||'ch1']):nomScene(v.scene);
+ const nomScene=id=>!id||!M.scenes[id]?'':id==='prologue'?'Prologue':id==='epilogue'?'Épilogue':'Scène '+M.scenes[id].num;const nomSc=v=>(v.ch||'ch1')!==CH?'Phase '+({ch1:'I',ch2:'II',ch3:'III',ch4:'IV',ch5:'V',ch6:'VI'}[v.ch||'ch1']):nomScene(v.scene);
  return `<h1 class="ongt"><span class="surligne">Contacts</span></h1>${eveBtn('visages')}${contactsInterHTML()}<div class="contacts">`+Object.entries(M.visages).filter(([id,v])=>!v.absent&&chOk(v)).sort(([,a],[,b])=>((b.ch||'ch1')===CH)-((a.ch||'ch1')===CH)).map(([id,v])=>{
   const f=(Array.isArray(v.fiche)?v.fiche:[]).filter((x,i)=>!(i===0&&titreFiche(x)));
   return `<article class="contact${v.mort?' mortcarte':''}"><div class="ctop"><span class="portr">${v.image?`<img src="${esc(v.image)}" alt="">`:'<div class="ph">portrait<br>à venir</div>'}${v.mort?tampon():''}</span><div class="cid"><b>${t(v.nom)}</b><span class="cmeta">${[v.meta,v.role].filter(Boolean).map(t).join(' · ')}</span><span class="ctags">${v.niveau?`<i>Niveau ${v.niveau}</i>`:''}${nomSc(v)?`<i>${t(nomSc(v))}</i>`:''}${connu('visage:'+id)?'<i class="on">connu des Agents</i>':''}</span></div>${oeil(itemVisage(id))}</div><p class="cleg">${v.legende?`<span>Légende publique&nbsp;: ${t(v.legende)}</span>`:'<span class="vide">Pas de légende publique pour le portrait.</span>'}</p>${jauge('c',id,v,v.nom)}${niveau==='expert'&&v.jeu?ficheJeu(v):''}${edBtn('visage:'+id,'modifier nom, fiche et légende')}<button class="btn petit" data-mort="c:${esc(id)}" style="margin:6px 0 0">${v.mort?'Annuler le tampon':'Mort au combat'}<small>${v.mort?'le contact redevient vivant':'tampon « '+TAMPON+' » sur son portrait'}</small></button><details class="cfiche"${niveau==='expert'?' open':''}><summary>Fiche · ${t(v.nom.replace(/\s*«.*?»\s*/g,' ').trim())}</summary><div>${f.length?parasF(f):'<p class="vide">Fiche à venir.</p>'}</div></details></article>`;}).join('')+'</div>';
@@ -1516,7 +1589,7 @@ const PRED=[
  {n:3,titre:'L’Artefact de Glow City',p:58.9,pdf:'./livres/Parasite_EVE_Phase_III_v1.2.pdf',info:'Livre du MJ · v1.2 · 60 pages · PDF'},
  {n:4,titre:'La Reine des Profondeurs',p:44.6,pdf:'./livres/Parasite_EVE_Phase_IV_v1.0.pdf',info:'Livre du MJ · v1.0 · 77 pages · PDF'},
  {n:5,titre:'Le Réveil du Prophète',p:31.0,pdf:'./livres/Parasite_EVE_Phase_V_v1.0.pdf',info:'Livre du MJ · v1.0 · 73 pages · PDF'},
- {n:6,titre:'La Voix de la Mère',p:19.8}];
+ {n:6,titre:'La Voix de la Mère',p:19.8,pdf:'./livres/Parasite_EVE_Phase_VI_v1.0.pdf',info:'Livre du MJ · v1.0 · 90 pages · PDF'}];
 const ROM=['','I','II','III','IV','V','VI','VII'];
 const MATERIEL=[
  {pdf:'./livres/Protocole_EVE_Le_Manuel_de_l_Agent_v2.1.pdf',img:'manuel',n:'Règles · Protocole EVE',titre:'Le Manuel de l’Agent',info:'Livret de règles · v2.1 · 28 pages · PDF'},
@@ -1605,6 +1678,7 @@ $('centre').addEventListener('click',async e=>{
  const ev=e.target.closest('[data-eve]');if(ev){ouvrirEve(ev.dataset.eve);return;}
  const edc=e.target.closest('[data-edit]');if(edc){ouvrirEdit(edc.dataset.edit);return;}const fc=e.target.closest('[data-faction]');if(fc){editerFaction(fc.dataset.faction);return;}
  const plr=e.target.closest('[data-pilres]');if(plr){pilResultat(plr.dataset.pilsc,plr.dataset.pilres);return;}
+ const plc=e.target.closest('[data-pilch]');if(plc){const [k,v]=plc.dataset.pilch.split(':');pilCh(k,v);return;}
  const pla=e.target.closest('[data-pilag]');if(pla){const [k,id]=pla.dataset.pilag.split(':');pilAg(k,id);return;}
  const plo=e.target.closest('[data-pilopt]');if(plo){pilOpt(plo.dataset.pilsc,+plo.dataset.pilopt);return;}
  if(e.target.closest('[data-pilvoir]')){pilVoir=!pilVoir;vueEve();return;}
@@ -1662,7 +1736,7 @@ async function setRegles(v){try{await db.doc('public/etat').update({regles:v});}
 $('regeve').onclick=()=>setRegles('eve');$('regana').onclick=()=>setRegles('anarchy');$('regsr5').onclick=()=>setRegles('sr5');$('regsr6').onclick=()=>setRegles('sr6');
 $('nivdeb').onclick=()=>setNiveau('debutant');$('nivxp').onclick=()=>setNiveau('expert');majNiveau();
 $('liberer').onclick=()=>{choix=null;refermer();};
-async function majSync(d){const v=Math.max(0,Math.min(100,(etat.synchro|0)+d));try{await db.doc('public/etat').update({synchro:v});}catch(e){alerte('Écriture refusée');}}
+async function majSync(d){const v=Math.max(0,Math.min(100,(etat.synchro|0)+d));etat.synchro=v;try{await db.doc('public/etat').update({synchro:v});}catch(e){alerte('Écriture refusée');}}
 $('syncm').onclick=()=>majSync(-5);$('syncm1').onclick=()=>majSync(-1);$('syncp1').onclick=()=>majSync(1);$('syncp').onclick=()=>majSync(5);
 const lienRunners=URL_ARTEFACT+'#runners';
 // QR unique des téléphones. Copie GitHub (sans base partagée) : il emporte aussi l'état du matériel, lu ensuite par les fiches du téléphone.
@@ -1804,7 +1878,7 @@ document.addEventListener('click',async e=>{
 });
 
 // ---------- sauvegarde et restauration (.json) ----------
-async function idsMJ(){const out=['meta','equipe','eve','images','visages','lieux','puissances','planque','entre','pilote'];for(const ch of ['ch1','ch2','ch3','ch4','ch5']){const C=await db.doc('mj/'+ch).get();if(!C.exists)continue;out.push(ch,ch+'-correctifs',...(C.data().ordre||[]).map(o=>ch+'-'+o));}return out;}
+async function idsMJ(){const out=['meta','equipe','eve','images','visages','lieux','puissances','planque','entre','pilote'];for(const ch of ['ch1','ch2','ch3','ch4','ch5','ch6']){const C=await db.doc('mj/'+ch).get();if(!C.exists)continue;out.push(ch,ch+'-correctifs',...(C.data().ordre||[]).map(o=>ch+'-'+o));}return out;}
 async function sauvegarder(){const msg=$('svmsg');try{if(msg)msg.textContent='Préparation…';
  const out={format:'parasite-eve-console',version:1,date:new Date().toISOString(),mj:{},public:{},equipe:[],carnet:[]};
  for(const id of await idsMJ()){const d=await db.doc('mj/'+id).get();if(d.exists)out.mj[id]=JSON.parse(JSON.stringify(d.data()));}
@@ -2000,7 +2074,7 @@ function fermerCartePlein(){const ov=document.getElementById('carteplein');if(!o
 document.addEventListener('click',e=>{const b=e.target.closest('[data-plein]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const h=b.closest('.holo');if(h)ouvrirCartePlein(h);},true);
 
 // ---------- lecteur des livres du MJ dans la console (pages en images : marche partout, même hors ligne) ----------
-const LIVRES={'./livres/Parasite_EVE_Phase_I_v3.10.pdf':{dir:'./livres/ch1/',n:117,titre:'Phase I · Les Fantômes de Tacoma'},'./livres/Protocole_EVE_Le_Manuel_de_l_Agent_v2.1.pdf':{dir:'./livres/manuel/',n:28,titre:'Protocole EVE · Le Manuel de l’Agent'},'./livres/Fiche_Agent_Protocole_EVE_A4.pdf':{dir:'./livres/fiche/',n:1,titre:'Fiche d’Agent vierge · A4'},'./livres/Parasite_EVE_Phase_II_v1.10.pdf':{dir:'./livres/ch2/',n:73,titre:'Phase II · Les Amants des Docklands'},'./livres/Parasite_EVE_Phase_III_v1.2.pdf':{dir:'./livres/ch3/',n:60,titre:'Phase III · L’Artefact de Glow City'},'./livres/Parasite_EVE_Phase_IV_v1.0.pdf':{dir:'./livres/ch4/',n:77,titre:'Phase IV · La Reine des Profondeurs'},'./livres/Parasite_EVE_Phase_V_v1.0.pdf':{dir:'./livres/ch5/',n:73,titre:'Phase V · Le Réveil du Prophète'}};
+const LIVRES={'./livres/Parasite_EVE_Phase_I_v3.10.pdf':{dir:'./livres/ch1/',n:117,titre:'Phase I · Les Fantômes de Tacoma'},'./livres/Protocole_EVE_Le_Manuel_de_l_Agent_v2.1.pdf':{dir:'./livres/manuel/',n:28,titre:'Protocole EVE · Le Manuel de l’Agent'},'./livres/Fiche_Agent_Protocole_EVE_A4.pdf':{dir:'./livres/fiche/',n:1,titre:'Fiche d’Agent vierge · A4'},'./livres/Parasite_EVE_Phase_II_v1.10.pdf':{dir:'./livres/ch2/',n:73,titre:'Phase II · Les Amants des Docklands'},'./livres/Parasite_EVE_Phase_III_v1.2.pdf':{dir:'./livres/ch3/',n:60,titre:'Phase III · L’Artefact de Glow City'},'./livres/Parasite_EVE_Phase_IV_v1.0.pdf':{dir:'./livres/ch4/',n:77,titre:'Phase IV · La Reine des Profondeurs'},'./livres/Parasite_EVE_Phase_V_v1.0.pdf':{dir:'./livres/ch5/',n:73,titre:'Phase V · Le Réveil du Prophète'},'./livres/Parasite_EVE_Phase_VI_v1.0.pdf':{dir:'./livres/ch6/',n:90,titre:'Phase VI · La Voix de la Mère'}};
 const livreDe=h=>{if(!h)return null;const k=Object.keys(LIVRES).find(p=>h===p||h.endsWith(p.slice(1)));return k?{pdf:k,...LIVRES[k]}:null;};
 function ouvrirLivre(L,page){fermerLivre();let larg=100;
  const ov=document.createElement('div');ov.id='pdfvue';ov.setAttribute('role','dialog');ov.setAttribute('aria-label',L.titre);
