@@ -596,7 +596,7 @@ details>div p{margin:0 0 8px}
  </div>
 </div>
 
-<div class="verpied hidden" id="verpied" aria-hidden="true">Console v089 · édition autonome · 24 déc. 2026</div>
+<div class="verpied hidden" id="verpied" aria-hidden="true">Console v090 · édition autonome · 24 déc. 2026</div>
 <dialog id="fen" aria-labelledby="fentitre"><header><span id="fenkick">EVE · CONNEXION</span><button class="xclose" id="fenfermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="fencorps"></div></dialog>
 <dialog id="evebox" aria-labelledby="evetitre"><header><span>TRANSMISSION · EVE → M. JOHNSON</span><button class="xclose" id="evefermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="evecorps"></div></dialog>
 <script src="./data/donnees.js?v=088"></script>
@@ -974,8 +974,9 @@ function ongletChang(){
  <details class="regdet"><summary>Pendant la partie<small>ce que voient les Agents, « Libérer l’écran », ambiance, génériques</small></summary><div id="regieslot"></div></details>
  <h2 class="sect">Paramètres de la campagne</h2><div id="reglageslot"></div>
  <h2 class="sect">Sauvegarde de la campagne</h2><div class="blk" style="max-width:860px"><p style="margin:0 0 10px">Un fichier <b>.json</b> garde tout l’état de la campagne : scènes et textes modifiés, contacts et jauges de relation, factions, lieux et positions sur la carte, nuyens, fiches de l’équipe, Datalog, images ajoutées, ce qui est montré aux Agents, l’avancement du pilote, les intermèdes (textes modifiés et choix appliqués). Sauvegardez à la fin de chaque session.</p>
- <div class="ligne"><button class="btn on" data-sauvegarde>Sauvegarder<small>télécharger le fichier .json</small></button>${STOCKAGE_LOCAL?'<button class="btn" data-reinit>Repartir de zéro<small>effacer la campagne de cet ordinateur</small></button>':''}<label class="btn">Restaurer<small>depuis un fichier .json</small><input type="file" accept="application/json,.json" data-restaure style="position:absolute;opacity:0;width:1px;height:1px"></label><span class="aide" id="svmsg" role="status"></span></div>
+ <div class="ligne"><button class="btn on" data-sauvegarde>Sauvegarder<small>télécharger le fichier .json</small></button><label class="btn">Restaurer<small>depuis un fichier .json</small><input type="file" accept="application/json,.json" data-restaure style="position:absolute;opacity:0;width:1px;height:1px"></label><span class="aide" id="svmsg" role="status"></span></div>
  <p class="aide" style="margin:10px 0 0">Les images restent hébergées dans la console : le fichier garde leurs adresses, pas les images elles-mêmes. Restaurer remplace l’état actuel de la console par celui du fichier.</p></div>
+ <h2 class="sect">Nouvelle campagne</h2><div class="blk" style="max-width:860px"><p style="margin:0 0 10px">Pour rejouer avec une autre table, ou après un essai&nbsp;: la partie repart de la phase&nbsp;I. Vos textes et vos images restent en place.</p><button class="btn" data-raz>Remettre la campagne à zéro<small>voir ce qui sera effacé</small></button></div>
  <h2 class="sect">Banque d’images</h2><p class="aide" style="margin:0 0 10px">Toutes les images de la campagne, rangées par casier. Chacune peut être montrée à l’œil, même hors scène.</p>${banqueHTML()}`;
 }
 
@@ -1906,8 +1907,35 @@ async function restaurer(){const o=SVFICHIER;if(!o)return;$('fen').close();const
   for(const c of o.carnet||[]){const {_id,...r}=c;if(_id)await db.collection('carnet').doc(_id).set(r);}
   SVFICHIER=null;await chargerMJ();const m2=$('svmsg');if(m2)m2.textContent='Sauvegarde restaurée.';}
  catch(e){alerte('Restauration interrompue ('+(e.code||e.message||e)+')');}}
-document.addEventListener('click',e=>{if(e.target.closest('[data-reinit]')){if(confirm('Effacer toute la campagne enregistrée dans ce navigateur et repartir du chapitre 1 neuf ? Pensez à sauvegarder avant.'))window.reinitialiserBaseLocale&&window.reinitialiserBaseLocale();return;}if(e.target.closest('[data-sauvegarde]'))sauvegarder();else if(e.target.closest('[data-restaurer]'))restaurer();else if(e.target.closest('[data-annulersv]')){SVFICHIER=null;$('fen').close();}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-sauvegarde]'))sauvegarder();else if(e.target.closest('[data-restaurer]'))restaurer();else if(e.target.closest('[data-annulersv]')){SVFICHIER=null;$('fen').close();}});
 document.addEventListener('change',e=>{const i=e.target.closest('input[data-restaure]');if(i&&i.files&&i.files[0]){lireSauvegarde(i.files[0]);i.value='';}});
+// ---------- remise à zéro : on efface la partie jouée, on garde les textes, les images, la carte et les personnages créés ----------
+const RELINI={v:{chang:1},f:{evo:1,mct:-1}}; // relations au premier jour de la campagne
+function ouvrirRaz(){ouvrirFen('EVE · REMISE À ZÉRO',`<h2 id="fentitre">Recommencer la campagne depuis le début ?</h2>
+ <p><b>Ce qui sera effacé</b>, pour vous comme pour les Agents&nbsp;:</p>
+ <ul><li>l’avancement des six phases, les résultats des jets et les choix ;</li><li>les intermèdes joués et leurs effets ;</li><li>le Datalog et ce qui est affiché à l’écran ;</li><li>les jauges de relation, les contacts gagnés et les morts ;</li><li>les nuyens (500&nbsp;¥ par Agent), le matériel débloqué, les Agents choisis ;</li><li>la synchronisation d’EVE.</li></ul>
+ <p><b>Ce qui sera gardé</b>&nbsp;: vos textes modifiés, vos images, vos lieux sur la carte, les personnages que vous avez créés, le système de règles et vos réglages.</p>
+ <p>Il n’y a pas de retour en arrière sans sauvegarde.</p>
+ <div class="ligne"><button class="btn on" data-sauvegarde>Sauvegarder d’abord<small>télécharger le fichier .json</small></button><button class="btn" data-razok>Remettre à zéro<small>la partie recommence à la phase I</small></button><button class="btn" data-annulersv>Annuler<small>ne rien changer</small></button></div>
+ ${STOCKAGE_LOCAL?`<p class="aide" style="margin:14px 0 6px">Pour retrouver aussi les textes d’origine et retirer vos ajouts de cet ordinateur&nbsp;:</p><button class="btn petit" data-razusine>Tout effacer, textes et ajouts compris</button>`:''}
+ <p class="aide" style="margin:12px 0 0">Les fiches ouvertes sur les téléphones gardent leurs points de vie et leurs notes&nbsp;: chaque joueur efface la sienne.</p>`);}
+function viderNavigateur(){try{Object.keys(localStorage).filter(k=>/^eve-(pas|pil)(-ch\d)?$|^eve-(etapes|vu|parcours|ch|fiche)$|^(protocole_eve_fiche_v1|sr5_fiche|sr6_fiche|anarchy_fiche)/.test(k)).forEach(k=>localStorage.removeItem(k));}catch(e){}}
+async function remettreAZero(){$('fen').close();const dire=x=>{const m=$('svmsg');if(m)m.textContent=x;};
+ try{dire('Remise à zéro…');const lire=async p=>{const d=await db.doc(p).get();return d.exists?JSON.parse(JSON.stringify(d.data())):null;};
+  viderNavigateur();choix=null;pilVoir=false;CH='ch1';pilChap();PIL={res:{}};pasN=0;
+  PILDB=Object.fromEntries(['ch1','ch2','ch3','ch4','ch5','ch6'].map(c=>[c,{pas:0,res:{}}]));await db.doc('mj/pilote').set(PILDB);
+  M.entre={_journal:{}};await db.doc('mj/entre').set(M.entre);
+  const eq=(await lire('mj/equipe'))||{items:{}};Object.values(eq.items||{}).forEach(m=>{delete m.nuyens;delete m.mort;});await db.doc('mj/equipe').set(eq);
+  for(const [p,ini] of [['mj/visages',RELINI.v],['mj/puissances',RELINI.f]]){const d=await lire(p);if(!d||!d.items)continue;
+   Object.entries(d.items).forEach(([id,o])=>{if(o.origine){delete d.items[id];return;}o.relation=ini[id]||0;delete o.mort;delete o.absent;if(o.horloge)o.horloge=0;});await db.doc(p).set(d);}
+  for(const c of [...carnet])await db.collection('carnet').doc(refId(c.ref||'')).delete();
+  await db.doc('public/positions').set({items:{}});
+  await db.doc('public/etat').set({chapitre:'ch1',chapitreTitre:'Phase I · Les fantômes de Tacoma',joues:[],montre:null,pas:null,intermede:null,etapes:'',synchro:0,regles:(etat&&etat.regles)||'eve'});
+  await chargerMJ();dire('Campagne remise à zéro. Bonne première session.');}
+ catch(e){dire('');alerte('Remise à zéro interrompue ('+(e.code||e.message||e)+'). Relancez-la, ou restaurez votre sauvegarde.');}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-raz]')){ouvrirRaz();return;}
+ const k=e.target.closest('[data-razok]');if(k){if(confirmer(k,'cliquer encore pour effacer la partie'))remettreAZero();return;}
+ const u=e.target.closest('[data-razusine]');if(u&&confirmer(u,'cliquer encore : textes et ajouts seront perdus')){viderNavigateur();window.reinitialiserBaseLocale&&window.reinitialiserBaseLocale();}});
 // ---------- son de transmission (novela) ----------
 let AC=null;const sonOn=()=>{try{return localStorage.getItem('eve-son')==='1';}catch(e){return false;}};
 function bip(){if(!sonOn())return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t0=AC.currentTime;
