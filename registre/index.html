@@ -60,6 +60,7 @@ dialog .c{display:block;padding:5px 0;white-space:normal;color:inherit}dialog .o
 <label class="c"><input type="checkbox" id="tala"> Winona et Elan sont restés chez Tala</label>
 <label class="c"><input type="checkbox" id="frere"> EVE a promis à Sasha qu’elle verrait son frère</label>
 <label class="c"><input type="checkbox" id="k919"> Kofi a effacé 919</label>
+<label class="c"><input type="checkbox" id="noor"> Noor Salibi n’a pas été aidée</label>
 <label class="c"><input type="checkbox" id="loke"> Loke a franchi la porte blanche</label>
 <button class="ok">Fermer</button></form></dialog>
 <script>
@@ -75,7 +76,7 @@ const prng=(i,k,m)=>al(i*7+k)%m;
 const ddn=i=>{const m=['janvier','février','mars','avril'];if(i>51847){const k=prng(i,5,3);return (1+prng(i,6,k===2?16:28))+' '+m[k+1]}const k=prng(i,5,2)+2;return (1+prng(i,6,k===3?17:31))+' '+m[k]};
 const D1=d=>d.replace(/^1 /,'1er ');
 let R={ag:{}};
-try{const q=new URLSearchParams(location.search);const l=k=>(q.get(k)||'').split(',').filter(Boolean);l('signe').forEach(a=>R.ag[a]='s');l('vide').forEach(a=>R.ag[a]='v');l('marque').forEach(a=>R.ag[a]='m');['fehn','tala','frere','k919','loke'].forEach(k=>{if(q.has(k))R[k]=1});if(!q.toString())R={...R,...JSON.parse(localStorage.getItem('pe-registre')||'{}')}}catch(e){}
+try{const q=new URLSearchParams(location.search);const l=k=>(q.get(k)||'').split(',').filter(Boolean);l('signe').forEach(a=>R.ag[a]='s');l('vide').forEach(a=>R.ag[a]='v');l('marque').forEach(a=>R.ag[a]='m');['fehn','tala','frere','k919','loke','noor'].forEach(k=>{if(q.has(k))R[k]=1});if(!q.toString())R={...R,...JSON.parse(localStorage.getItem('pe-registre')||'{}')}}catch(e){}
 const FIX={};let FIN=[];
 function regler(){
  for(const k in FIX)delete FIX[k];
@@ -88,6 +89,7 @@ function regler(){
  FIX[52004]={nom:'Le boulanger',ou:'Profondeurs, niveau 2',le:'9 février',m:'Se lève à trois heures. Se recouche.'};
  FIX[53390]={nom:'Le tailleur',ou:'Profondeurs, niveau 2',le:'27 mars',m:'A repris trois ourlets avant de s’endormir.'};
  FIX[54466]={nom:'Stomak (la mère)',ou:'Profondeurs, niveau 3',le:'11 avril',m:'Demande des nouvelles de Dahlia.'};
+ FIX[56021]={nom:'Pike, Desmond',ou:'Le cabinet',le:'14 avril',m:'A tenu la porte aux autres.'};FIX[56022]={nom:'Banks, Teodor',ou:'Le cabinet',le:'14 avril',m:'Deux lits. Il disait qu’un seul suffirait.'};FIX[56023]={nom:'Sollers, Wen',ou:'Le cabinet',le:'14 avril',m:'Cherche encore un mot.'};FIX[56024]={nom:'Salibi, Noor',ou:'Le cabinet',le:R.noor?'17 avril':'',m:R.noor?'Enfin.':'Elle dit qu’elle va bien. Je rappellerai.'};
  if(R.loke)FIX[51848]={nom:'Loke, sergent',ou:'Fort Lewis',le:'11 janvier',m:'Dort sur le dos, les deux mains prises.'};
  if(R.fehn)FIX[56344]={nom:'Fehn, Marcus',ou:'Profondeurs, niveau 5',le:'16 avril',m:'A demandé pardon à tout le monde.'};
  FIN=[];
@@ -125,7 +127,7 @@ function dire(t,blanc){V=[];nb.textContent='';h.style.height='auto';h.innerHTML=
 let att;q.addEventListener('input',()=>{clearTimeout(att);att=setTimeout(chercher,90)});
 let pt=0;z.addEventListener('scroll',()=>{if(!pt&&!(V&&!V.length)){pt=1;requestAnimationFrame(()=>{pt=0;peindre()})}});
 addEventListener('resize',()=>{if(!(V&&!V.length))peindre()});
-const dlg=document.getElementById('dlg'),CH=['fehn','tala','frere','k919','loke'];
+const dlg=document.getElementById('dlg'),CH=['fehn','tala','frere','k919','loke','noor'];
 document.getElementById('mj').onclick=()=>{document.getElementById('ag').innerHTML=AG.map(([id,n,p])=>`<tr><th scope="row">${p}</th><td><select data-a="${id}" aria-label="${p}">${[['','pas joué, ou rien à montrer'],['s','a signé la tablette'],['v','a laissé la case vide'],['m','est marqué']].map(([v,l])=>`<option value="${v}"${(R.ag[id]||'')===v?' selected':''}>${l}</option>`).join('')}</select></td></tr>`).join('');CH.forEach(k=>document.getElementById(k).checked=!!R[k]);dlg.showModal()};
 dlg.addEventListener('close',()=>{document.querySelectorAll('[data-a]').forEach(s=>R.ag[s.dataset.a]=s.value);CH.forEach(k=>R[k]=document.getElementById(k).checked?1:0);try{localStorage.setItem('pe-registre',JSON.stringify(R))}catch(e){}IDX=null;regler();chercher();q.focus()});
 regler();chercher();
