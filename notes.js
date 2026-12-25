@@ -17,7 +17,7 @@
     'Chaque scène propose un seul jet et des pistes pour improviser. Si vos joueurs sortent du chemin, suivez-les ; après un échec, l’histoire continue autrement. Et si vous vous trompez sur un détail, EVE dira que le dossier a été corrigé.',
     'La campagne parle d’emprise, de deuil et de corps que l’on transforme. Elle s’adresse à des joueurs de 16 ans et plus. Prenez cinq minutes, avant de commencer, pour savoir ce que chacun préfère éviter.']]],
   fin:'Alors bon jeu, chummer !',signe:'Aurélien Cador',
-  dedicace:'Je me permets de dédier ce travail à Pascaline et à son Triton dans la baignoire de l’hôtel.',
+  dedicace:'Je me permets de dédier ce travail à Pascaline, décédée beaucoup trop tôt, et à son Triton dans la baignoire d’un hôtel. Certains moments restent gravés à jamais.',
   ia:['L’usage de l’IA','J’ai utilisé l’intelligence artificielle pour éditer la console, mettre en forme et relire mes textes, et générer les images.'],
   bouton:'Entrer dans la console'},
  monde:{kick:'SEATTLE · 2080',titre:'Bienvenue dans le Sixième Monde',
