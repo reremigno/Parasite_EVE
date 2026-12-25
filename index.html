@@ -435,6 +435,7 @@ table.jets th{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--
 table.jets td.s{white-space:nowrap;font-family:"JetBrains Mono",monospace;color:var(--acid)}
 details{margin:0 0 12px;background:var(--pan);border:1px solid var(--line)}
 details summary{cursor:pointer;padding:10px 14px;font-family:"Chakra Petch",sans-serif;font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.04em;min-height:44px;display:flex;align-items:center}
+details:not(.cfiche,.regdet,.novpart)>summary{list-style:none}details:not(.cfiche,.regdet,.novpart)>summary::-webkit-details-marker{display:none}details:not(.cfiche,.regdet,.novpart)>summary::after{content:'';flex:none;width:9px;height:9px;margin:-5px 4px 0 auto;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .15s}details[open]:not(.cfiche,.regdet,.novpart)>summary::after{margin-top:5px;transform:rotate(225deg)}
 details>div{padding:4px 16px 12px;font-size:15px}
 details>div p{margin:0 0 8px}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,260px));gap:12px}
@@ -595,7 +596,7 @@ details>div p{margin:0 0 8px}
  </div>
 </div>
 
-<div class="verpied hidden" id="verpied" aria-hidden="true">Console v088 · édition autonome · 24 déc. 2026</div>
+<div class="verpied hidden" id="verpied" aria-hidden="true">Console v089 · édition autonome · 24 déc. 2026</div>
 <dialog id="fen" aria-labelledby="fentitre"><header><span id="fenkick">EVE · CONNEXION</span><button class="xclose" id="fenfermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="fencorps"></div></dialog>
 <dialog id="evebox" aria-labelledby="evetitre"><header><span>TRANSMISSION · EVE → M. JOHNSON</span><button class="xclose" id="evefermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="evecorps"></div></dialog>
 <script src="./data/donnees.js?v=088"></script>
