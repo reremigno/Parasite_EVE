@@ -478,8 +478,8 @@ details>div p{margin:0 0 8px}
 .dslide{flex:0 0 100%;min-width:0;scroll-snap-align:start}
 .dfixe{display:none}.dfixe img{transition:opacity .25s}
 @media (max-width:760px){.diapo .dfixe{display:block;margin-bottom:4px}.diapo .dslide .dimg{display:none}}
-.dimg{width:100%;aspect-ratio:16/9;max-height:38vh;overflow:hidden;background:#05080a;border:1px solid var(--line)}
-.dimg img{width:100%;height:100%;object-fit:cover;animation:kb 20s ease-in-out infinite alternate;pointer-events:none}
+.dimg{width:min(100%,85.3vh);margin-inline:auto;aspect-ratio:16/9;max-height:48vh;overflow:hidden;background:#05080a;border:1px solid var(--line)}
+.dimg img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;animation:kb 20s ease-in-out infinite alternate;pointer-events:none}
 .dvide{width:100%;height:100%;background:repeating-linear-gradient(to bottom,rgba(124,245,225,.05) 0 1px,transparent 1px 4px),radial-gradient(ellipse at 50% 60%,rgba(31,184,255,.18),transparent 65%),#05080a}
 @keyframes kb{to{transform:scale(1.08) translate(-1%,-1%)}}
 .dtxt{max-width:74ch;margin:0 auto;padding:14px 8px 4px;font-size:clamp(17px,1.6vw,21px);line-height:1.6}.dtxt p{margin:0 0 .5em}
@@ -595,14 +595,14 @@ details>div p{margin:0 0 8px}
  </div>
 </div>
 
-<div class="verpied hidden" id="verpied" aria-hidden="true">Console v087 · édition autonome · 24 déc. 2026</div>
+<div class="verpied hidden" id="verpied" aria-hidden="true">Console v088 · édition autonome · 24 déc. 2026</div>
 <dialog id="fen" aria-labelledby="fentitre"><header><span id="fenkick">EVE · CONNEXION</span><button class="xclose" id="fenfermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="fencorps"></div></dialog>
 <dialog id="evebox" aria-labelledby="evetitre"><header><span>TRANSMISSION · EVE → M. JOHNSON</span><button class="xclose" id="evefermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="evecorps"></div></dialog>
-<script src="./data/donnees.js?v=087"></script>
+<script src="./data/donnees.js?v=088"></script>
 <script src="./relais-direct.js?v=080"></script>
-<script src="./base-locale.js?v=087"></script>
+<script src="./base-locale.js?v=088"></script>
 <script src="./lib/qrcode.min.js"></script>
-<script src="./intermedes.js?v=087"></script>
+<script src="./intermedes.js?v=088"></script>
 <script src="./etapes.js?v=074"></script>
 <script src="./notes.js?v=081"></script>
 <script>
@@ -1443,7 +1443,7 @@ async function allerPas(n){const L=etapesParcours();if(!L.length)return;const av
 async function actionPas(k){
  if(k==='connex'){$('bconnex').click();return;}
  if(k==='qrtel'){$('bqr').click();return;}
- if(k==='interlivre'){const L=livreDe(M.chapitre.pdf);if(L)ouvrirLivre(L,{ch2:61,ch3:48,ch4:65,ch5:61,ch6:64}[CH]||1);return;}
+ if(k==='interlivre'){const L=livreDe(M.chapitre.pdf);if(L)ouvrirLivre(L,{ch2:61,ch3:48,ch4:66,ch5:61,ch6:65}[CH]||1);return;}
  if(k==='entre'){INTERSEL=EVE_INTER.deLaPhase(CH);onglet='entre';choix=null;vueEve();window.scrollTo(0,0);return;}
  const p=itemPas(k);if(p){if(etat.montre&&etat.montre.ref===p.ref){await refermer();}else await montrer(p);return;}
  let it=items.get(k);
@@ -1589,9 +1589,9 @@ const PRED=[
  {n:1,titre:'Les Fantômes de Tacoma',p:87.4,pdf:'./livres/Parasite_EVE_Phase_I_v3.10.pdf',info:'Livre du MJ · v3.10 · 117 pages · PDF'},
  {n:2,titre:'Les Amants des Docklands',p:71.2,pdf:'./livres/Parasite_EVE_Phase_II_v1.12.pdf',info:'Livre du MJ · v1.12 · 73 pages · PDF'},
  {n:3,titre:'L’Artefact de Glow City',p:58.9,pdf:'./livres/Parasite_EVE_Phase_III_v1.3.pdf',info:'Livre du MJ · v1.3 · 60 pages · PDF'},
- {n:4,titre:'La Reine des Profondeurs',p:44.6,pdf:'./livres/Parasite_EVE_Phase_IV_v1.0.pdf',info:'Livre du MJ · v1.0 · 77 pages · PDF'},
- {n:5,titre:'Le Réveil du Prophète',p:31.0,pdf:'./livres/Parasite_EVE_Phase_V_v1.2.pdf',info:'Livre du MJ · v1.2 · 73 pages · PDF'},
- {n:6,titre:'La Voix de la Mère',p:19.8,pdf:'./livres/Parasite_EVE_Phase_VI_v1.2.pdf',info:'Livre du MJ · v1.2 · 96 pages · PDF'}];
+ {n:4,titre:'La Reine des Profondeurs',p:44.6,pdf:'./livres/Parasite_EVE_Phase_IV_v1.1.pdf',info:'Livre du MJ · v1.1 · 78 pages · PDF'},
+ {n:5,titre:'Le Réveil du Prophète',p:31.0,pdf:'./livres/Parasite_EVE_Phase_V_v1.3.pdf',info:'Livre du MJ · v1.3 · 73 pages · PDF'},
+ {n:6,titre:'La Voix de la Mère',p:19.8,pdf:'./livres/Parasite_EVE_Phase_VI_v1.3.pdf',info:'Livre du MJ · v1.3 · 97 pages · PDF'}];
 const ROM=['','I','II','III','IV','V','VI','VII'];
 const MATERIEL=[
  {pdf:'./livres/Protocole_EVE_Le_Manuel_de_l_Agent_v2.1.pdf',img:'manuel',n:'Règles · Protocole EVE',titre:'Le Manuel de l’Agent',info:'Livret de règles · v2.1 · 28 pages · PDF'},
@@ -2076,7 +2076,7 @@ function fermerCartePlein(){const ov=document.getElementById('carteplein');if(!o
 document.addEventListener('click',e=>{const b=e.target.closest('[data-plein]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const h=b.closest('.holo');if(h)ouvrirCartePlein(h);},true);
 
 // ---------- lecteur des livres du MJ dans la console (pages en images : marche partout, même hors ligne) ----------
-const LIVRES={'./livres/Parasite_EVE_Phase_I_v3.10.pdf':{dir:'./livres/ch1/',n:117,titre:'Phase I · Les Fantômes de Tacoma'},'./livres/Protocole_EVE_Le_Manuel_de_l_Agent_v2.1.pdf':{dir:'./livres/manuel/',n:28,titre:'Protocole EVE · Le Manuel de l’Agent'},'./livres/Fiche_Agent_Protocole_EVE_A4.pdf':{dir:'./livres/fiche/',n:1,titre:'Fiche d’Agent vierge · A4'},'./livres/Parasite_EVE_Phase_II_v1.12.pdf':{dir:'./livres/ch2/',n:73,titre:'Phase II · Les Amants des Docklands'},'./livres/Parasite_EVE_Phase_III_v1.3.pdf':{dir:'./livres/ch3/',n:60,titre:'Phase III · L’Artefact de Glow City'},'./livres/Parasite_EVE_Phase_IV_v1.0.pdf':{dir:'./livres/ch4/',n:77,titre:'Phase IV · La Reine des Profondeurs'},'./livres/Parasite_EVE_Phase_V_v1.2.pdf':{dir:'./livres/ch5/',n:73,titre:'Phase V · Le Réveil du Prophète'},'./livres/Parasite_EVE_Phase_VI_v1.2.pdf':{dir:'./livres/ch6/',n:96,titre:'Phase VI · La Voix de la Mère'}};
+const LIVRES={'./livres/Parasite_EVE_Phase_I_v3.10.pdf':{dir:'./livres/ch1/',n:117,titre:'Phase I · Les Fantômes de Tacoma'},'./livres/Protocole_EVE_Le_Manuel_de_l_Agent_v2.1.pdf':{dir:'./livres/manuel/',n:28,titre:'Protocole EVE · Le Manuel de l’Agent'},'./livres/Fiche_Agent_Protocole_EVE_A4.pdf':{dir:'./livres/fiche/',n:1,titre:'Fiche d’Agent vierge · A4'},'./livres/Parasite_EVE_Phase_II_v1.12.pdf':{dir:'./livres/ch2/',n:73,titre:'Phase II · Les Amants des Docklands'},'./livres/Parasite_EVE_Phase_III_v1.3.pdf':{dir:'./livres/ch3/',n:60,titre:'Phase III · L’Artefact de Glow City'},'./livres/Parasite_EVE_Phase_IV_v1.1.pdf':{dir:'./livres/ch4/',n:78,titre:'Phase IV · La Reine des Profondeurs'},'./livres/Parasite_EVE_Phase_V_v1.3.pdf':{dir:'./livres/ch5/',n:73,titre:'Phase V · Le Réveil du Prophète'},'./livres/Parasite_EVE_Phase_VI_v1.3.pdf':{dir:'./livres/ch6/',n:97,titre:'Phase VI · La Voix de la Mère'}};
 const livreDe=h=>{if(!h)return null;const k=Object.keys(LIVRES).find(p=>h===p||h.endsWith(p.slice(1)));return k?{pdf:k,...LIVRES[k]}:null;};
 function ouvrirLivre(L,page){fermerLivre();let larg=100;
  const ov=document.createElement('div');ov.id='pdfvue';ov.setAttribute('role','dialog');ov.setAttribute('aria-label',L.titre);
