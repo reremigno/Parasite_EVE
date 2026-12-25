@@ -19,7 +19,7 @@ Console de meneur pour *Parasite EVE*, campagne Shadowrun en six phases (Protoco
 | `fonts/`, `lib/` | Les polices et le générateur de QR codes, inclus pour fonctionner hors ligne |
 | `img/` | Toutes les images, en fichiers séparés : `media/` (lieux, visages, scènes, pré-tirés), `emblemes/` (hologrammes des factions), `couv/` (couvertures) |
 | `registre/` | Le registre des lits (phase VI, scène 5), à projeter : 56 350 noms |
-| `livres/` | Les livres du MJ des phases I à VI et le Manuel de l’Agent, en PDF |
+| `livres/` | Les livres du MJ des phases I à VI et les règles du Protocole EVE (*Le Manuel de l’Agent*), en PDF ; règles et fiche vierge se lisent aussi dans l’onglet Supervision |
 
 ## Ouvrir ou publier la console
 
@@ -32,9 +32,25 @@ Console de meneur pour *Parasite EVE*, campagne Shadowrun en six phases (Protoco
 
 - Ouvrez `index.html` sur votre ordinateur : c’est la console du MJ.
 - Le bouton **Connexion aux Agents** ouvre l’écran des Agents dans une nouvelle fenêtre : faites-la glisser sur le vidéoprojecteur. Les deux fenêtres restent synchronisées tant qu’elles sont ouvertes **dans le même navigateur, sur le même ordinateur**.
-- **Téléphones en direct** (console en ligne, GitHub Pages ou itch.io) : cliquez sur « Ouvrir le direct », à côté du QR téléphones. Chaque joueur scanne une seule fois le QR personnel de son Agent (onglet Équipe) : sa fiche, son secret, son matériel, les intermèdes et l’écran partagé suivent ensuite la partie. Rien à installer, aucun compte.
-- Le direct passe par trois relais publics gratuits (MQTT : Eclipse, HiveMQ, EMQX), prévus pour des essais et sans garantie. Tout part chiffré ; la clé n’est que dans les QR. La console du MJ doit rester ouverte. Les images ajoutées par le MJ dans son navigateur ne sont pas transmises.
-- **Sans le direct** : le QR téléphones emporte l’état du matériel, à remontrer après chaque étape franchie (Vory, Suture, Bohr).
+## Connecter les téléphones des joueurs
+
+Il faut la console **en ligne** (GitHub Pages ou itch.io). Ouverte depuis un dossier de votre ordinateur, elle ne peut pas être rejointe par un téléphone : jouez alors au vidéoprojecteur, avec les fiches imprimées.
+
+1. **Ouvrez le direct** : bouton « Ouvrir le direct », en haut à droite. Il affiche « ● Téléphones en direct ». Faites-le avant de montrer le moindre QR code.
+2. **Montrez le QR de la table** : bouton « QR téléphones ». Il est le même pour tous et ne contient aucun secret, vous pouvez le projeter. Il ouvre l’écran partagé, les lieux, les contacts et le Datalog.
+3. **Montrez à chaque joueur son QR personnel**, sur votre écran et jamais au vidéoprojecteur : onglet Équipe, sous chaque Agent. Il ouvre la fiche et le secret de l’Agent, et tout ce qu’ouvre le QR de la table.
+
+Le joueur ouvre l’appareil photo de son téléphone, vise le code, touche le lien qui s’affiche. Ni application, ni compte. **Un seul scan suffit pour toute la campagne** : si le téléphone se met en veille ou si la page est fermée, il la rouvre et elle se met à jour.
+
+| Problème | Réponse |
+|---|---|
+| Le code n’est pas reconnu | Montez la luminosité, reculez un peu. Sinon, Google Lens (Android) ou « Scanner un code » dans le centre de contrôle (iPhone) |
+| La page s’ouvre mais ne suit pas | Le direct était fermé au moment du scan : ouvrez-le, puis faites rescanner |
+| Vous changez d’ordinateur ou de navigateur | Les codes changent : chaque joueur rescanne une fois |
+
+Le direct passe par trois relais publics gratuits (MQTT : Eclipse, HiveMQ, EMQX), prévus pour des essais et sans garantie. Tout part chiffré ; la clé n’est que dans les QR. La console du MJ doit rester ouverte. Les images ajoutées par le MJ dans son navigateur ne sont pas transmises.
+
+Sans le direct, le QR personnel ouvre tout de même la fiche et le secret d’origine, et le QR de la table montre la partie telle qu’elle est au moment du scan.
 
 ## Sauvegarder la campagne
 

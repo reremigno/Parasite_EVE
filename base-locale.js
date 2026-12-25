@@ -93,9 +93,12 @@
   let arrive;const attente=new Promise(ok=>{arrive=ok;setTimeout(ok,8000);});
   if(cote){
    window.DIRECT_JOUEUR=!!DIRECT.telephone({
-    table:o=>pret.then(()=>{Object.keys(D).filter(PUBLIC).forEach(k=>delete D[k]);Object.assign(D,o);tous();}),
+    liaison:b=>{window.LIAISON=b;window.dispatchEvent(new Event('liaison'));},
+    table:o=>pret.then(()=>{window.TABLE_RECUE=true;window.dispatchEvent(new Event('liaison'));Object.keys(D).filter(PUBLIC).forEach(k=>delete D[k]);Object.assign(D,o);tous();}),
     dossier:d=>pret.then(()=>{D['acces/'+d.cle+'/f/secret']={agent:d.agent,secret:d.secret};arrive();tous();})});
    if(DIRECT_JOUEUR)window.DOSSIER_ARRIVE=()=>attente;
+   // sans le direct : le secret d’origine de chaque Agent, ouvert par la clé de son QR personnel
+   else pret.then(()=>Object.entries((D['mj/equipe']||{}).items||{}).forEach(([id,m])=>{if(m&&m.cle)D['acces/'+m.cle+'/f/secret']={agent:id,secret:m.secret};}));
   }else pret.then(()=>{
    const ids=()=>Object.keys(D).filter(k=>/^equipe\//.test(k)).map(k=>k.slice(7));
    window.TABLE=DIRECT.table(ids());
@@ -103,7 +106,7 @@
     const o=Object.fromEntries(Object.entries(D).filter(([k])=>PUBLIC(k))),M=(D['mj/equipe']||{}).items||{},I=ids();TABLE.ajouter(I);
     o['public/etat']={...o['public/etat'],etapes:window.EVE_ETAPES?EVE_ETAPES.lire():''};
     TABLE.envoyer(o,Object.fromEntries(I.filter(id=>M[id]).map(id=>[id,{agent:id,cle:M[id].cle,secret:M[id].secret}])));};
-   const poser=()=>{const q=document.getElementById('bqr');if(!q)return;const b=DIRECT.bouton(TABLE,ENVOYER_DIRECT,()=>{window.dispatchEvent(new Event('hashchange'));q.click();});b.className='btn mx';b.id='bdirect';q.after(b);};
+   const poser=()=>{const q=document.getElementById('bqr');if(!q)return;const b=DIRECT.bouton(TABLE,ENVOYER_DIRECT,()=>{window.dispatchEvent(new Event('hashchange'));q.click();if(window.REPROJETER)REPROJETER();});b.className='btn mx';b.id='bdirect';q.after(b);};
    document.readyState==='loading'?document.addEventListener('DOMContentLoaded',poser):poser();});
  }
  window.claude={use:async n=>n==='db'?db:n==='user'?user:null};

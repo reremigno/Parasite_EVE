@@ -10,8 +10,9 @@
 <style>
 body{margin:0;background:#1c1d1f;padding-top:44px}.retour{position:fixed;top:6px;left:6px;z-index:9;font:700 15px Oswald,sans-serif;letter-spacing:.06em;background:#f2c230;color:#1c1d1f;padding:9px 14px;text-decoration:none;min-height:24px}.retour:focus{outline:2px solid #fff}[data-champ]:focus{outline:2px solid #f2c230}.case:focus{outline:2px solid #f2c230}
 a{color:#7a5a00}a:hover{color:#3d2d00}
+@media screen and (max-width:760px){#a4{width:auto!important;height:auto!important;transform:none!important;overflow:visible!important}#a4>div{position:static!important;padding:6px 14px}#a4>div:nth-child(3){grid-template-columns:minmax(0,1fr)!important;margin:0 6px;padding:14px 12px 18px!important;zoom:1.12}#a4>div:nth-child(4){display:none}#a4 p{text-align:left!important}#a4>div:nth-child(3) img{max-width:100%}}
 </style>
-<a class="retour" href="./index.html#runners">‹ Menu</a>
+<a class="retour" href="./index.html#runners">‹ La partie</a>
 <div id="a4" style="width: 794px; height: 1123px; box-sizing: border-box; position: relative; overflow: hidden; background: radial-gradient(circle at 20% 15%, #3a3b3f 0%, #1c1d1f 55%), #1c1d1f; font-family: 'Source Serif 4', Georgia, serif; color: #1c1d1f">
 <div style="position: absolute; left: 30px; top: 10px; font-family: 'Oswald', sans-serif; font-weight: 700; font-style: italic; font-size: 20px; letter-spacing: .04em; color: #f2c230">PARASITE EVE</div>
 <div style="position: absolute; right: 30px; top: 14px; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: .12em; color: #d6cfbf">SHADOWRUN 6 · FICHE DE PERSONNAGE</div>
@@ -71,8 +72,8 @@ a{color:#7a5a00}a:hover{color:#3d2d00}
 <div style="position: absolute; left: 80px; right: 230px; bottom: 15px; font-family: 'Barlow Condensed', sans-serif; font-size: 12px; color: #a39d90">Conversion non officielle depuis Protocole EVE · chrome désactivé à 08:30, réactivable chez Suture.</div>
 <div style="position: absolute; right: 24px; bottom: 14px; font-family: 'Oswald', sans-serif; font-weight: 700; font-style: italic; font-size: 15px; letter-spacing: .08em; color: #f2c230">AGENTS DE TERRAIN EVO</div>
 </div>
-<script src="./relais-direct.js?v=080"></script>
-<script>DIRECT.nom='parasite-eve';if(DIRECT.possible()&&DIRECT.clesDuTelephone())document.write('<script src="./data/donnees.js"><\/script><script src="./base-locale.js?v=080"><\/script>');</script>
+<script src="./relais-direct.js?v=094"></script>
+<script>DIRECT.nom='parasite-eve';if(DIRECT.possible())DIRECT.clesDuTelephone();if(!(window.claude&&window.claude.use))document.write('<script src="./data/donnees.js?v=094"><\/script><script src="./base-locale.js?v=094"><\/script>');</script>
 <script src="./etapes.js"></script>
 <script>
 /* Fiche Anarchy 2.0 : cases à cocher et compteurs gardés sur ce téléphone ; secret lu avec la clé du QR personnel. */
@@ -81,10 +82,10 @@ a{color:#7a5a00}a:hover{color:#3d2d00}
  const H=(location.hash||'').replace(/^#/,'').replace(/^fiche-/,''), CLE=(H.split('.')[1]||'').replace(/[^0-9a-f]/g,'');
  let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
- document.querySelector('.retour').href=H==='mj'?'./index.html#eve':'./index.html#runners';
+ document.querySelector('.retour').href=H==='mj'?'./index.html#eve':'./index.html#runners';if(H==='mj')document.querySelector('.retour').textContent='‹ La console';
  // mise à l’échelle de la page A4 sur un téléphone
  const pg=document.getElementById('a4');
- function fit(){const k=Math.min(1,(window.innerWidth-8)/794);pg.style.transform='scale('+k+')';pg.style.transformOrigin='top left';document.body.style.height=(1123*k+8)+'px';document.body.style.width=(794*k)+'px';}
+ function fit(){if(matchMedia('screen and (max-width:760px)').matches){pg.style.transform='';document.body.style.height=document.body.style.width='';return;}const k=Math.min(1,(window.innerWidth-8)/794);pg.style.transform='scale('+k+')';pg.style.transformOrigin='top left';document.body.style.height=(1123*k+8)+'px';document.body.style.width=(794*k)+'px';}
  window.addEventListener('resize',fit);fit();
  // matériel débloqué au fil du scénario (étapes cochées par le MJ, ou QR de mise à jour)
  if(/^[a-z]+(\.[0-9a-f]+)?$/.test(H)&&H!=='mj'){try{localStorage.setItem('eve-fiche','./sr6-'+ID+'.html#'+H);}catch(e){}}

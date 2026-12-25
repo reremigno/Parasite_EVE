@@ -150,6 +150,11 @@ body.cpouvert{overflow:hidden}
 .pilpar{cursor:pointer;padding:4px 8px;margin:0 0 6px;border-left:3px solid transparent}.pilpar.on{border-left-color:var(--acid);background:rgba(242,183,5,.16)}
 .pilmus{font-size:14px;margin:8px 0}.pilmus small{color:var(--dim)}
 .pilote .piljet h3{display:block!important}.piljet h3 small{margin-left:10px}
+.qrcote{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 24px;align-items:start;margin:6px 0 14px}@media(max-width:640px){.qrcote{grid-template-columns:minmax(0,1fr)}}.qrdeux td:first-child{white-space:nowrap;font-weight:600}.qrpannes{margin-top:14px}.qrpannes p{margin:0 0 10px}
+.aidetel{padding:16px 18px;margin:0 0 14px;border:2px solid var(--acid)}.aidetel h2{margin:0 0 8px}.aidetel ul{margin:10px 0 14px;padding-left:20px}.aidetel li{margin:0 0 8px}.mafiche{display:block;width:100%;box-sizing:border-box;margin:0 0 12px;text-align:left;text-decoration:none}
+#temointel{font:12px "JetBrains Mono",ui-monospace,monospace;color:var(--jeu)}
+.accueil .gestes{margin:14px auto 0;padding-left:26px;max-width:640px;text-align:left}.accueil .gestes li{margin:0 0 6px}
+@media(max-width:760px){#runners .veille{display:none}}#fencorps h3{margin:20px 0 8px}
 .qraccueil{display:flex;justify-content:center;margin-top:16px}.qraccueil .qrc{background:#fff;padding:10px;line-height:0}
 .choixag .cag b{font-size:17px}.choixag .cag span{font-size:15px;color:#d4dedc;line-height:1.35}
 @media (max-width:760px){.diapo{display:flex;flex-direction:column}.diapo .dhead{order:0}.diapo .dfixe{order:1}.diapo .dnav{order:2;margin:6px 0 0}.diapo .dtrack{order:3}}.pillire{margin:12px 0}.pillire p{font-size:18px;line-height:1.55}
@@ -193,6 +198,7 @@ body.clair details>summary{font-family:'Barlow Condensed',sans-serif;font-weight
 body.clair details.regdet{background:#fffdf8;border:1px dashed #b9ae95}body.clair details.regdet>summary{color:#2b2f6e}
 body.clair .ico.oeil,body.clair [data-oeil]{filter:none}
 body.clair .embl{background:radial-gradient(circle at 50% 40%,#1d2a33,#0b0f12 70%);border:3px solid #141414;outline:2px solid #f2b705;outline-offset:-7px;box-shadow:0 3px 0 rgba(0,0,0,.18);margin:0 0 8px 12px}
+body.clair .embl img{inset:7px;width:calc(100% - 14px);height:calc(100% - 14px)}
 body.clair .kanji{color:#c0262d;text-shadow:none}
 body.clair .vis,body.clair .contact,body.clair .carte{background:#fffdf8;border:1px solid #e0d8c6}
 body.clair table.jets th{background:#141414;color:#f2b705}body.clair table.jets td{border-color:#e0d8c6}
@@ -558,6 +564,7 @@ details>div p{margin:0 0 8px}
     <button class="btn" id="regsr6" style="flex:1" aria-pressed="false">Shadowrun 6<small>fiches et jets convertis</small></button>
    </div>
    <p class="aide">Protocole EVE&nbsp;: seuils et fiches maison. Anarchy 2.0&nbsp;: chaque jet suggéré donne la compétence Anarchy, le nombre de succès et la réserve de dés de l’Agent conseillé, les seuils du déroulé sont traduits, et les QR des joueurs ouvrent leur fiche Anarchy. Shadowrun 5&nbsp;: même principe, avec les seuils SR5 (1 à 4 succès) et les fiches SR5. Shadowrun 6&nbsp;: idem, avec score défensif, Atout et score d’attaque sur les fiches. Conversions non officielles.</p>
+   <p style="margin:8px 0 0"><button class="btn" data-reglesmaison>Lire les règles du Protocole EVE<small>Le Manuel de l’Agent, 28 pages, pour vous et les joueurs</small></button></p>
   </div>
  </div></div>
  <div id="regieHold" hidden>
@@ -597,15 +604,15 @@ details>div p{margin:0 0 8px}
  </div>
 </div>
 
-<div class="verpied hidden" id="verpied" aria-hidden="true">Console v093 · édition autonome · 25 déc. 2026</div>
+<div class="verpied hidden" id="verpied" aria-hidden="true">Console v094 · édition autonome · 25 déc. 2026</div>
 <dialog id="fen" aria-labelledby="fentitre"><header><span id="fenkick">EVE · CONNEXION</span><button class="xclose" id="fenfermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="fencorps"></div></dialog>
 <dialog id="evebox" aria-labelledby="evetitre"><header><span>TRANSMISSION · EVE → M. JOHNSON</span><button class="xclose" id="evefermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="evecorps"></div></dialog>
 <script src="./data/donnees.js?v=093"></script>
-<script src="./relais-direct.js?v=080"></script>
-<script src="./base-locale.js?v=093"></script>
+<script src="./relais-direct.js?v=094"></script>
+<script src="./base-locale.js?v=094"></script>
 <script src="./lib/qrcode.min.js"></script>
 <script src="./intermedes.js?v=088"></script>
-<script src="./etapes.js?v=074"></script>
+<script src="./etapes.js?v=094"></script>
 <script src="./notes.js?v=092"></script>
 <script>
 if(/^#fiche-[a-z0-9_]+(\.[0-9a-f]+)?$/.test(location.hash)||/^#maj-[a-z]*$/.test(location.hash))location.replace('./fiche.html'+location.hash);
@@ -661,7 +668,10 @@ function statsHTML(a){const st=a.stats||{};
  const p=[...PRIMS].sort((x,y)=>(st[y]||0)-(st[x]||0)).map(k=>`<tr${k===a.arch?' class="arch"':''}><td>${esc(k)}</td><td class="s">${st[k]??''}</td></tr>`).join('');
  const q=SECS.map(([n,x,y])=>`<tr><td>${esc(n)}</td><td class="s">${Math.floor(((st[x]||0)+(st[y]||0))/2)}</td></tr>`).join('');
  return `<div class="stats"><table class="jets"><thead><tr><th>Principales</th><th></th></tr></thead><tbody>${p}</tbody></table><table class="jets"><thead><tr><th>Secondaires</th><th></th></tr></thead><tbody>${q}<tr><td>PV</td><td class="s">12</td></tr></tbody></table></div>`;}
-function qrBox(id){const c=(equipeMJ[id]||{}).cle;return id&&c?`<div class="qrbox"><div class="qrc" ${window.TABLE&&TABLE.ouverte?`data-qrw="190" data-qr="${esc(TABLE.lien('#fiche-'+id+'.'+c,id))}"`:`data-qr="${esc(URL_ARTEFACT+'#fiche-'+id+'.'+c)}"`}></div><span>QR personnel de ${t(prenom(equipe.find(a=>a.id===id)||{nom:id}))}<br>à montrer à son seul joueur${window.TABLE&&TABLE.ouverte?', une seule fois : sa fiche et la partie suivent en direct':''}</span></div>`:'';}
+function qrBox(id){const c=(equipeMJ[id]||{}).cle;if(!id||!c)return '';if(location.protocol==='file:')return `<p class="aide">QR personnel indisponible : la console est ouverte depuis un dossier. Imprimez la fiche, ou utilisez la version en ligne.</p>`;
+ const dir=!!(window.TABLE&&TABLE.ouverte),rg=(etat&&etat.regles)||'eve',a=equipe.find(x=>x.id===id)||{nom:id},local=typeof STOCKAGE_LOCAL!=='undefined'&&STOCKAGE_LOCAL,an='#fiche-'+id+'.'+c;
+ const u=dir?TABLE.lien(an,id):local&&rg!=='eve'&&!/^p_/.test(id)?new URL('./'+rg+'-'+id+'.html'+an,location.href).href:URL_ARTEFACT+an;
+ return `<div class="qrbox"><div class="qrc" data-qrw="${dir?190:150}" data-qr="${esc(u)}"></div><span><b>QR personnel de ${t(prenom(a))}</b><br>À montrer à son seul joueur, sur votre écran.<br>${dir||!local?'Une seule fois : sa fiche, son secret et la partie suivent.':/^p_/.test(id)?'Ouvrez d’abord le direct : sans lui, ce personnage ne s’affiche pas sur un téléphone.':'Le direct est fermé : il ouvre la fiche et le secret, mais ne suit pas la partie.'}</span></div>`;}
 function qrs(){if(typeof QRCode==='undefined')return;document.querySelectorAll('[data-qr]:not([data-done])').forEach(n=>{n.dataset.done='1';try{new QRCode(n,{text:n.dataset.qr,width:+n.dataset.qrw||120,height:+n.dataset.qrw||120,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.L});}catch(e){}});}
 function rendreAgent(a){
  return `<div class="stage"><div class="cadre"><img src="${esc(a.image)}" alt="${t(a.nom)}"></div><div class="fiche panneau"><div class="kick">Dossier public EVO · ${t(a.sous)}</div><h2>${t(a.nom)}</h2><p class="kick" style="font-size:14px">${t(a.tags)}</p>${paras(a.hist)}<p><b>Voix</b>&nbsp;: ${t(a.voix)}</p><p style="font-style:italic;border-left:3px solid var(--acid);padding-left:12px">«&nbsp;${t(a.cit)}&nbsp;»</p><p style="font-size:15px;color:var(--dim)"><b>Chrome</b>&nbsp;: ${t(a.chrome)}</p><p class="rt" style="margin-top:14px;font-size:12px;letter-spacing:.06em">▸ Données personnelles chiffrées · connexion matricielle requise (QR remis par M.&nbsp;Johnson)</p></div></div>`;
@@ -689,16 +699,16 @@ function vueRunners0(){
  const R=$('runners');
  const bandeau=etat.pas&&etat.pas.titre?`<div class="pasbandeau" role="status">EVE · ${t(etat.pas.titre)}</div>`:'';
  const surTel=matchMedia('(max-width:760px),(pointer:coarse)').matches,refM=etat.montre?(etat.montre.ref||etat.montre.titre||'?'):null;
- if(etat.montre&&!(surTel&&vueRunner.ecarte===refM)){R.innerHTML=bandeau+(surTel?`<button class="btn telmenu" data-quitter="${esc(refM)}">☰ Menu<small>onglets, Datalog, équipe</small></button>`:'')+rendreItem(etat.montre);return;}
+ if(etat.montre&&!(surTel&&vueRunner.ecarte===refM)){R.innerHTML=bandeau+aideTel()+(surTel?`<button class="btn telmenu" data-quitter="${esc(refM)}">☰ Menu<small>onglets, Datalog, équipe</small></button>`:'')+rendreItem(etat.montre);return;}
  const revoir=etat.montre&&surTel?`<button class="btn telrevoir" data-revoir>◉ Écran partagé<small>revoir ce que montre Johnson</small></button>`:'';
  if(vueRunner.detail){const ag=vueRunner.detail.startsWith('agent:')?equipe.find(a=>'agent:'+a.id===vueRunner.detail):null;const it=ag?{...ag,ref:'agent:'+ag.id,type:'agent'}:carnet.find(c=>c.ref===vueRunner.detail);
   if(it){R.innerHTML=`<button class="btn" data-retour style="margin-bottom:14px">← Retour<small>${vueRunner.tab==='equipe'?'à l’équipe':vueRunner.tab==='lieux'?'aux lieux':vueRunner.tab==='visages'?'aux contacts':vueRunner.tab==='transmissions'?'aux transmissions':'au Datalog'}</small></button>`+rendreItem(it);return;}}
  const tab=TABS.find(x=>x[0]===vueRunner.tab)||TABS[3];
  const L=tab[0]==='equipe'?equipe.map(a=>({ref:'agent:'+a.id,titre:a.nom,sous:a.sous,image:a.image})):carnet.filter(tab[3]);
- R.innerHTML=bandeau+revoir+`${carnet.length?'':`<div class="veille"><div><h2>PARASITE<b>//</b>${etat.synchro>=100?'LILITH':'EVE'}</h2><p class="kick">${t(String(etat.chapitreTitre||'En attente de transmission…').replace(/^Chapitre\b/,'Phase'))}</p></div></div>`}
+ R.innerHTML=bandeau+aideTel()+revoir+`${carnet.length?'':`<div class="veille"><div><h2>PARASITE<b>//</b>${etat.synchro>=100?'LILITH':'EVE'}</h2><p class="kick">${t(String(etat.chapitreTitre||'En attente de transmission…').replace(/^Chapitre\b/,'Phase'))}</p></div></div>`}
  <div class="tabs" role="tablist">${TABS.map(x=>`<button class="btn ${x[0]===tab[0]?'on':''}" role="tab" aria-selected="${x[0]===tab[0]}" data-tab="${x[0]}">${x[1]}<small>${x[2]}</small></button>`).join('')}</div>
  ${tab[0]==='lieux'?(()=>{const P=carnet.filter(c=>c.type==='lieu'&&c.x!=null);return carteHTML(P.map(c=>({ref:c.ref,titre:c.titre,x:c.x,y:c.y,lx:c.lx,ly:c.ly})),'assets');})():''}
- <div class="liste">${L.map(c=>`<button class="carte" data-voir="${esc(c.ref)}">${c.image?`<img src="${esc(c.image)}" alt="">`:''}<div><b>${t(c.titre)}</b><span>${t(c.sous||'')}</span></div></button>`).join('')||'<p class="vide">Rien pour l’instant.</p>'}</div><div class="ligne" style="margin-top:20px"><button class="btn" data-note="monde">Le Sixième Monde<small>Seattle en 2080, EVO et vous</small></button></div>`;
+ <div class="liste">${L.map(c=>`<button class="carte" data-voir="${esc(c.ref)}">${c.image?`<img src="${esc(c.image)}" alt="">`:''}<div><b>${t(c.titre)}</b><span>${t(c.sous||'')}</span></div></button>`).join('')||'<p class="vide">Rien pour l’instant.</p>'}</div><div class="ligne" style="margin-top:20px"><button class="btn" data-note="monde">Le Sixième Monde<small>Seattle en 2080, EVO et vous</small></button>${surTel?'<button class="btn" data-aiderevoir>Aide<small>comment marche cette page</small></button>':''}</div>`;
 }
 // carte sur téléphone : un premier toucher affiche le nom du lieu, un second (ou le nom) ouvre sa fiche
 $('runners').addEventListener('click',e=>{const pt=e.target.closest('.holo .pt[data-voir]');if(!pt||!matchMedia('(max-width:760px)').matches)return;const h=pt.closest('.holo'),lab=h.querySelector(`.lab[data-lref="${CSS.escape(pt.dataset.voir)}"]`);if(!lab||lab.classList.contains('on'))return;h.querySelectorAll('.lab.on,.pt.on').forEach(x=>x.classList.remove('on'));lab.classList.add('on');pt.classList.add('on');e.stopImmediatePropagation();},true);
@@ -757,7 +767,7 @@ function alerte(m){const c=$('centre');c.insertAdjacentHTML('afterbegin',`<div c
 
 // ---------- CONSOLE D'EVE : onglets ----------
 const PHASES=[['ch1','I','Les Fantômes de Tacoma'],['ch2','II','Les Amants des Docklands'],['ch3','III','L’Artefact de Glow City'],['ch4','IV','La Reine des Profondeurs'],['ch5','V','Le Réveil du Prophète'],['ch6','VI','La Voix de la Mère']];
-const NAV=[['chang','Supervision','réglages et sauvegarde'],['runs','Opération en cours','phase'],['prediction','Prédictions','phases, manuel, fiche'],['carnet','Datalog','ce qu’ont vu les Agents'],['equipe','Équipe','les six Agents'],['sprawl','Sprawl','carte, lieux, planques'],['visages','Contacts','alliés, cibles, PNJ'],['puissances','Factions','corpos, syndicats, gangs']];
+const NAV=[['chang','Supervision','réglages et sauvegarde'],['runs','Opération en cours','phase'],['prediction','Prédictions','phases et livres du MJ'],['carnet','Datalog','ce qu’ont vu les Agents'],['equipe','Équipe','les six Agents'],['sprawl','Sprawl','carte, lieux, planques'],['visages','Contacts','alliés, cibles, PNJ'],['puissances','Factions','corpos, syndicats, gangs']];
 function nav(){$('nav').innerHTML=NAV.map(n=>{const on=n[0]===onglet||(n[0]==='runs'&&onglet==='entre');return `<button class="btn ${on?'on':''}" data-nav="${n[0]}" aria-current="${on}">${n[1]}<small>${n[0]==='runs'?'Phase '+(PHASES.find(x=>x[0]===CH)||PHASES[0])[1]:n[2]}</small></button>`;}).join('')+`<div class="mini"><div class="rt">À L’ÉCRAN DES AGENTS</div><div id="ecranmini"></div><button class="btn btnlib" id="liberermini" style="width:100%;margin-top:6px" hidden>✕ Libérer l’écran<small>retirer ce qui est montré</small></button></div>`;}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-allerA]');if(!g)return;onglet=g.dataset.allera||g.getAttribute('data-allerA');if(onglet==='entre')INTERSEL=null;choix=null;vueEve();const c=$('centre');if(c)c.scrollTop=0;window.scrollTo(0,0);});
 $('nav').addEventListener('click',e=>{if(e.target.closest('#liberermini')){choix=null;refermer();return;}const b=e.target.closest('[data-nav]');if(!b)return;onglet=b.dataset.nav;choix=null;vueEve();$('centre').scrollTop=0;window.scrollTo(0,0);});
@@ -781,7 +791,7 @@ function ambiance(){
  $('ambiance').innerHTML=a&&a.url?`Scène&nbsp;: <a href="${esc(a.url)}" target="_blank" rel="noopener">${t(a.titre)} ↗</a>`:'—';
 }
 
-const EVESOUS={"prediction": "Les phases, le Manuel et la fiche, et comment les ouvrir", "chang": "Comment fonctionne la console et comment régler la campagne : à lire avant la première session", "runs": "Comment mener la phase et lire les jets", "ouverture": "Comment lire le récit d’ouverture et gérer les agents absents", "equipe": "Fiches, QR et loyauté", "sprawl": "La carte, les lieux et les planques", "visages": "Les contacts, leurs niveaux et leur relation aux Agents", "puissances": "Les factions et leur relation aux Agents", "planque": "La base de l’équipe", "carnet": "Tout ce qu’ont vu les Agents, à retirer en cas d’erreur", "images": "Système de règles, guidage du MJ et banque d’images"};
+const EVESOUS={"prediction": "Les phases, et comment ouvrir les livres", "chang": "Comment fonctionne la console et comment régler la campagne : à lire avant la première session", "runs": "Comment mener la phase et lire les jets", "ouverture": "Comment lire le récit d’ouverture et gérer les agents absents", "equipe": "Fiches, QR et loyauté", "sprawl": "La carte, les lieux et les planques", "visages": "Les contacts, leurs niveaux et leur relation aux Agents", "puissances": "Les factions et leur relation aux Agents", "planque": "La base de l’équipe", "carnet": "Tout ce qu’ont vu les Agents, à retirer en cas d’erreur", "images": "Système de règles, guidage du MJ et banque d’images"};
 const eveBtn=(k,lab)=>`<button class="eveb" data-eve="${esc(k)}" aria-haspopup="dialog"><span class="eveb-ico" aria-hidden="true"><i></i>EVE</span><span class="eveb-txt"><b>Transmission d’EVE pour Johnson</b><small>${t(EVESOUS[k]||'Conseils, règles et lore de cette scène')}</small></span><span class="eveb-go" aria-hidden="true">Ouvrir ›</span></button>`;
 // Découpe le déroulé du livre : règles et lore partent dans la fenêtre d'EVE, le reste reste dans la scène.
 const estTitre=x=>/^[▣■]/.test(x)||(x.length<70&&!/^[▸—–-]/.test(x)&&!/[.:;!?»…]\s*$/.test(x));
@@ -824,18 +834,27 @@ const anarchy=()=>!!(etat&&etat.regles==='anarchy');
 const diffLab=n=>n<=2?'facile':n===3?'moyen':n<=5?'difficile':n<=7?'ardu':'extrême';
 function reserveAna(id,sk){const p=ANAPOOL[id];if(!p)return null;if(p[sk])return p[sk];if(/Sorcellerie|Conjuration/.test(sk)&&!ANA_MAGES.includes(id))return [0,0,'non éveillé'];return [p._att[ANA_ATT[sk]]||0,0,''];}
 const ANA_MAGES=['mei','malik'];
-function convSeuil(x){if(typeof x!=='string')return x;
+let convSeuil=function(x){if(typeof x!=='string')return x;
  if(sr5()||sr6()){const L=sr5()?'SR5':'SR6';return x.replace(/le seuil du jet suggéré (baisse|monte) de 1/g,(m,v)=>`le seuil ${L} du jet suggéré ${v} de 1`)
   .replace(/([Ss]euil)\s+(\d+)/g,(m,a,n)=>`${a} ${n} (${L}\u00a0: seuil ${SEUIL5[n]||Math.max(1,n-5)})`);}
  if(!anarchy())return x;
  return x.replace(/le seuil du jet suggéré (baisse|monte) de 1/g,(m,v)=>`il faut un succès de ${v==='baisse'?'moins':'plus'} au jet suggéré`)
-  .replace(/([Ss]euil)\s+(\d+)/g,(m,a,n)=>`${a} ${n} (Anarchy\u00a0: ${SUC[n]||Math.max(1,n-4)} succès)`);}
+  .replace(/([Ss]euil)\s+(\d+)/g,(m,a,n)=>`${a} ${n} (Anarchy\u00a0: ${SUC[n]||Math.max(1,n-4)} succès)`);};
+// « le seuil passe à 7 », « 5 (…) ou 7 selon… » : même conversion que « seuil 7 »
+{const base=convSeuil,eq=n=>anarchy()?`Anarchy\u00a0: ${SUC[n]||Math.max(1,n-4)} succès`:`${sr5()?'SR5':'SR6'}\u00a0: seuil ${SEUIL5[n]||Math.max(1,n-5)}`;
+ convSeuil=x=>{if(typeof x!=='string'||!(anarchy()||sr5()||sr6()))return x;
+  return base(x).replace(/([Ss]euil(?:\s+du jet)?(?:\s+de la scène\s+\d+[a-z]?)?\s+(?:passe(?:ra)?\s+à|reste\s+à|est\s+de|à)\s+)(\d+)/g,(m,a,n)=>`${a}${n} (${eq(+n)})`).replace(/(\) ou )(\d+)( selon)/g,(m,a,n,b)=>`${a}${n} (${eq(+n)})${b}`).replace(/\(([^()]*[Ss]euil\s+\d+) \(([^()]*)\)([^()]*)\)/g,(m,a,q,b)=>`(${a}, ${q}${b.trim()?','+b:''})`);};}
 const convT=v=>Array.isArray(v)?v.map(convSeuil):convSeuil(v);
+// ---------- ce que la conversion des seuils ne dit pas : les autres chiffres du texte ----------
+const EQUIV={anarchy:[['+1 ou −1 au score final, « ajoute 1 au jet »','2 dés de plus ou de moins dans la réserve'],['Dépasser le seuil de 3','2 succès de plus que demandé'],['PNJ de Niveau 3, 4, 6, 8','réserve de 6, 8, 12, 14 dés'],['PV perdus','1 à 3 PV : une blessure légère ; 4 PV et plus : une blessure grave'],['Point d’Anarchy','un point d’Anarchy'],['Relance (Atout)','relancer les dés ratés, une fois']],
+ sr5:[['+1 ou −1 au score final, « ajoute 1 au jet »','2 dés de plus ou de moins dans la réserve'],['Dépasser le seuil de 3','2 succès excédentaires'],['PNJ de Niveau 3, 4, 6, 8','réserve de 6, 8, 12, 14 dés'],['PV perdus','autant de cases sur le moniteur physique'],['Point d’Anarchy','un point de Chance'],['Relance (Atout)','relancer les dés ratés, comme avec un point de Chance']],
+ sr6:[['+1 ou −1 au score final, « ajoute 1 au jet »','2 dés de plus ou de moins dans la réserve'],['Dépasser le seuil de 3','2 succès excédentaires'],['PNJ de Niveau 3, 4, 6, 8','réserve de 6, 8, 12, 14 dés'],['PV perdus','autant de cases sur le moniteur d’état'],['Point d’Anarchy','un point d’Atout'],['Relance (Atout)','relancer un dé raté, comme avec un point d’Atout']]};
+function equivHTML(){const r=etat&&etat.regles,L=EQUIV[r];if(!L)return '';return `<details class="equiv"><summary>Traduire les autres chiffres du texte (${({anarchy:'Anarchy 2.0',sr5:'Shadowrun 5',sr6:'Shadowrun 6'})[r]})</summary><div><table class="jets"><thead><tr><th>Dans le texte</th><th>À votre table</th></tr></thead><tbody>${L.map(([a,b])=>`<tr><td>${t(a)}</td><td>${t(b)}</td></tr>`).join('')}</tbody></table><p class="aide">Équivalences indicatives, non officielles. En cas de doute, choisissez le plus simple.</p></div></details>`;}
 function jetAnaHTML(s){
  const j=s.jet,sk=CMAP[j.competence]||j.competence,n=SUC[j.seuil]||Math.max(1,j.seuil-4);
  const as=(j.assets||[]).map((id,k)=>{const a=equipe.find(x=>x.id===id);const r=reserveAna(id,sk);if(!a||!r)return '';
   return `${k?'ou ':''}<b>${t(prenom(a))}</b> (${r[2]==='non éveillé'?'impossible, pas de Magie':`${r[0]}\u00a0dé${r[0]>1?'s':''}${r[2]?`, ${r[1]} en ${t(r[2].toLowerCase())}`:''}`})`;}).filter(Boolean).join(' ');
- return `<div class="blk jet"><h3>Jet suggéré · ${t(sk)}, ${n}\u00a0succès (${diffLab(n)})</h3><p class="kick">Agent conseillé : ${as||'—'}</p><p>${t(convSeuil(j.contexte))}</p><div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><div class="ok"><b>Réussite</b><p>${t(convSeuil(j.reussite))}</p></div><div class="ko"><b>Échec</b><p>${t(convSeuil(j.echec))}</p></div></div><p class="aide" style="margin:8px 0 0">Anarchy 2.0 · réserve = attribut + compétence (+2 avec la spécialisation) ; 5 et 6 sont des succès. Le joueur peut remplacer des dés par des dés de risque. Équivalence Protocole EVE : seuil ${j.seuil}.</p></div>`;
+ return `<div class="blk jet"><h3>Jet suggéré · ${t(sk)}, ${n}\u00a0succès (${diffLab(n)})</h3><p class="kick">Agent conseillé : ${as||'—'}</p><p>${t(convSeuil(j.contexte))}</p><div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><div class="ok"><b>Réussite</b><p>${t(convSeuil(j.reussite))}</p></div><div class="ko"><b>Échec</b><p>${t(convSeuil(j.echec))}</p></div></div><p class="aide" style="margin:8px 0 0">Anarchy 2.0 · réserve = attribut + compétence (+2 avec la spécialisation) ; 5 et 6 sont des succès. Le joueur peut remplacer des dés par des dés de risque. Équivalence Protocole EVE : seuil ${j.seuil}.</p>${equivHTML()}</div>`;
 }
 // ---------- Shadowrun 5 : conversion des jets (non officielle) ----------
 const SR5POOL={"jo": {"Pistolets": [11, 13, "Semi-automatiques"], "Combat à mains nues": [9, 11, "Cyberimplants"], "Perception": [8, 10, "Visuelle"], "Course": [8, 8, ""], "Survie": [6, 8, "Forêt"], "Infiltration": [7, 7, ""], "Pilotage de véhicules terrestres": [7, 7, ""], "_att": {"CON": 6, "AGI": 5, "RÉA": 5, "FOR": 5, "VOL": 3, "LOG": 2, "INT": 4, "CHA": 2, "MAG": 0}}, "ines": {"Négociation": [12, 14, "Contrats"], "Étiquette": [11, 13, "Corporatiste"], "Escroquerie": [9, 9, ""], "Perception": [8, 10, "Sociale"], "Pistolets": [6, 6, ""], "Informatique": [5, 5, ""], "Gymnastique": [4, 4, ""], "_att": {"CON": 2, "AGI": 3, "RÉA": 3, "FOR": 2, "VOL": 4, "LOG": 3, "INT": 4, "CHA": 6, "MAG": 0}}, "kofi": {"Hacking": [12, 14, "Hôtes"], "Cybercombat": [11, 11, ""], "Guerre électronique": [10, 10, ""], "Informatique": [10, 12, "Recherche matricielle"], "Perception": [8, 8, ""], "Pilotage de drones": [6, 6, ""], "Pistolets": [5, 5, ""], "_att": {"CON": 3, "AGI": 3, "RÉA": 4, "FOR": 2, "VOL": 4, "LOG": 6, "INT": 5, "CHA": 3, "MAG": 0}}, "mei": {"Lancement de sorts": [12, 14, "Détection"], "Invocation": [10, 12, "Esprits de l’air"], "Contresort": [10, 10, ""], "Perception astrale": [8, 8, ""], "Bannissement": [9, 9, ""], "Arcanes": [8, 8, ""], "Premiers soins": [7, 7, ""], "_att": {"CON": 4, "AGI": 2, "RÉA": 3, "FOR": 3, "VOL": 6, "LOG": 5, "INT": 4, "CHA": 3, "MAG": 6}}, "sasha": {"Pilotage d’aéronefs": [11, 13, "Hélicoptères"], "Pilotage de véhicules terrestres": [9, 9, ""], "Armes de véhicules": [8, 8, ""], "Mécanique aéronautique": [8, 10, "Drones"], "Perception": [7, 9, "Auditive"], "Infiltration": [6, 8, "Urbaine"], "Pistolets": [6, 6, ""], "_att": {"CON": 3, "AGI": 4, "RÉA": 5, "FOR": 2, "VOL": 3, "LOG": 5, "INT": 4, "CHA": 2, "MAG": 0}}, "malik": {"Combat à mains nues": [11, 13, "Arts martiaux"], "Gymnastique": [9, 9, ""], "Infiltration": [9, 11, "Urbaine"], "Perception": [8, 8, ""], "Course": [11, 11, ""], "Intimidation": [3, 3, ""], "Pistolets": [7, 7, ""], "_att": {"CON": 8, "AGI": 5, "RÉA": 5, "FOR": 8, "VOL": 4, "LOG": 2, "INT": 4, "CHA": 1, "MAG": 5}}};
@@ -856,7 +875,7 @@ function jet5HTML(s,POOL=SR5POOL,C=C5,lab='Shadowrun 5'){
  const j=s.jet,n=SEUIL5[j.seuil]||Math.max(1,j.seuil-5);let sk=(C[j.competence]||[j.competence])[0];
  const as=(j.assets||[]).map((id,k)=>{const a=equipe.find(x=>x.id===id);const b=meilleur5(id,j.competence,POOL,C);if(!a||!b)return '';if(!k)sk=b[0];const r=b[1];
   return `${k?'ou ':''}<b>${t(prenom(a))}</b> (${t(b[0])}\u00a0: ${r[2]==='non éveillé'?'impossible, pas de Magie':`${r[0]}\u00a0dé${r[0]>1?'s':''}${r[2]?`, ${r[1]} en ${t(r[2].toLowerCase())}`:''}`})`;}).filter(Boolean).join(' ');
- return `<div class="blk jet"><h3>Jet suggéré · ${t(sk)}, seuil ${n} (${diff5(n)})</h3><p class="kick">Agent conseillé : ${as||'—'}</p><p>${t(convSeuil(j.contexte))}</p><div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><div class="ok"><b>Réussite</b><p>${t(convSeuil(j.reussite))}</p></div><div class="ko"><b>Échec</b><p>${t(convSeuil(j.echec))}</p></div></div><p class="aide" style="margin:8px 0 0">${lab} · réserve = attribut + compétence (+2 avec la spécialisation${lab==='Shadowrun 6'?', +3 avec l’expertise':''})${lab==='Shadowrun 5'?', succès limités par la limite de l’Agent':', l’Atout s’ajoute selon la situation'} ; 5 et 6 sont des succès. Équivalence Protocole EVE : seuil ${j.seuil}.</p></div>`;
+ return `<div class="blk jet"><h3>Jet suggéré · ${t(sk)}, seuil ${n} (${diff5(n)})</h3><p class="kick">Agent conseillé : ${as||'—'}</p><p>${t(convSeuil(j.contexte))}</p><div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><div class="ok"><b>Réussite</b><p>${t(convSeuil(j.reussite))}</p></div><div class="ko"><b>Échec</b><p>${t(convSeuil(j.echec))}</p></div></div><p class="aide" style="margin:8px 0 0">${lab} · réserve = attribut + compétence (+2 avec la spécialisation${lab==='Shadowrun 6'?', +3 avec l’expertise':''})${lab==='Shadowrun 5'?', succès limités par la limite de l’Agent':', l’Atout s’ajoute selon la situation'} ; 5 et 6 sont des succès. Équivalence Protocole EVE : seuil ${j.seuil}.</p>${equivHTML()}</div>`;
 }
 // jauges de relation suggérées par le livre (le MJ applique à la main)
 const RELJ={
@@ -972,13 +991,61 @@ $('bconnex').onclick=()=>ouvrirFen('EVE · CONNEXION AUX AGENTS',`<h2 id="fentit
  <li><b>Gardez cette console sur votre écran.</b> Tout ce que vous montrez avec l’œil apparaît aussitôt chez les Agents.</li></ol>
  <button class="lienplus" id="fenouvrir" style="width:100%;text-align:left;font:inherit"><span class="lp-ico" aria-hidden="true">▶</span><span class="lp-txt"><b>Ouvrir la fenêtre des Agents</b><small>Nouvelle fenêtre, à faire glisser sur le vidéoprojecteur</small></span><span class="lp-go" aria-hidden="true">⧉</span></button>
  <button class="btn" id="fencopier" style="width:100%;max-width:520px">Copier le lien<small>si la fenêtre ne s’ouvre pas</small></button>`);
-$('bqr').onclick=()=>{ouvrirFen('EVE · LIAISON TÉLÉPHONES',`<h2 id="fentitre">Connecter les téléphones des joueurs</h2><p>${enDirect()?'Le direct est ouvert : un seul scan suffit. Les téléphones suivent la partie et relisent le Datalog à tout moment.':STOCKAGE_LOCAL?'Les joueurs scannent ce code avec l’appareil photo de leur téléphone. Pour qu’ils suivent la partie sans rescanner, cliquez d’abord sur « Ouvrir le direct ».':'Les joueurs scannent ce code avec l’appareil photo de leur téléphone : ils suivent la partie et relisent le Datalog à tout moment.'}</p><div class="grandqr" id="grandqr"></div><p class="aide">Chaque Agent a aussi son propre QR, dans l’onglet Équipe, pour ouvrir sa fiche personnelle.</p>`);
- try{new QRCode($('grandqr'),{text:lienTel(),width:280,height:280,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.L});}catch(e){$('grandqr').outerHTML=`<p>Le QR n’a pas pu se charger. Lien : ${t(lienRunners)}</p>`;}};
+// ---------- QR codes : un seul mode d'emploi, écrit pour quelqu'un qui n'en a jamais utilisé ----------
+const horsLigne=location.protocol==='file:';
+const QRGESTE=['Ouvrez l’appareil photo du téléphone, comme pour prendre une photo. Aucune application à installer.','Visez le carré noir et blanc, à une vingtaine de centimètres. Inutile d’appuyer sur le déclencheur.','Un lien apparaît à l’écran : touchez-le. La page s’ouvre, c’est fait.'];
+const qrListe=L=>`<ol class="pas">${L.map(x=>`<li>${t(x)}</li>`).join('')}</ol>`;
+function qrDeux(){return `<table class="jets qrdeux"><thead><tr><th></th><th>QR de la table</th><th>QR personnel</th></tr></thead><tbody>
+<tr><td>Pour qui</td><td>Tout le monde, le même</td><td>Un par Agent, pour son seul joueur</td></tr>
+<tr><td>Où le montrer</td><td>Au vidéoprojecteur ou sur votre écran</td><td>Sur votre écran seulement, jamais au vidéoprojecteur</td></tr>
+<tr><td>Ce qu’il ouvre</td><td>L’écran partagé, les lieux, les contacts, le Datalog</td><td>${STOCKAGE_LOCAL&&!enDirect()?'La fiche et le secret de l’Agent':'La fiche et le secret de l’Agent, et tout ce qu’ouvre le QR de la table'}</td></tr>
+<tr><td>Où le trouver</td><td>Bouton «&nbsp;QR téléphones&nbsp;», en haut</td><td>Onglet Équipe, sous chaque Agent</td></tr></tbody></table>`;}
+function qrPannes(){const L=[['Rien ne s’affiche quand on vise le code','Montez la luminosité de l’écran, essuyez l’objectif, reculez un peu. Sur un téléphone ancien, passez par Google Lens (Android) ou par « Scanner un code » dans le centre de contrôle (iPhone).']];
+ if(STOCKAGE_LOCAL){L.push(['La page s’ouvre, mais ne suit pas la partie','Le direct était fermé au moment du scan. Ouvrez-le (bouton en haut : il doit afficher « ● Téléphones en direct »), puis faites scanner le code une nouvelle fois.'],
+  ['Le téléphone s’est mis en veille ou l’onglet est fermé','Il suffit de rouvrir la page. Elle se rattrape toute seule en quelques secondes.'],
+  ['À la session suivante','Ouvrez la console sur le même ordinateur et dans le même navigateur : les codes restent valables. Les joueurs rouvrent leur page, sans rescanner.'],
+  ['Vous changez d’ordinateur ou de navigateur','Les codes changent aussi. Chaque joueur scanne une fois le nouveau.'],
+  ['Un joueur n’a pas de téléphone','Il suit au vidéoprojecteur. Imprimez sa fiche depuis l’onglet Équipe.']);}
+ else L.push(['La page demande de se connecter','C’est normal la première fois : le joueur se connecte à son compte claude.ai, sur son téléphone.'],
+  ['La page dit que l’accès est refusé','La console n’est pas encore partagée avec ce joueur. Partagez-la depuis claude.ai (bouton « Partager », en haut de la console), avec l’adresse de son compte, puis faites-lui rouvrir le lien.'],
+  ['Le téléphone s’est mis en veille ou l’onglet est fermé','Il suffit de rouvrir la page, sans rescanner. À la session suivante aussi.'],
+  ['Un joueur n’a pas de compte ou pas de téléphone','Il suit au vidéoprojecteur. Imprimez sa fiche depuis l’onglet Équipe.']);
+ return `<details class="qrpannes" data-novpart><summary>Un problème ? Les réponses</summary><div>${L.map(([q,r])=>`<p><b>${t(q)}.</b> ${t(r)}</p>`).join('')}</div></details>`;}
+function ouvrirQR(sans){
+ if(horsLigne){ouvrirFen('EVE · LIAISON TÉLÉPHONES',`<h2 id="fentitre">Les téléphones ont besoin de la console en ligne</h2><p>Vous avez ouvert la console depuis un dossier de votre ordinateur. Un téléphone ne peut pas y entrer : un QR code n’ouvrirait rien.</p><p><b>Pour utiliser les téléphones</b>, ouvrez plutôt la version en ligne de la console (GitHub Pages ou itch.io), puis revenez sur ce bouton.</p><p><b>Pour jouer sans téléphones</b>, le vidéoprojecteur suffit. Imprimez les fiches depuis l’onglet Équipe, et remettez à chaque joueur la sienne, pliée : elle contient son secret.</p>`);return;}
+ const dir=enDirect(),attente=STOCKAGE_LOCAL&&!dir&&!sans&&window.TABLE;
+ ouvrirFen('EVE · LIAISON TÉLÉPHONES',`<h2 id="fentitre">Connecter les téléphones des joueurs</h2>`+(attente?`<p>Une seule chose à faire avant de montrer le code : ouvrir le direct. C’est lui qui envoie la partie aux téléphones.</p><p><button class="btn on" data-qrdirect>Ouvrir le direct<small>puis afficher le QR code</small></button></p><p class="aide">Sans le direct, le code ouvre quand même la page, mais elle ne bouge plus ensuite : il faudrait rescanner à chaque étape. <button class="legbtn" data-qrsans>Afficher le code sans le direct</button></p>`
+  :`<p>${dir?'Le direct est ouvert. <b>Chaque téléphone scanne une seule fois</b>, puis il suit la partie tout seul.':STOCKAGE_LOCAL?'<b>Le direct est fermé</b> : ce code montre la partie telle qu’elle est maintenant. Faites-le rescanner après chaque étape du matériel.':'<b>Avant la première partie</b>, partagez la console avec chaque joueur, depuis claude.ai : il lui faut un compte (gratuit). Ensuite, <b>chaque téléphone scanne une seule fois</b>, puis il suit la partie tout seul.'}</p>
+  <div class="qrcote"><div><p class="kick">QR de la table</p><div class="grandqr" id="grandqr"></div></div><div><p class="kick">À dire aux joueurs</p>${qrListe(QRGESTE)}</div></div>`)+`
+ <h3>Deux codes, deux usages</h3>${qrDeux()}<p class="aide">${attente||(STOCKAGE_LOCAL&&!dir)?'Le direct ouvert, un joueur':'Un joueur'} qui a scanné son QR personnel n’a pas besoin de celui de la table.</p><p><button class="btn" data-qrequipe>Aller aux QR personnels<small>onglet Équipe</small></button></p>${qrPannes()}`);
+ const g=$('grandqr');if(g)try{new QRCode(g,{text:lienTel(),width:280,height:280,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.L});}catch(e){g.outerHTML=`<p>Le QR n’a pas pu se charger. Lien : ${t(lienTel())}</p>`;}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-qrdirect],[data-qrsans],[data-qrequipe]');if(!b)return;
+ if(b.dataset.qrdirect!==undefined){const d=$('bdirect');if(d&&!enDirect())d.click();ouvrirQR();vueEve();}
+ else if(b.dataset.qrsans!==undefined)ouvrirQR(true);
+ else{const f=$('fenfermer')||document.querySelector('#fen [aria-label="Fermer"]');if(f)f.click();onglet='equipe';choix=null;vueEve();const q=document.querySelector('#centre .qrbox');if(q)q.scrollIntoView({block:'center'});}});
+$('bqr').onclick=()=>ouvrirQR();
+document.addEventListener('click',e=>{if(e.target.closest('[data-reglesmaison]')){const L=livreDe(MATERIEL[0].pdf);if(L)ouvrirLivre(L,1);}});
+window.REPROJETER=()=>{if(M&&etat.montre&&etat.montre.ref==='pas:accueil')montrer(itemPas('accueil'));vueEve();};
+// ---------- aide du joueur, sur son téléphone ----------
+const surTelephone=()=>matchMedia('(max-width:760px),(pointer:coarse)').matches;
+// la fiche suit le système de règles choisi par le MJ, même s’il en change en cours de campagne
+const maFiche=()=>{let u='';try{u=localStorage.getItem('eve-fiche')||'';}catch(e){}const m=u.match(/#(?:fiche-)?([a-z]+)\.([0-9a-f]+)$/),r=(etat&&etat.regles)||'eve';return m?(r==='eve'?'./fiche.html#fiche-':'./'+r+'-'+m[1]+'.html#fiche-')+m[1]+'.'+m[2]:u;};
+function aideTel(){if(!surTelephone())return '';let vu='';try{vu=localStorage.getItem('eve-tel-aide')||'';}catch(e){}
+ const fi=maFiche(),bf=fi?`<a class="btn mafiche" href="${esc(fi)}">◈ Ma fiche<small>compétences, matériel, secret</small></a>`:'';
+ if(vu)return bf;
+ const suit=!STOCKAGE_LOCAL||window.DIRECT_JOUEUR;
+ return `<div class="panneau aidetel"><h2>${suit?'Vous êtes connecté':'La page est ouverte'}</h2><p>${suit?'<b>C’est fait, vous n’avez plus rien à scanner.</b> Gardez cette page ouverte : ce que montre M.&nbsp;Johnson s’affiche ici tout seul.':'Cette page montre la partie telle qu’elle était au moment du scan. M.&nbsp;Johnson vous dira quand rescanner.'}</p><ul><li>«&nbsp;☰&nbsp;Menu&nbsp;» quitte l’image du moment pour relire les lieux, les contacts et le Datalog.</li><li>${fi?'«&nbsp;◈&nbsp;Ma fiche&nbsp;» ouvre votre personnage et votre secret.':'Pour votre fiche et votre secret, M.&nbsp;Johnson vous montrera un second QR code. Il est pour vous seul&#8239;: ne le montrez pas aux autres.'}</li><li>Téléphone en veille, page fermée&#8239;? Rouvrez-la, elle se met à jour.</li></ul><button class="btn on" data-aidetel>J’ai compris</button></div>`+bf;}
+$('runners').addEventListener('click',e=>{if(e.target.closest('[data-aidetel]')){try{localStorage.setItem('eve-tel-aide','1');}catch(x){}vueRunners();}else if(e.target.closest('[data-aiderevoir]')){try{localStorage.removeItem('eve-tel-aide');}catch(x){}vueRunners();window.scrollTo(0,0);}});
+function temoinTel(){if(!STOCKAGE_LOCAL||!location.hash.startsWith('#runners')||!surTelephone())return;let p=$('temointel');if(!p){p=document.createElement('div');p.id='temointel';p.setAttribute('role','status');document.querySelector('.top').appendChild(p);}
+ const b=window.LIAISON||{};p.textContent=!window.DIRECT_JOUEUR?'○ Sans direct':!b.prets?'○ Reconnexion…':window.TABLE_RECUE?'● En direct':'○ En attente de M. Johnson';}
+window.addEventListener('liaison',temoinTel);setTimeout(temoinTel,1500);window.addEventListener('load',()=>{if(location.hash.startsWith('#runners'))setTimeout(()=>window.scrollTo(0,0),60);});
 function ongletChang(){
  return `<div class="kick">CANAL PRIVÉ · M. JOHNSON · ACCRÉDITATION OMEGA</div><h1 class="ongt"><span class="surligne">Centre de supervision</span></h1>${eveBtn('chang','lire d’abord')}<div class="ligne" style="margin:0 0 12px"><button class="btn" data-note="mj">Note d’intention<small>pour le meneur de jeu</small></button><button class="btn" data-note="monde">Le Sixième Monde<small>la présentation lue par les joueurs</small></button></div><div class="theme-sw" role="group" aria-label="Affichage de la console"><span class="lbl">Affichage</span><button class="btn${themeClair()?' on':''}" data-theme="clair" aria-pressed="${themeClair()}">Clair<small>papier</small></button><button class="btn${themeClair()?'':' on'}" data-theme="sombre" aria-pressed="${!themeClair()}">Sombre<small>terminal</small></button></div>
  <div class="blk mj" style="max-width:860px"><h3>Qui parle ?</h3><p>Vous incarnez <b>M. Johnson</b>. Son vrai nom était Ryan Chang, commandant EVO. Mais Mitsuhama l’a placé sous zéro-zone, comme les Agents : pour le monde, Ryan Chang est mort, et ce nom ne doit plus jamais être prononcé. Devant les Agents, il est Johnson, l’homme qui les guide depuis qu’ils sont sortis de la tour. Avant le Soy-Joy, il leur demande de l’oublier.</p><p>EVE vous parle à l’oreille à travers cette console. Le bandeau « Transmission d’EVE », sous le titre de chaque onglet et de chaque scène, ouvre ses messages : mode d’emploi, conseils, règles et approfondissements.</p><p>Rien de ce qui s’affiche ici n’apparaît sur l’écran des Agents, sauf ce que vous montrez avec l’œil.</p></div>
  <details class="regdet"><summary>Pendant la partie<small>ce que voient les Agents, « Libérer l’écran », ambiance, génériques</small></summary><div id="regieslot"></div></details>
  <h2 class="sect">Paramètres de la campagne</h2><div id="reglageslot"></div>
+ <h2 class="sect">Pour les joueurs</h2><p class="aide" style="max-width:760px;margin:0 0 10px">Les règles du Protocole EVE (le Manuel de l’Agent) et la fiche vierge ne révèlent rien du scénario&nbsp;: vous pouvez les donner aux joueurs. ${etat.regles&&etat.regles!=='eve'?'Ils servent au Protocole EVE&nbsp;; avec les règles que vous avez choisies, prenez plutôt les fiches converties de l’onglet Équipe.':'La fiche est en couleur&nbsp;; imprimez-la telle quelle ou photocopiez-la en noir et blanc, elle reste lisible.'}</p><div class="pred">${MATERIEL.map(carteMateriel).join('')}</div>
  <h2 class="sect">Sauvegarde de la campagne</h2><div class="blk" style="max-width:860px"><p style="margin:0 0 10px">Un fichier <b>.json</b> garde tout l’état de la campagne : scènes et textes modifiés, contacts et jauges de relation, factions, lieux et positions sur la carte, nuyens, fiches de l’équipe, Datalog, images ajoutées, ce qui est montré aux Agents, l’avancement du pilote, les intermèdes (textes modifiés et choix appliqués). Sauvegardez à la fin de chaque session.</p>
  <div class="ligne"><button class="btn on" data-sauvegarde>Sauvegarder<small>télécharger le fichier .json</small></button><label class="btn">Restaurer<small>depuis un fichier .json</small><input type="file" accept="application/json,.json" data-restaure style="position:absolute;opacity:0;width:1px;height:1px"></label><span class="aide" id="svmsg" role="status"></span></div>
  <p class="aide" style="margin:10px 0 0">Les images restent hébergées dans la console : le fichier garde leurs adresses, pas les images elles-mêmes. Restaurer remplace l’état actuel de la console par celui du fichier.</p></div>
@@ -992,7 +1059,7 @@ const OEIL_EXPLIC='L’œil fonctionne en deux clics. Premier clic : [oeil] devi
 const GUIDE={
  chang:['Bienvenue, Johnson. Cette page est ton poste de commandement. Ce que tu vois ici, les Agents ne le voient pas : ils ne voient que ce que tu leur montres avec l’œil [oeil].',
   OEIL_EXPLIC,
-  'Avant la partie, clique en haut à droite sur [connexion] et suis les étapes : l’écran des Agents doit s’afficher en plein écran sur le vidéoprojecteur. Si des joueurs veulent suivre sur leur téléphone, clique sur [qr] et laisse-les scanner le code.',
+  'Avant la partie, clique en haut à droite sur [connexion] et suis les étapes : l’écran des Agents doit s’afficher en plein écran sur le vidéoprojecteur. Pour les téléphones, clique sur [qr] : la fenêtre te dit quoi faire, dans l’ordre, et quoi répondre si un téléphone résiste.',
   'Dans « Paramètres de la campagne », choisis ton guidage. Tu débutes ? Garde « Débutant » : je t’explique chaque étape, comme maintenant. Tu as l’habitude de mener ? Choisis « Expérimenté » : j’irai à l’essentiel.',
   'Dans « Pendant la partie », tu trouves l’ambiance sonore de la scène et les génériques. Ouvre-les dans un autre onglet et baisse le son : ils accompagnent ta voix, ils ne la couvrent pas.',
   'Imprime les six fiches A4 des Agents. Au début de la première session, chaque joueur en choisit une. Ensuite, ouvre l’onglet [runs] et commence par l’Ouverture.',
@@ -1026,7 +1093,8 @@ const GUIDE={
  equipe:['Voici les six Agents. La loyauté envers EVO et le secret de chacun ne sont visibles que de toi.',
   'Pour présenter un Agent à la table, clique deux fois sur son œil, [oeil1] puis [oeil2] : sa fiche s’affiche en grand chez les Agents.',
   'Chaque Agent a deux pages. La première, son dossier public (portrait, histoire, voix), tous les joueurs la voient dans leur onglet Équipe. La seconde ne s’ouvre qu’avec son QR personnel : connexion matricielle par l’implant rétinien, puis son secret et sa fiche interactive, déjà remplie (compétences, Atouts, nuyens, points de vie).',
-  'Montre chaque QR à son seul joueur, sur ton écran ou ta tablette, jamais à l’écran des Agents : quiconque le scanne lit le secret. Le QR est sous la fiche de chaque Agent, ici.',
+  'Il y a deux sortes de QR. Celui de la table, le même pour tous, se projette : bouton [qr], en haut. Le QR personnel est ici, sous chaque Agent : montre-le à son seul joueur, sur ton écran, jamais au vidéoprojecteur. Quiconque le scanne lit le secret.',
+  'Le joueur vise le code avec l’appareil photo de son téléphone, touche le lien qui s’affiche, puis « Ouvrir ma fiche ». Une seule fois suffit pour toute la campagne : ensuite, il rouvre simplement sa page.',
   'Ne révèle pas les secrets d’un coup. Glisse un indice quand l’histoire s’y prête, et laisse le joueur décider s’il en parle aux autres.'],
  sprawl:['En haut, la carte holographique de Tacoma et de Puyallup. Chaque point est un lieu de la phase en cours ; les quartiers restent toujours affichés.',
   'Le bouton « Toutes les phases » montre aussi les lieux des autres phases, pour te repérer. Il ne change rien à ce que voient les Agents.',
@@ -1296,18 +1364,22 @@ const PILD={ch1:{f:PILFAIRE1,r:PILRAPPEL1,res:PILRES1},ch2:{f:PILFAIRE2,r:{},res
 let PILFAIRE,PILRAPPEL,PILRES;function pilChap(){const d=PILD[CH]||PILD.ch1;PILFAIRE=d.f;PILRAPPEL=d.r;PILRES=d.res;}pilChap();
 const CHNEXT={ch1:['II','1','I'],ch2:['III','2','II'],ch3:['IV','3','III'],ch4:['V','4','IV'],ch5:['VI','5','V']};
 function finFaire(C){if(C.id==='ch6')return ['L’écran de fin est projeté. La campagne est terminée.','Ne rallumez pas tout de suite. Quand quelqu’un se lève, c’est fini.','Lancez « Obey » (lien ci-dessous) pour le générique, si la table le veut.'];const n=CHNEXT[C.id]||['suivant','',C.numero];return ['L’écran de fin est projeté : la phase '+C.numero+' est terminée.','Lancez « Obey » (lien ci-dessous) pour le générique.','Avant la phase '+n[0]+', jouez l’intermède '+n[1]+' « Entre deux runs » : bouton ci-dessous (texte complet en fin du livre de la phase '+n[2]+').'];}
+const FAIREQR={
+ prep:()=>['Ouvrez la fenêtre des Agents (bouton ci-dessous) et faites-la glisser sur le vidéoprojecteur.',...(horsLigne?['Console ouverte depuis un dossier : les téléphones ne peuvent pas s’y connecter. Imprimez les fiches (onglet Équipe).']:STOCKAGE_LOCAL?[enDirect()?'Le direct est ouvert : les téléphones suivront la partie. Laissez cette console ouverte jusqu’à la fin.':'Ouvrez le direct (bouton ci-dessous) avant de montrer le moindre QR code : c’est lui qui relie les téléphones à la partie.']:['Vérifiez que la console est partagée avec chaque joueur (bouton « Partager » de claude.ai) : il lui faut un compte.']),'Lancez « Parasite Eve » (lien ci-dessous) pendant que les joueurs s’installent.'],
+ table:()=>horsLigne?['L’accueil est projeté. Laissez les joueurs s’installer.']:['L’accueil est projeté, avec le QR de la table : le même pour tous, sans aucun secret.','Lisez les trois gestes à voix haute et attendez que chacun ait la page ouverte. Un seul scan suffit pour toute la campagne.',...(STOCKAGE_LOCAL&&!enDirect()?['Attention : le direct est fermé, les téléphones ne suivront pas. Ouvrez-le avec le bouton en haut, puis revenez à cette étape.']:[])],
+ perso:()=>horsLigne?['Remettez à chaque joueur sa fiche imprimée (onglet Équipe), pliée : elle contient son secret.']:['Appelez les joueurs un par un devant votre écran, jamais au vidéoprojecteur : ce second QR ouvre la fiche et le secret de l’Agent.','Le joueur scanne le code de son Agent, attend la fin de la connexion matricielle, puis touche « Ouvrir ma fiche ».','Rien d’autre à scanner ensuite. De sa fiche, il revient à la partie par « La partie » ; de la partie, à sa fiche par « ◈ Ma fiche ».']};
 function etapesParcours(){
  if(!M)return [];
  const C=M.chapitre,L=[];
  C.sessions.forEach((S,si)=>{const sn=si+1,sess=S.titre;
-  if(!si&&!S.scenes.includes('ouverture')){L.push({id:'prep',sn,sess,titre:'Avant la partie',faire:['Ouvrez la fenêtre des Agents (bouton ci-dessous) et faites-la glisser sur le vidéoprojecteur.','Lancez « Parasite Eve » (lien ci-dessous) pendant que les joueurs s’installent.'],mus:'pe',actions:[['connex','Ouvrir la fenêtre des Agents','à glisser sur le vidéoprojecteur']]});L.push({id:'accueil',sn,sess,titre:'Accueil des joueurs',faire:['L’accueil est projeté : les joueurs scannent le QR téléphones pour suivre la partie sur leur téléphone.'],actions:[['qrtel','Afficher le QR téléphones','à scanner par la table']],proj:()=>itemPas('accueil')});L.push({id:'reprise',sn,sess,titre:'Reprise des Agents',faire:['Chaque joueur reprend son Agent de la phase précédente. Un nouveau joueur reprend un Agent non choisi : lisez-lui l’encart « Un Agent rejoint la table ».','Vérifiez dans Équipe et Contacts que les nuyens, les jauges et les contacts de l’intermède sont reportés.'],agents:true,rappel:C.rejoindre||null});}
+  if(!si&&!S.scenes.includes('ouverture')){L.push({id:'prep',sn,sess,titre:'Avant la partie',faire:FAIREQR.prep(),mus:'pe',actions:[['connex','Ouvrir la fenêtre des Agents','à glisser sur le vidéoprojecteur'],...(STOCKAGE_LOCAL&&window.TABLE&&!horsLigne&&!enDirect()?[['direct','Ouvrir le direct','pour les téléphones des joueurs']]:[])]});L.push({id:'accueil',sn,sess,titre:'Accueil des joueurs',faire:FAIREQR.table(),actions:[['qrtel','Afficher le QR téléphones','à scanner par la table']],proj:()=>itemPas('accueil')});L.push({id:'reprise',sn,sess,titre:'Reprise des Agents',faire:['Chaque joueur reprend son Agent de la phase précédente. Un nouveau joueur reprend un Agent non choisi : lisez-lui l’encart « Un Agent rejoint la table ».','Vérifiez dans Équipe et Contacts que les nuyens, les jauges et les contacts de l’intermède sont reportés.',...(horsLigne?[]:['Téléphones : les joueurs rouvrent leur page, sans rescanner. Un nouveau joueur, ou un nouveau téléphone, scanne le QR personnel de son Agent (onglet Équipe).'])],agents:true,rappel:C.rejoindre||null});}
   if(si)L.push({id:'deb'+sn,sn,sess,titre:'Début de la session '+sn,faire:['L’écran de reprise est projeté. Lancez la musique pendant que les joueurs s’installent.','Lisez le rappel ci-dessous.'],rappel:(PILRAPPEL[sn]||(C.rappels||{})[sn]),mus:'pe',proj:()=>itemPas('deb'+sn)});
   S.scenes.forEach(id=>{
    if(id==='ouverture'){const O=C.ouverture,parties=O.parties||(PROLOGUE&&PROLOGUE.parties)||[];
-    L.push({id:'prep',sn,sess,titre:'Avant la partie',faire:['Ouvrez la fenêtre des Agents (bouton ci-dessous) et faites-la glisser sur le vidéoprojecteur.','Lancez « Parasite Eve » (lien ci-dessous) pendant que les joueurs s’installent.'],mus:'pe',actions:[['connex','Ouvrir la fenêtre des Agents','à glisser sur le vidéoprojecteur']]});
-    L.push({id:'accueil',sn,sess,titre:'Accueil des joueurs',faire:['L’accueil est projeté : les joueurs scannent le QR téléphones pour suivre la partie sur leur téléphone.'],actions:[['qrtel','Afficher le QR téléphones','à scanner par la table']],proj:()=>itemPas('accueil')});
+    L.push({id:'prep',sn,sess,titre:'Avant la partie',faire:FAIREQR.prep(),mus:'pe',actions:[['connex','Ouvrir la fenêtre des Agents','à glisser sur le vidéoprojecteur'],...(STOCKAGE_LOCAL&&window.TABLE&&!horsLigne&&!enDirect()?[['direct','Ouvrir le direct','pour les téléphones des joueurs']]:[])]});
+    L.push({id:'accueil',sn,sess,titre:'Accueil des joueurs',faire:FAIREQR.table(),actions:[['qrtel','Afficher le QR téléphones','à scanner par la table']],proj:()=>itemPas('accueil')});
     L.push({id:'choix',sn,sess,titre:'Choix des Agents',faire:['Les six Agents sont projetés : chaque joueur choisit le sien.','Cochez ci-dessous les Agents choisis.'],agents:true,proj:()=>itemPas('choix')});
-    L.push({id:'qr',sn,sess,titre:'Les QR personnels',faire:['Chaque joueur scanne SON QR sur votre écran (pas au vidéoprojecteur) : il ouvre sa fiche et son secret.'],qr:true});
+    L.push({id:'qr',sn,sess,titre:'Les QR personnels',faire:FAIREQR.perso(),qr:true});
     parties.forEach((p,i)=>L.push({id:'ouv'+i,sn,sess,titre:'Récit d’ouverture · '+p.titre,faire:['Lisez à voix haute, lumière baissée. Le texte défile chez les Agents, paragraphe par paragraphe : avancez avec « Suivant ».',...(p.encart?['Lisez tout le récit, y compris les passages des Agents que personne n’a choisis : ils pourront revenir plus tard. Puis lisez l’encart ci-dessous.']:[])],encart:p.encart||null,partie:i,scene:'ouverture',
      proj:()=>({ref:`lecture:ch1-ouverture-${i+1}`,type:'lecture',titre:p.titre,sous:O.titre,texte:p.texte,diapo:true,imgs:novImgs(i,p.texte),defimg:O.images&&O.images[0]?imgUrl(O.images[0]):''})}));
     return;}
@@ -1351,7 +1423,7 @@ function etapesParcours(){
 }
 function itemPas(id){
  const S=M?M.chapitre.sessions:[],st=n=>((S[n-1]||{}).titre||'').replace(/^Session\s*\d+\s*·\s*/,'');
- if(id==='accueil')return {ref:'pas:accueil',type:'pas',titre:'Parasite EVE',sous:M?'Phase '+M.chapitre.numero+' · '+M.chapitre.titre:'',texte:['Bienvenue, Agents.','Scannez ce QR avec l’appareil photo de votre téléphone : vous suivrez la partie et relirez le Datalog à tout moment.'],qr:typeof lienTel==='function'?lienTel():''};
+ if(id==='accueil')return {ref:'pas:accueil',type:'pas',titre:'Parasite EVE',sous:M?'Phase '+M.chapitre.numero+' · '+M.chapitre.titre:'',texte:horsLigne?['Bienvenue, Agents.','La partie va commencer.']:['Bienvenue, Agents.','Pour suivre la partie sur votre téléphone, scannez ce code. Une seule fois suffit.'],gestes:horsLigne?null:QRGESTE,qr:horsLigne?'':lienTel()};
  if(id==='choix')return {ref:'pas:choix',type:'choix',titre:'Choisissez votre Agent',sous:'Six dossiers EVO · un par joueur',pris:joues()};
  let m=id.match(/^deb(\d)$/);if(m)return {ref:'pas:'+id,type:'pas',titre:'Session '+m[1],sous:st(+m[1]),texte:['Reconnexion au canal EVE…','Les Agents sont en ligne. La partie reprend.']};
  m=id.match(/^fin(\d)$/);if(m){const der=+m[1]===S.length;return {ref:'pas:'+id,type:'pas',titre:der?'Fin de la phase '+M.chapitre.numero:'Fin de la session '+m[1],sous:st(+m[1]),texte:der?(M.chapitre.id==='ch1'?['Le Pearl est à vous. IRIS veille.']:M.chapitre.id==='ch3'?['Vert. Vert. Vert.']:M.chapitre.id==='ch4'?['Est-ce qu’on vote, nous ?']:M.chapitre.id==='ch5'?['Le café était très bon.','Il ne vous l’avait jamais dit.']:M.chapitre.id==='ch6'?['Bonjour.','Je t’entends.']:['Tacoma continue. La pluie aussi.']).concat(['Fin de la phase '+M.chapitre.numero+' · '+M.chapitre.titre+'.']):['Vous êtes vivants. EVE veille.','À la prochaine session.']};}
@@ -1360,11 +1432,13 @@ function itemPas(id){
 }
 // seuil du jet, ajusté par les résultats précédents (le prologue modifie la scène 1)
 function pilMod(sc){let d=0;Object.entries(PILRES).forEach(([k,R])=>{const r=PIL.res[k];if(!r)return;const fx=r==='x'||r==='y'?(R[r]||{}).fx||[]:R[r]||[];fx.forEach(f=>{if(f[0]==='seuil'&&f[1]===sc)d+=f[2];});});Object.keys(PILCH).forEach(k=>{if(chx(k))chFx(k,chx(k)).forEach(f=>{if(f[0]==='seuil'&&f[1]===sc)d+=f[2];});});return d;}
+function resPil(a,c){const f=(n,r)=>r?` (${t(n)}\u00a0: ${r[2]==='non éveillé'?'impossible, pas de Magie':`${r[0]}\u00a0dé${r[0]>1?'s':''}${r[2]?`, ${r[1]} en ${t(r[2].toLowerCase())}`:''}`})`:'';
+ if(anarchy()){const k=CMAP[c]||c;return f(k,reserveAna(a.id,k));}if(sr5()||sr6()){const b=meilleur5(a.id,c,sr5()?SR5POOL:SR6POOL,sr5()?C5:C6);return b?f(b[0],b[1]):'';}return ` (${t(c)} ${scoreAgent(a,c)})`;}
 function pilJet(s){const j=s.jet,d=pilMod(s.id),S=j.seuil+d;
  const lab=anarchy()?`${CMAP[j.competence]||j.competence}, ${SUC[S]||Math.max(1,S-4)} succès`:(sr5()||sr6())?`${(((sr5()?C5:C6)[j.competence])||[j.competence])[0]}, seuil ${SEUIL5[S]||Math.max(1,S-5)}`:`${j.competence}, seuil ${S}`;
  const J=joues(),cand=(j.assets||[]).map(agentPour).filter(Boolean),dispo=J.length?cand.filter(a=>J.includes(a.id)):cand;
- const qui=dispo.length?dispo.map((a,k)=>`${k?'sinon ':''}<b>${t(prenom(a))}</b>${!anarchy()&&!sr5()&&!sr6()?` (${t(j.competence)} ${scoreAgent(a,j.competence)})`:''}`).join(', '):`l’Agent le plus doué en ${t(j.competence)}`;
- return `<div class="piljet"><p class="kick">Jet suggéré</p><h3>${t(lab)}${d?` <small>${d<0?'baissé':'monté'} de ${Math.abs(d)} par une scène précédente</small>`:''}</h3><p>Faites lancer ${qui}. ${t(convSeuil(j.contexte))}</p></div>`;}
+ const qui=dispo.length?dispo.map((a,k)=>`${k?'sinon ':''}<b>${t(prenom(a))}</b>${resPil(a,j.competence)}`).join(', '):`l’Agent le plus doué en ${t(j.competence)}`;
+ return `<div class="piljet"><p class="kick">Jet suggéré</p><h3>${t(lab)}${d?` <small>${d<0?'baissé':'monté'} de ${Math.abs(d)} par une scène précédente</small>`:''}</h3><p>Faites lancer ${qui}. ${t(convSeuil(j.contexte))}</p>${equivHTML()}</div>`;}
 function pilFxTxt(fx){const J=joues(),n=(J.length||equipe.length);
  return fx.map(f=>{if(f[0]==='rel'){const o=(f[1]==='f'?M.puissances:M.visages)[f[2]];return o?`${(o.nom||f[2]).replace(/\s*\(.*\)$/,'')} ${f[3]>0?'+':'−'}${Math.abs(f[3])}`:'';}
   if(f[0]==='ny')return `${f[1]>0?'+':'−'}${Math.abs(f[1]).toLocaleString('fr-FR')} ¥ par Agent`;
@@ -1436,7 +1510,7 @@ function parcoursHTML(){
  const barre=`<div class="pasbarre">${L.map((x,i)=>`${i&&x.sn!==L[i-1].sn?'<i class="sep"></i>':''}<button class="${i===pasN?'on':i<pasN?'fait':''}" data-pasn="${i}" title="${t(x.titre)}${x.proj?' · projetée aux Agents':''}" aria-label="Étape ${i+1} : ${t(x.titre)}"></button>`).join('')}</div><p class="aide pilnote">Changer d’étape affiche aussitôt chez les Agents ce que l’étape prévoit, sans second clic.</p>`;
  return `<div class="blk parcours pilote"><div class="pashead"><span class="kick">${t(e.sess)} · étape ${pasN+1}/${L.length}</span></div>${barre}
  <h2 class="piltitre">${t(e.titre)}</h2>${e.lieu?`<p class="pillieu">${t(e.lieu.replace(/^Lieu\s*:\s*/,''))}</p>`:''}${proj}
- <ol class="pas">${e.faire.map(x=>`<li>${t(x)}</li>`).join('')}</ol>${pilMus(e.mus,s&&!e.id.includes(':tr')&&!/:\d/.test(e.id)?s:null)}${e.rappel?`<div class="blk lirebox pillire"><h3>Rappel à lire à voix haute</h3>${paras(e.rappel)}</div>`:''}${nov}${ag}${qr}${enc}
+ <ol class="pas">${e.faire.map(x=>`<li>${t(convSeuil(x))}</li>`).join('')}</ol>${pilMus(e.mus,s&&!e.id.includes(':tr')&&!/:\d/.test(e.id)?s:null)}${e.rappel?`<div class="blk lirebox pillire"><h3>Rappel à lire à voix haute</h3>${paras(e.rappel)}</div>`:''}${nov}${ag}${qr}${enc}
  ${s&&e.jouer?pilJouer(s,e.jouer):''}${secH}
  ${e.jet&&s?pilJet(s)+pilResHTML(s):e.vote&&s?pilResHTML(s):''}${(e.ch||[]).map(pilChHTML).join('')}${(e.ag||[]).map(pilAgHTML).join('')}
  ${act?`<div class="ligne" style="margin-top:12px">${act}</div>`:''}
@@ -1451,6 +1525,7 @@ async function allerPas(n){const L=etapesParcours();if(!L.length)return;const av
 async function actionPas(k){
  if(k==='connex'){$('bconnex').click();return;}
  if(k==='qrtel'){$('bqr').click();return;}
+ if(k==='direct'){const d=$('bdirect');if(d&&!enDirect())d.click();vueEve();return;}
  if(k==='interlivre'){const L=livreDe(M.chapitre.pdf);if(L)ouvrirLivre(L,{ch2:61,ch3:48,ch4:66,ch5:61,ch6:65}[CH]||1);return;}
  if(k==='entre'){INTERSEL=EVE_INTER.deLaPhase(CH);onglet='entre';choix=null;vueEve();window.scrollTo(0,0);return;}
  const p=itemPas(k);if(p){if(etat.montre&&etat.montre.ref===p.ref){await refermer();}else await montrer(p);return;}
@@ -1467,9 +1542,9 @@ async function basculerJoue(id){const J=joues().slice();const i=J.indexOf(id);if
 // écran des Agents : grille du choix des Agents
 function rendreChoix(it){const P=it.pris||[];
  return `<div class="panneau" style="padding:14px"><div class="kick">${t(it.sous||'')}</div><h2>${t(it.titre)}</h2><div class="choixag">${equipeChoix().map(a=>`<div class="cag${P.includes(a.id)?' pris':''}"><img src="${esc(a.image)}" alt=""><div><b>${t(a.nom)}</b><span>${t(a.tags||'')}</span>${P.includes(a.id)?'<i>CHOISI</i>':''}</div></div>`).join('')}</div></div>`;}
-function rendrePas(it){return `<div class="panneau lecture fiche accueil"><div class="kick">${t(it.sous||'')}</div><h2 class="brandbig">${it.titre==='Parasite EVE'?'PARASITE<b>//</b>EVE':t(it.titre)}</h2>${paras(it.texte||[])}${it.qr?`<div class="qraccueil"><div class="qrc" data-qr="${esc(it.qr)}" data-qrw="220"></div></div>`:''}</div>`;}
+function rendrePas(it){if(it.gestes&&location.hash.startsWith('#runners')&&surTelephone())it={...it,qr:'',gestes:null,texte:['Bienvenue, Agent.','Votre téléphone est prêt. La partie va commencer.']};return `<div class="panneau lecture fiche accueil"><div class="kick">${t(it.sous||'')}</div><h2 class="brandbig">${it.titre==='Parasite EVE'?'PARASITE<b>//</b>EVE':t(it.titre)}</h2>${paras(it.texte||[])}${it.qr?`<div class="qraccueil"><div class="qrc" data-qr="${esc(it.qr)}" data-qrw="300"></div></div>`:''}${it.gestes?`<ol class="gestes">${it.gestes.map(x=>`<li>${t(x)}</li>`).join('')}</ol>`:''}</div>`;}
 
-function ongletRuns(){
+function ongletRuns(){if(M){const S=M.chapitre.sessions.flatMap(x=>x.scenes);if(!S.includes(sceneCourante)||(sceneCourante!=='ouverture'&&!M.scenes[sceneCourante]))sceneCourante=S[0];}
  const C=M.chapitre;
  const nomSc=id=>id==='ouverture'?'Ouverture':id==='prologue'?'Prologue':id==='epilogue'?'Épilogue':'Scène '+M.scenes[id].num;
  let h=`<div class="theme-sw phasesw" role="group" aria-label="Phase en cours, pour toute la table"><span class="lbl">Phase de la table</span>${PHASES.map(([c,n,tt])=>`<button class="btn${CH===c?' on':''}" data-chap="${c}" aria-pressed="${CH===c}">Phase ${n}<small>${tt}</small></button>`).join('')}</div>${window.EVE_INTER&&EVE_INTER.intermedes&&EVE_INTER.intermedes.length?`<button class="btn interacces" data-allerA="entre">Intermèdes · « Entre deux runs »<small>${etat.intermede?'intermède '+etat.intermede.slice(1)+' ouvert aux Agents · appliquer leurs choix':(CH==='ch6'?'ils se jouent entre les phases I à VI':'l’intermède '+EVE_INTER.deLaPhase(CH).slice(1)+' se joue à la fin de cette phase')}</small></button>`:''}<div class="kick">PHASE ${t(C.numero)}</div><h1 class="ongt"><span class="surligne">${t(C.titre)}</span></h1>${(chargerEntre(),notesInter(C.numero))}${eveBtn('runs')}
@@ -1602,7 +1677,7 @@ const PRED=[
  {n:6,titre:'La Voix de la Mère',p:19.8,pdf:'./livres/Parasite_EVE_Phase_VI_v1.3.pdf',info:'Livre du MJ · v1.3 · 97 pages · PDF'}];
 const ROM=['','I','II','III','IV','V','VI','VII'];
 const MATERIEL=[
- {pdf:'./livres/Protocole_EVE_Le_Manuel_de_l_Agent_v2.1.pdf',img:'manuel',n:'Règles · Protocole EVE',titre:'Le Manuel de l’Agent',info:'Livret de règles · v2.1 · 28 pages · PDF'},
+ {pdf:'./livres/Protocole_EVE_Le_Manuel_de_l_Agent_v2.1.pdf',img:'manuel',n:'Les règles maison',titre:'Protocole EVE · Les règles',info:'Le Manuel de l’Agent · v2.1 · 28 pages · PDF'},
  {pdf:'./livres/Fiche_Agent_Protocole_EVE_A4.pdf',img:'fiche',n:'À imprimer · A4',titre:'Fiche d’Agent vierge',info:'1 page · couleur · PDF'}];
 function carteMateriel(m){return `<a class="pcard ok" href="${esc(m.pdf)}" target="_blank" rel="noopener" aria-label="Ouvrir ${esc(m.titre)} (lecture dans la console)"><img src="./img/couv/${m.img}.jpg" alt="${esc(m.titre)}" loading="lazy"><span class="kpgo">LIRE</span><button class="kpdl" data-pvdl="${esc(m.pdf)}" aria-label="Télécharger ${esc(m.titre)} en PDF">⬇ PDF<small></small></button><div class="kpmeta"><div class="kpn">${t(m.n)}</div><div class="kpt">${t(m.titre)}</div><div class="kpn" style="margin-top:6px">${t(m.info)}</div></div></a>`;}
 function ongletPrediction(){
@@ -1616,10 +1691,7 @@ function ongletPrediction(){
    <div class="kpmeta"><div class="kpn">Trajectoire ${String(c.n).padStart(2,'0')} · Phase ${ROM[c.n]}</div><div class="kpt">${t(c.titre)}</div>
    <div class="kpbar" role="img" aria-label="Probabilité ${pc(c.p)}"><i style="width:${c.p}%"></i></div>
    <div class="kpp"><span>${ok?'probabilité':'convergence'}</span><b>${pc(c.p)}</b></div>
-   <div class="kpn" style="margin-top:6px">${ok?t(c.info):'révision du livre attendue'}</div></div></${tag}>`;}).join('')+`</div>
- <h2 style="font-size:22px;text-transform:uppercase;margin:28px 0 4px">Pour les joueurs</h2>
- <p class="aide" style="max-width:760px">Le Manuel de l’Agent et la fiche vierge ne révèlent rien du scénario&nbsp;: vous pouvez les donner aux joueurs. La fiche est en couleur&nbsp;; imprimez-la telle quelle ou photocopiez-la en noir et blanc, elle reste lisible.</p>
- <div class="pred">${MATERIEL.map(carteMateriel).join('')}</div>`;
+   <div class="kpn" style="margin-top:6px">${ok?t(c.info):'révision du livre attendue'}</div></div></${tag}>`;}).join('')+`</div>`;
 }
 const parasF=a=>paras(a).replace(/<p>((?:[A-ZÀ-Ý][\wÀ-ÿ’'-]*)(?: [\wÀ-ÿ’'-]+){0,2})(\s?:|\.)(\s)/g,'<p><b>$1$2</b>$3');
 function ongletPuissances(){
@@ -1799,7 +1871,7 @@ async function chargerMJ(){
   try{const e=await db.doc('public/etat').get();const tt=e.exists&&e.data().chapitreTitre;if(tt&&/^Chapitre\b/.test(tt))await db.doc('public/etat').update({chapitreTitre:tt.replace(/^Chapitre\b/,'Phase')});}catch(x){}
   await db.doc('mj/meta').update({phases:1});}catch(e){alerte('Mise à jour « phases » impossible ('+(e.code||e.message||e)+')');}}
  try{const qe=await db.doc('mj/equipe').get();equipeMJ=qe.exists?JSON.parse(JSON.stringify(qe.data().items||{})):{};}catch(e){}
- try{const qv=await db.doc('mj/eve').get();EVEDATA=qv.exists?JSON.parse(JSON.stringify(qv.data().items||{})):{};}catch(e){}
+ try{const qv=await db.doc('mj/eve').get();EVEDATA=qv.exists?JSON.parse(JSON.stringify(qv.data().items||{}).replace(/ En bas, « Pour les joueurs » : [^"]*?photocopie-les\./,' Le Manuel des règles et la fiche vierge, à donner aux joueurs, sont dans l’onglet Supervision.')):{};}catch(e){}
  let chx=CH;try{if(!(await db.doc('mj/'+CH).get()).exists)chx='ch1';}catch(e){chx='ch1';}if(chx!==CH){CH=chx;pilChap();pilCharger();}
  const ids=['images',CH,'visages','lieux','puissances','planque'];
  const snaps=await Promise.all(ids.map(i=>db.doc('mj/'+i).get()));
@@ -1827,7 +1899,7 @@ function afficher(){if(glisse){aRefaire=true;return;}appliquerTheme();
  entete();majRegles();m==='eve'?vueEve():vueRunners();
  if(window.EVE_NOTES&&!NOTEVUE){NOTEVUE=true;const k=m==='eve'?'mj':(!owner||matchMedia('(max-width:760px),(pointer:coarse)').matches)?'monde':'';if(k&&!EVE_NOTES.vu(k)&&!/^#runners-maj-/.test(location.hash))EVE_NOTES.ouvrir(k);}
 }
-window.addEventListener('hashchange',afficher);
+window.addEventListener('hashchange',()=>{if(/^#fiche-|&direct=/.test(location.hash)){location.reload();return;}afficher();});
 entete();
 (async()=>{
  const minuteur=setTimeout(()=>{$('soustitre').textContent='Chargement de la campagne impossible : rechargez la page.';},10000);
