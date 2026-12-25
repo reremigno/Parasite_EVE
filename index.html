@@ -453,6 +453,7 @@ details>div p{margin:0 0 8px}
 #zoom .zk{position:absolute;top:14px;right:18px;font:700 12px ui-monospace,monospace;letter-spacing:.14em;color:var(--dim)}
 #centre img:not(.pcard img):not(.holo img){cursor:zoom-in}
 .embl{float:right;position:relative;width:118px;height:145px;margin:-8px -6px 0 8px}.embl img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.embl{overflow:hidden}.embl .oeil{position:absolute;right:9px;bottom:9px;z-index:2;width:38px;height:38px}.fact .embl{width:138px;height:170px}.fact h3{overflow-wrap:anywhere}.fact .rel{clear:both}
 .eholo{animation:flotte 5s ease-in-out infinite,scintille 7s steps(1) infinite}
 @keyframes flotte{50%{transform:translateY(-5px)}}@keyframes scintille{0%,100%{opacity:1}91%{opacity:1}92%{opacity:.55}93%{opacity:1}95%{opacity:.75}96%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.eholo{animation:none}}
@@ -596,7 +597,7 @@ details>div p{margin:0 0 8px}
  </div>
 </div>
 
-<div class="verpied hidden" id="verpied" aria-hidden="true">Console v090 · édition autonome · 24 déc. 2026</div>
+<div class="verpied hidden" id="verpied" aria-hidden="true">Console v091 · édition autonome · 24 déc. 2026</div>
 <dialog id="fen" aria-labelledby="fentitre"><header><span id="fenkick">EVE · CONNEXION</span><button class="xclose" id="fenfermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="fencorps"></div></dialog>
 <dialog id="evebox" aria-labelledby="evetitre"><header><span>TRANSMISSION · EVE → M. JOHNSON</span><button class="xclose" id="evefermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="evecorps"></div></dialog>
 <script src="./data/donnees.js?v=088"></script>
@@ -761,7 +762,12 @@ function nav(){$('nav').innerHTML=NAV.map(n=>{const on=n[0]===onglet||(n[0]==='r
 document.addEventListener('click',e=>{const g=e.target.closest('[data-allerA]');if(!g)return;onglet=g.dataset.allera||g.getAttribute('data-allerA');if(onglet==='entre')INTERSEL=null;choix=null;vueEve();const c=$('centre');if(c)c.scrollTop=0;window.scrollTo(0,0);});
 $('nav').addEventListener('click',e=>{if(e.target.closest('#liberermini')){choix=null;refermer();return;}const b=e.target.closest('[data-nav]');if(!b)return;onglet=b.dataset.nav;choix=null;vueEve();$('centre').scrollTop=0;window.scrollTo(0,0);});
 
-function vueEve(){const nyF=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.nyv:null,nyV=nyF?document.activeElement.value:null;try{vueEve0();}finally{if(nyF){const f=document.querySelector(`[data-nyv="${CSS.escape(nyF)}"]`);if(f){f.value=nyV;f.focus();try{f.setSelectionRange(nyV.length,nyV.length);}catch(e){}}}}}
+// Menus déroulants : la page se redessine à chaque nouvelle de la base, on rouvre ceux que le MJ a ouverts (et on laisse fermés ceux qu'il a fermés)
+const PLIS={};
+function plisCles(){const vus={};return [...document.querySelectorAll('#centre details:not([data-novpart])')].map(d=>{const s=d.querySelector('summary'),k=[CH,onglet,onglet==='runs'?(typeof sceneCourante!=='undefined'?sceneCourante:'')+'/'+pasN:'',s?s.textContent.trim():''].join('|');vus[k]=(vus[k]||0)+1;return [d,k+'#'+vus[k]];});}
+function plisRendre(){for(const [d,k] of plisCles())if(k in PLIS)d.open=PLIS[k];}
+document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('#centre summary');if(!s||e.target.closest('button,a,input'))return;const d=s.parentElement,c=plisCles().find(x=>x[0]===d);if(c)PLIS[c[1]]=!d.open;},true);
+function vueEve(){const nyF=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.nyv:null,nyV=nyF?document.activeElement.value:null;try{vueEve0();plisRendre();}finally{if(nyF){const f=document.querySelector(`[data-nyv="${CSS.escape(nyF)}"]`);if(f){f.value=nyV;f.focus();try{f.setSelectionRange(nyV.length,nyV.length);}catch(e){}}}}}
 function vueEve0(){if(onglet==='reglages'||onglet==='images')onglet='chang';if(onglet==='planque')onglet='sprawl';const rg=$('regie');if(rg.parentNode!==$('regieHold'))$('regieHold').appendChild(rg);const rgl=$('reglages');if(rgl.parentNode!==$('reglagesHold'))$('reglagesHold').appendChild(rgl);nav();ecran();ambiance();const f={chang:ongletChang,runs:ongletRuns,prediction:ongletPrediction,entre:ongletEntre,equipe:ongletEquipe,sprawl:ongletSprawl,visages:ongletVisages,puissances:ongletPuissances,planque:ongletPlanque,carnet:ongletCarnet,}[onglet];if(onglet==='chang'){$('centre').innerHTML=f();$('regieslot').appendChild(rg);const sl=$('reglageslot');if(sl)sl.appendChild(rgl);}else if(M)$('centre').innerHTML=f();else if(ecranAttente)$('centre').innerHTML=ecranAttente;qrs();}
 function ecran(){
  const m=etat.montre;
@@ -1619,7 +1625,7 @@ const parasF=a=>paras(a).replace(/<p>((?:[A-ZÀ-Ý][\wÀ-ÿ’'-]*)(?: [\wÀ-ÿ�
 function ongletPuissances(){
  return `<h1 class="ongt"><span class="surligne">Factions</span></h1>${eveBtn('puissances')}<div class="grid2">`+Object.entries(M.puissances).filter(([,p])=>chOk(p)).sort(([,a],[,b])=>((b.ch||'ch1')===CH)-((a.ch||'ch1')===CH)).map(([id,p])=>{
   const KJ={mct:'三浜',renraku:'連絡',yakuza:'佐藤組',vory:'Воры',tanaka:'田中',anneaux:'서울파'}[id],KL=id==='vory'?'ru':id==='anneaux'?'ko':'ja';const emb=`./img/emblemes/${id}.webp`;const it={ref:'puissance:'+id,type:'puissance',titre:p.nom+(KJ?' · '+KJ:''),sous:'Faction',image:emb,texte:p.public?[p.public]:[]};
-  return `<div class="blk" style="margin:0"><div class="embl"><img class="esocle" src="./img/emblemes/socle.webp" alt="" aria-hidden="true"><img class="eholo" src="./img/emblemes/${id}-holo.webp" data-zoom="${emb}" alt="Emblème holographique de ${t(p.nom)}" onerror="this.closest('.embl').remove()"></div><h3>${t(p.nom)}${oeil(it)}</h3>${KJ?`<span class="kanji" lang="${KL}">${KJ}</span>`:''}<p style="font-size:14px">${t(p.public||'—')}</p>
+  return `<div class="blk fact" style="margin:0"><div class="embl"><img class="esocle" src="./img/emblemes/socle.webp" alt="" aria-hidden="true"><img class="eholo" src="./img/emblemes/${id}-holo.webp" data-zoom="${emb}" alt="Emblème holographique de ${t(p.nom)}" onerror="this.remove()">${oeil(it)}</div><h3>${t(p.nom)}</h3>${KJ?`<span class="kanji" lang="${KL}">${KJ}</span>`:''}<p style="font-size:14px">${t(p.public||'—')}</p>
   ${jauge('f',id,p,p.nom)}<details class="cfiche"><summary>Ce que je sais · ${t(p.nom)}</summary><div>${parasTexte(p.lore).length?parasF(parasTexte(p.lore)):'<p class="vide">Je n’ai encore rien à te dire sur eux.</p>'}${edBtn('faction:'+id,'modifier le nom, la présentation et le dossier')}</div></details></div>`;}).join('')+`</div>`;
 }
 function planquesHTML(){
@@ -1828,10 +1834,12 @@ entete();
  [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
  if(!db){clearTimeout(minuteur);$('soustitre').textContent='Base indisponible : connectez-vous à claude.ai pour suivre la partie.';$('runners').classList.remove('hidden');return;}
  owner=user?(((await user.isOwner())??false)||((user.canEdit?await user.canEdit():false)??false)):false;
- db.doc('public/etat').onSnapshot(s=>{clearTimeout(minuteur);etat=s.exists?{...s.data()}:{synchro:0,montre:null};afficher();},e=>{$('soustitre').textContent='Lecture impossible ('+e.code+')';});
- db.collection('carnet').onSnapshot(q=>{carnet=q.docs.map(d=>d.data());afficher();},()=>{});
- db.doc('public/positions').onSnapshot(d=>{POS=d.exists?(d.data().items||{}):{};afficher();},()=>{});
- db.collection('equipe').orderBy('ordre').onSnapshot(q=>{equipe=q.docs.map(d=>({id:d.id,...d.data()}));afficher();},()=>{});
+ // un signal sans changement ne redessine pas la page
+ const neuf={},change=(k,v)=>{const j=JSON.stringify(v);if(neuf[k]===j)return false;neuf[k]=j;return true;};
+ db.doc('public/etat').onSnapshot(s=>{clearTimeout(minuteur);const v=s.exists?{...s.data()}:{synchro:0,montre:null},n=change('etat',v);etat=v;if(n)afficher();},e=>{$('soustitre').textContent='Lecture impossible ('+e.code+')';});
+ db.collection('carnet').onSnapshot(q=>{carnet=q.docs.map(d=>d.data());if(change('carnet',carnet))afficher();},()=>{});
+ db.doc('public/positions').onSnapshot(d=>{POS=d.exists?(d.data().items||{}):{};if(change('pos',POS))afficher();},()=>{});
+ db.collection('equipe').orderBy('ordre').onSnapshot(q=>{equipe=q.docs.map(d=>({id:d.id,...d.data()}));if(change('equipe',equipe))afficher();},()=>{});
  afficher();
  if(owner)chargerMJ();
 })();
@@ -1931,7 +1939,7 @@ async function remettreAZero(){$('fen').close();const dire=x=>{const m=$('svmsg'
   for(const c of [...carnet])await db.collection('carnet').doc(refId(c.ref||'')).delete();
   await db.doc('public/positions').set({items:{}});
   await db.doc('public/etat').set({chapitre:'ch1',chapitreTitre:'Phase I · Les fantômes de Tacoma',joues:[],montre:null,pas:null,intermede:null,etapes:'',synchro:0,regles:(etat&&etat.regles)||'eve'});
-  await chargerMJ();dire('Campagne remise à zéro. Bonne première session.');}
+  await chargerMJ();setTimeout(()=>dire('Campagne remise à zéro. Bonne première session.'),900);}
  catch(e){dire('');alerte('Remise à zéro interrompue ('+(e.code||e.message||e)+'). Relancez-la, ou restaurez votre sauvegarde.');}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-raz]')){ouvrirRaz();return;}
  const k=e.target.closest('[data-razok]');if(k){if(confirmer(k,'cliquer encore pour effacer la partie'))remettreAZero();return;}
