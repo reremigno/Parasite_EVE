@@ -14,7 +14,7 @@ Console de meneur pour *Parasite EVE*, campagne Shadowrun en six phases (Protoco
 | `fiche.html`, `anarchy-*.html`, `sr5-*.html`, `sr6-*.html` | Les fiches des six pré-tirés, selon la version des règles |
 | `base-locale.js` | La base de données de cette édition, enregistrée dans le navigateur |
 | `data/donnees.js` | L’état de départ de la campagne (phase I neuve) et les textes, embarqués pour fonctionner sans serveur (`data/*.json` en sont la version lisible) |
-| `son.js` | Le son : ambiances des scènes (note ♪ du menu et du pas à pas), génériques dans une fenêtre YouTube ou depuis vos fichiers. Les ambiances viennent de [Tabletop Audio](https://tabletopaudio.com/) (CC BY-NC-ND 4.0) ; pour jouer sans internet, déposez-les dans un dossier `musique/` sous leur numéro, par exemple `musique/518.mp3` |
+| `son.js` | Le son : ambiances des scènes (note ♪ du menu et du pas à pas), génériques dans une fenêtre YouTube ou depuis vos fichiers. Les ambiances viennent de [Tabletop Audio](https://tabletopaudio.com/) (CC BY-NC-ND 4.0) ; pour jouer sans internet, déposez-les dans un dossier `musique/` sous leur nom d’origine, par exemple `musique/518_Neo_Noir.mp3` |
 | `notes.js` | La note d’intention du meneur et la présentation du Sixième Monde pour les joueurs |
 | `relais-direct.js` | La liaison en direct entre la console et les téléphones |
 | `fonts/`, `lib/` | Les polices et le générateur de QR codes, inclus pour fonctionner hors ligne |
