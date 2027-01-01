@@ -166,6 +166,9 @@ body.clair .pilproj.on{border-color:#1f8a4c}body.clair .pilres .pilb.pilok{borde
 .tagp{font:700 12px 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;background:var(--acid);color:#111;align-self:center}.tagp.off{background:var(--line);color:inherit}
 .agbloc.remplace{opacity:.6}
 body.clair .persoform input,body.clair .persoform select,body.clair .persoform textarea{background:#fff;color:#1a1916;border-color:#b9ae95}
+#sonmini:not(:empty){margin:14px 0 0}#nav #sonmini .btn{width:100%;border:1px solid var(--acid)!important;background:transparent;color:#f2f2ee}#nav #sonmini .btn.on{background:var(--acid)!important;color:#111}#nav #sonmini .btn.on small{color:#333}#nav #sonmini .btn:not(.on) small{color:#b9b9b2}.sonb.on{animation:none}.sonl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 8px;font-size:14px}.sonl .btn{flex:0 1 auto}.sonv{display:flex;gap:10px;align-items:center;font-size:14px;margin:6px 0}.sonv input{flex:1;min-width:0;height:32px;accent-color:var(--acid)}.sonc{display:flex;gap:8px;align-items:center;min-height:36px;font-size:14px;cursor:pointer}.sonc input{width:18px;height:18px;accent-color:var(--acid)}.sonav{margin:8px 0;padding:8px 10px;border-left:3px solid var(--amb);font-size:14px}.sonr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}#sonpan label.btn{display:inline-flex;align-items:center;min-height:36px}
+#sonyt{position:fixed;left:14px;bottom:14px;z-index:60;width:300px;background:var(--pan);border:1px solid var(--jeu);box-shadow:0 14px 44px rgba(0,0,0,.55)}#sonyt[hidden]{display:none}#sonyt iframe{display:block;width:100%;height:200px;border:0}.sonpoi{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 4px 4px 12px;cursor:grab;touch-action:none;user-select:none;font:700 13px "Chakra Petch",sans-serif;color:var(--ink)}#sonyt.glisse iframe{pointer-events:none}#sonyt.glisse .sonpoi{cursor:grabbing}
+@media(max-width:1100px){#sonmini:not(:empty){order:-1;flex:0 0 auto;margin:0}#nav #sonmini .btn{height:100%}}
 </style>
 <style id="theme-clair">
 body.clair{color-scheme:light;--bg:#efebe2;--pan:#fffdf8;--pan2:#f6f2e8;--line:#d9d1bf;--ink:#1a1916;--dim:#5d584e;--acid:#f2b705;--jeu:#2b2f6e;--red:#c0262d;--amb:#8a5a00;--ambbg:#fff6dc;--lieu:#c0262d;
@@ -579,20 +582,7 @@ details>div p{margin:0 0 8px}
    <div class="rt">SYNCHRONISATION</div>
    <div class="ligne"><button class="btn" id="syncm" aria-label="Baisser la synchronisation" style="flex:1">−5</button><button class="btn" id="syncm1" aria-label="Baisser d'un point" style="flex:1">−1</button><button class="btn" id="syncp1" aria-label="Monter d'un point" style="flex:1">+1</button><button class="btn" id="syncp" aria-label="Monter la synchronisation" style="flex:1">+5</button></div>
   </div>
-  <div>
-   <div class="rt">AMBIANCE</div>
-   <div id="ambiance" style="font-size:15px"></div>
-   <a href="https://tabletopaudio.com/" target="_blank" rel="noopener" style="font-size:13px">Tabletop Audio · gratuit, sans publicité ↗</a>
-   <p class="aide">L’ambiance suit la scène choisie dans l’onglet Opération en cours. Ouvrez-la dans un autre onglet du navigateur et laissez-la tourner à bas volume.</p>
-  </div>
-  <div>
-   <div class="rt">GÉNÉRIQUES</div>
-   <div style="display:grid;gap:6px;font-size:15px">
-    <div>Ouverture · «&nbsp;Parasite Eve&nbsp;»<br><a target="_blank" rel="noopener" href="https://open.spotify.com/search/Parasite%20Eve%20Bring%20Me%20The%20Horizon">Spotify ↗</a> · <a target="_blank" rel="noopener" href="https://www.deezer.com/search/Parasite%20Eve%20Bring%20Me%20The%20Horizon">Deezer ↗</a></div>
-    <div>Fin · «&nbsp;Obey&nbsp;»<br><a target="_blank" rel="noopener" href="https://open.spotify.com/search/Obey%20Bring%20Me%20The%20Horizon">Spotify ↗</a> · <a target="_blank" rel="noopener" href="https://www.deezer.com/search/Obey%20Bring%20Me%20The%20Horizon">Deezer ↗</a></div>
-   </div>
-   <p class="aide">« Parasite Eve » pendant que les joueurs s’installent, juste avant le récit d’ouverture. « Obey » au générique de fin de chaque session.</p>
-  </div>
+  <div id="sonpan"></div>
   <div hidden>
    <div class="rt">LIEN DES AGENTS</div>
    <button class="btn" id="copier" style="width:100%">Copier le lien<small>à coller dans un onglet pour le projecteur</small></button>
@@ -604,7 +594,7 @@ details>div p{margin:0 0 8px}
  </div>
 </div>
 
-<div class="verpied hidden" id="verpied" aria-hidden="true">Console v095 · édition autonome · 26 déc. 2026</div>
+<div class="verpied hidden" id="verpied" aria-hidden="true">Console v096 · édition autonome · 1er janv. 2027</div>
 <dialog id="fen" aria-labelledby="fentitre"><header><span id="fenkick">EVE · CONNEXION</span><button class="xclose" id="fenfermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="fencorps"></div></dialog>
 <dialog id="evebox" aria-labelledby="evetitre"><header><span>TRANSMISSION · EVE → M. JOHNSON</span><button class="xclose" id="evefermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="evecorps"></div></dialog>
 <script src="./data/donnees.js?v=095"></script>
@@ -612,6 +602,7 @@ details>div p{margin:0 0 8px}
 <script src="./base-locale.js?v=094"></script>
 <script src="./lib/qrcode.min.js"></script>
 <script src="./intermedes.js?v=088"></script>
+<script src="./son.js?v=096"></script>
 <script src="./etapes.js?v=094"></script>
 <script src="./notes.js?v=092"></script>
 <script>
@@ -768,7 +759,7 @@ function alerte(m){const c=$('centre');c.insertAdjacentHTML('afterbegin',`<div c
 // ---------- CONSOLE D'EVE : onglets ----------
 const PHASES=[['ch1','I','Les Fantômes de Tacoma'],['ch2','II','Les Amants des Docklands'],['ch3','III','L’Artefact de Glow City'],['ch4','IV','La Reine des Profondeurs'],['ch5','V','Le Réveil du Prophète'],['ch6','VI','La Voix de la Mère']];
 const NAV=[['chang','Supervision','réglages et sauvegarde'],['runs','Opération en cours','phase'],['prediction','Prédictions','phases et livres du MJ'],['carnet','Datalog','ce qu’ont vu les Agents'],['equipe','Équipe','les six Agents'],['sprawl','Sprawl','carte, lieux, planques'],['visages','Contacts','alliés, cibles, PNJ'],['puissances','Factions','corpos, syndicats, gangs']];
-function nav(){$('nav').innerHTML=NAV.map(n=>{const on=n[0]===onglet||(n[0]==='runs'&&onglet==='entre');return `<button class="btn ${on?'on':''}" data-nav="${n[0]}" aria-current="${on}">${n[1]}<small>${n[0]==='runs'?'Phase '+(PHASES.find(x=>x[0]===CH)||PHASES[0])[1]:n[2]}</small></button>`;}).join('')+`<div class="mini"><div class="rt">À L’ÉCRAN DES AGENTS</div><div id="ecranmini"></div><button class="btn btnlib" id="liberermini" style="width:100%;margin-top:6px" hidden>✕ Libérer l’écran<small>retirer ce qui est montré</small></button></div>`;}
+function nav(){$('nav').innerHTML=NAV.map(n=>{const on=n[0]===onglet||(n[0]==='runs'&&onglet==='entre');return `<button class="btn ${on?'on':''}" data-nav="${n[0]}" aria-current="${on}">${n[1]}<small>${n[0]==='runs'?'Phase '+(PHASES.find(x=>x[0]===CH)||PHASES[0])[1]:n[2]}</small></button>`;}).join('')+`<div id="sonmini"></div><div class="mini"><div class="rt">À L’ÉCRAN DES AGENTS</div><div id="ecranmini"></div><button class="btn btnlib" id="liberermini" style="width:100%;margin-top:6px" hidden>✕ Libérer l’écran<small>retirer ce qui est montré</small></button></div>`;}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-allerA]');if(!g)return;onglet=g.dataset.allera||g.getAttribute('data-allerA');if(onglet==='entre')INTERSEL=null;choix=null;vueEve();const c=$('centre');if(c)c.scrollTop=0;window.scrollTo(0,0);});
 $('nav').addEventListener('click',e=>{if(e.target.closest('#liberermini')){choix=null;refermer();return;}const b=e.target.closest('[data-nav]');if(!b)return;onglet=b.dataset.nav;choix=null;vueEve();$('centre').scrollTop=0;window.scrollTo(0,0);});
 
@@ -788,7 +779,7 @@ function ecran(){
 function ambiance(){
  if(!M)return;const sc=sceneCourante==='ouverture'?M.chapitre.ouverture:M.scenes[sceneCourante];
  const a=sc&&sc.ambiance;
- $('ambiance').innerHTML=a&&a.url?`Scène&nbsp;: <a href="${esc(a.url)}" target="_blank" rel="noopener">${t(a.titre)} ↗</a>`:'—';
+ if(window.SON){SON.panneau(a);SON.suivre(a);}
 }
 
 const EVESOUS={"prediction": "Les phases, et comment ouvrir les livres", "chang": "Comment fonctionne la console et comment régler la campagne : à lire avant la première session", "runs": "Comment mener la phase et lire les jets", "ouverture": "Comment lire le récit d’ouverture et gérer les agents absents", "equipe": "Fiches, QR et loyauté", "sprawl": "La carte, les lieux et les planques", "visages": "Les contacts, leurs niveaux et leur relation aux Agents", "puissances": "Les factions et leur relation aux Agents", "planque": "La base de l’équipe", "carnet": "Tout ce qu’ont vu les Agents, à retirer en cas d’erreur", "images": "Système de règles, guidage du MJ et banque d’images"};
@@ -1061,7 +1052,7 @@ const GUIDE={
   OEIL_EXPLIC,
   'Avant la partie, clique en haut à droite sur [connexion] et suis les étapes : l’écran des Agents doit s’afficher en plein écran sur le vidéoprojecteur. Pour les téléphones, clique sur [qr] : la fenêtre te dit quoi faire, dans l’ordre, et quoi répondre si un téléphone résiste.',
   'Dans « Paramètres de la campagne », choisis ton guidage. Tu débutes ? Garde « Débutant » : je t’explique chaque étape, comme maintenant. Tu as l’habitude de mener ? Choisis « Expérimenté » : j’irai à l’essentiel.',
-  'Dans « Pendant la partie », tu trouves l’ambiance sonore de la scène et les génériques. Ouvre-les dans un autre onglet et baisse le son : ils accompagnent ta voix, ils ne la couvrent pas.',
+  'Dans « Pendant la partie », tu trouves l’ambiance sonore de la scène et les génériques. Touche la note ♪ et baisse le volume : ils accompagnent ta voix, ils ne la couvrent pas.',
   'Imprime les six fiches A4 des Agents. Au début de la première session, chaque joueur en choisit une. Ensuite, ouvre l’onglet [runs] et commence par l’Ouverture.',
   'Partout, le bandeau [eve] sous un titre t’ouvre mes conseils pour la page où tu te trouves.'],
  runsPilote:['En guidage Débutant, cet onglet te conduit pas à pas : une étape à l’écran, de l’Ouverture à la fin de la phase. La barre en haut montre où tu en es, session par session.',
@@ -1074,14 +1065,14 @@ const GUIDE={
   OEIL_EXPLIC,
   'Le tableau « Répartition des jets suggérés », dans l’onglet Équipe, te dit quel Agent lance les dés à quelle scène. Jette un œil avant chaque session : personne ne doit être oublié.',
   'Les seuils : 5 ou 6, c’est ordinaire ; 7 ou 8, une vraie épreuve ; 9 et plus, un exploit. Si un joueur a une bonne idée, baisse le seuil d’un cran. C’est toi qui décides.'],
- scene:['Lance d’abord l’ambiance de la scène : onglet Supervision, volet « Pendant la partie », bloc « Ambiance ». Garde le son bas.',
+ scene:['Lance d’abord l’ambiance de la scène : la note ♪, en bas du menu. Garde le son bas.',
   'Lis à voix haute l’encadré « Connexion aux Agents ». En commençant, clique deux fois sur son œil, [oeil1] puis [oeil2] : le texte s’affiche aussi chez les Agents.',
   'Montre les images au bon moment, chacune avec son œil. Une seule image à la fois : la précédente disparaît quand tu en montres une nouvelle.',
   'Demande aux joueurs ce que font leurs Agents. Pour savoir ce qui se passe ensuite, déplie « Déroulé de la scène ». Pour faire parler un personnage, regarde sa fiche dans l’onglet Contacts.',
   '§JET',
   'Quand la scène est finie, clique sur [liberer] pour vider l’écran des Agents, puis ouvre la scène suivante dans la liste.'],
  ouverture:['Fais d’abord choisir les Agents sur les fiches imprimées. Note qui joue qui.',
-  'Lance le générique « Parasite Eve » : onglet Supervision, volet « Pendant la partie », bloc « Génériques ». Quand la musique s’éteint, commence.',
+  'Lance le générique « Parasite Eve » : onglet Supervision, volet « Pendant la partie », bloc « Génériques », ou la note ♪ de l’étape. Quand la musique s’éteint, commence.',
   'Le récit a trois parties. Pour chacune : clique deux fois sur son œil, [oeil1] puis [oeil2], puis lis à voix haute. Le texte s’affiche chez les Agents pendant que tu lis.',
   'Les ◈ ◈ ◈ marquent le passage d’un Agent à un autre : fais une pause de deux secondes, et regarde le joueur concerné.',
   'Pendant la Partie I, montre la photo d’équipe avec son œil, au moment où les Agents se retrouvent dans l’ascenseur.',
@@ -1363,9 +1354,9 @@ function pilDegre(){let d=0;const w=[],s8=PIL.res.s8==='r',feu=chx('feu'),sy=eta
 const PILD={ch1:{f:PILFAIRE1,r:PILRAPPEL1,res:PILRES1},ch2:{f:PILFAIRE2,r:{},res:PILRES2},ch3:{f:PILFAIRE3,r:{},res:PILRES3},ch4:{f:PILFAIRE4,r:{},res:PILRES4},ch5:{f:PILFAIRE5,r:{},res:PILRES5},ch6:{f:PILFAIRE6,r:{},res:PILRES6}};
 let PILFAIRE,PILRAPPEL,PILRES;function pilChap(){const d=PILD[CH]||PILD.ch1;PILFAIRE=d.f;PILRAPPEL=d.r;PILRES=d.res;}pilChap();
 const CHNEXT={ch1:['II','1','I'],ch2:['III','2','II'],ch3:['IV','3','III'],ch4:['V','4','IV'],ch5:['VI','5','V']};
-function finFaire(C){if(C.id==='ch6')return ['L’écran de fin est projeté. La campagne est terminée.','Ne rallumez pas tout de suite. Quand quelqu’un se lève, c’est fini.','Lancez « Obey » (lien ci-dessous) pour le générique, si la table le veut.'];const n=CHNEXT[C.id]||['suivant','',C.numero];return ['L’écran de fin est projeté : la phase '+C.numero+' est terminée.','Lancez « Obey » (lien ci-dessous) pour le générique.','Avant la phase '+n[0]+', jouez l’intermède '+n[1]+' « Entre deux runs » : bouton ci-dessous (texte complet en fin du livre de la phase '+n[2]+').'];}
+function finFaire(C){if(C.id==='ch6')return ['L’écran de fin est projeté. La campagne est terminée.','Ne rallumez pas tout de suite. Quand quelqu’un se lève, c’est fini.','Lancez « Obey » (bouton ci-dessous) pour le générique, si la table le veut.'];const n=CHNEXT[C.id]||['suivant','',C.numero];return ['L’écran de fin est projeté : la phase '+C.numero+' est terminée.','Lancez « Obey » (bouton ci-dessous) pour le générique.','Avant la phase '+n[0]+', jouez l’intermède '+n[1]+' « Entre deux runs » : bouton ci-dessous (texte complet en fin du livre de la phase '+n[2]+').'];}
 const FAIREQR={
- prep:()=>['Ouvrez la fenêtre des Agents (bouton ci-dessous) et faites-la glisser sur le vidéoprojecteur.',...(horsLigne?['Console ouverte depuis un dossier : les téléphones ne peuvent pas s’y connecter. Imprimez les fiches (onglet Équipe).']:STOCKAGE_LOCAL?[enDirect()?'Le direct est ouvert : les téléphones suivront la partie. Laissez cette console ouverte jusqu’à la fin.':'Ouvrez le direct (bouton ci-dessous) avant de montrer le moindre QR code : c’est lui qui relie les téléphones à la partie.']:['Vérifiez que la console est partagée avec chaque joueur (bouton « Partager » de claude.ai) : il lui faut un compte.']),'Lancez « Parasite Eve » (lien ci-dessous) pendant que les joueurs s’installent.'],
+ prep:()=>['Ouvrez la fenêtre des Agents (bouton ci-dessous) et faites-la glisser sur le vidéoprojecteur.',...(horsLigne?['Console ouverte depuis un dossier : les téléphones ne peuvent pas s’y connecter. Imprimez les fiches (onglet Équipe).']:STOCKAGE_LOCAL?[enDirect()?'Le direct est ouvert : les téléphones suivront la partie. Laissez cette console ouverte jusqu’à la fin.':'Ouvrez le direct (bouton ci-dessous) avant de montrer le moindre QR code : c’est lui qui relie les téléphones à la partie.']:['Vérifiez que la console est partagée avec chaque joueur (bouton « Partager » de claude.ai) : il lui faut un compte.']),'Lancez « Parasite Eve » (bouton ci-dessous) pendant que les joueurs s’installent.'],
  table:()=>horsLigne?['L’accueil est projeté. Laissez les joueurs s’installer.']:['L’accueil est projeté, avec le QR de la table : le même pour tous, sans aucun secret.','Lisez les trois gestes à voix haute et attendez que chacun ait la page ouverte. Un seul scan suffit pour toute la campagne.',...(STOCKAGE_LOCAL&&!enDirect()?['Attention : le direct est fermé, les téléphones ne suivront pas. Ouvrez-le avec le bouton en haut, puis revenez à cette étape.']:[])],
  perso:()=>horsLigne?['Remettez à chaque joueur sa fiche imprimée (onglet Équipe), pliée : elle contient son secret.']:['Appelez les joueurs un par un devant votre écran, jamais au vidéoprojecteur : ce second QR ouvre la fiche et le secret de l’Agent.','Le joueur scanne le code de son Agent, attend la fin de la connexion matricielle, puis touche « Ouvrir ma fiche ».','Rien d’autre à scanner ensuite. De sa fiche, il revient à la partie par « La partie » ; de la partie, à sa fiche par « ◈ Ma fiche ».']};
 function etapesParcours(){
@@ -1392,7 +1383,7 @@ function etapesParcours(){
    s.transmissions.forEach((tr,i)=>L.push({id:id+':tr'+i,sn,sess,titre:nom+' · '+tr.titre.replace(/^[\/\s]+/,'').replace(/\s+/g,' ').replace(/^TRANSMISSION\s*•\s*/,'Transmission '),faire:['La transmission défile chez les Agents : laissez les joueurs la lire.','Elle s’adresse aux joueurs, pas aux personnages : ne la commentez pas.'],scene:id,url:tr.url,
     proj:()=>({ref:`transmission:${id}-${i}`,type:'transmission',titre:tr.titre.replace(/^[\/\s]+/,'').replace(/\s+/g,' ').replace(/^TRANSMISSION\s*•\s*/,'Transmission '),sous:'Transmission interceptée',lignes:tr.lignes})}));});
   const der=si===C.sessions.length-1;
-  L.push({id:'fin'+sn,sn,sess,titre:der?'Fin de la phase '+C.numero:'Fin de la session '+sn,actions:der?C.id==='ch6'?[['interlivre','Relire les fins','dans le livre de la phase VI']]:[['entre','Ouvrir l’intermède','ses histoires et les choix des Agents'],...(C.id==='ch1'?[]:[['interlivre','Lire l’intermède','dans le livre de la phase '+C.numero]])]:undefined,faire:der?finFaire(C):['L’écran de fin est projeté. Lancez « Obey » (lien ci-dessous) pour le générique.','Rien à noter : la console a gardé les jauges, les nuyens et le matériel.'],mus:'ob',proj:()=>itemPas('fin'+sn)});});
+  L.push({id:'fin'+sn,sn,sess,titre:der?'Fin de la phase '+C.numero:'Fin de la session '+sn,actions:der?C.id==='ch6'?[['interlivre','Relire les fins','dans le livre de la phase VI']]:[['entre','Ouvrir l’intermède','ses histoires et les choix des Agents'],...(C.id==='ch1'?[]:[['interlivre','Lire l’intermède','dans le livre de la phase '+C.numero]])]:undefined,faire:der?finFaire(C):['L’écran de fin est projeté. Lancez « Obey » (bouton ci-dessous) pour le générique.','Rien à noter : la console a gardé les jauges, les nuyens et le matériel.'],mus:'ob',proj:()=>itemPas('fin'+sn)});});
  if(C.id==='ch3'){const mir=PIL.res.s6==='x',ot=mir?['s6:1','s9','epilogue:tr0']:['s9:1','epilogue:tr1'],E=id=>L.find(e=>e.id===id)||{};
   if(mir){E('s6').eve=E('s6:1').eve;E('s6').secrets=E('s6:1').secrets;}else{E('s9').eve=E('s9:1').eve;}
   return L.filter(e=>!ot.includes(e.id));}
@@ -1483,8 +1474,8 @@ const estDiapo=it=>!!(it&&(it.diapo||(it.type==='lecture'&&!/^eve:/.test(it.ref|
 function novCtlHTML(it){if(!it||!etat.montre||etat.montre.ref!==it.ref||!estDiapo(it))return '';const S=novSlides(it.texte),pg=Math.min(etat.montre.page||0,S.length-1);
  return `<div class="novctl"><div class="ligne"><button class="btn" data-novpage="${pg-1}" ${pg<=0?'disabled':''}>‹ Précédent<small>paragraphe</small></button><span class="novn" role="status">${pg+1} / ${S.length}</span><button class="btn on" data-novpage="${pg+1}" ${pg>=S.length-1?'disabled':''}>Suivant ›<small>paragraphe</small></button></div></div>`;}
 const MUS={pe:['« Parasite Eve »','Parasite%20Eve%20Bring%20Me%20The%20Horizon'],ob:['« Obey »','Obey%20Bring%20Me%20The%20Horizon']};
-const pilMus=(k,s)=>{if(k&&MUS[k]){const [n,q]=MUS[k];return `<p class="pilmus">Musique · ${n} : <a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener">Spotify ↗</a> · <a href="https://www.deezer.com/search/${q}" target="_blank" rel="noopener">Deezer ↗</a></p>`;}
- const a=s&&s.ambiance;return a&&a.url?`<p class="pilmus">Ambiance · <a href="${esc(a.url)}" target="_blank" rel="noopener">${t(a.titre)} ↗</a> <small>(à bas volume, dans un autre onglet)</small></p>`:'';};
+const pilMus=(k,s)=>{if(window.SON&&k&&MUS[k])return `<p class="pilmus" data-sonp="${k}">${SON.gen(k)}</p>`;if(k&&MUS[k]){const [n,q]=MUS[k];return `<p class="pilmus">Musique · ${n} : <a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener">Spotify ↗</a> · <a href="https://www.deezer.com/search/${q}" target="_blank" rel="noopener">Deezer ↗</a></p>`;}
+ const a=s&&s.ambiance;if(window.SON&&a&&a.titre)return `<p class="pilmus" data-sonp="${esc(a.titre)}">${SON.note(a)}</p>`;return a&&a.url?`<p class="pilmus">Ambiance · <a href="${esc(a.url)}" target="_blank" rel="noopener">${t(a.titre)} ↗</a> <small>(à bas volume, dans un autre onglet)</small></p>`:'';};
 function pilProjActuel(e){if(!e.proj)return null;try{return e.proj();}catch(x){return null;}}
 function parcoursHTML(){
  const L=etapesParcours();if(!L.length)return '';
