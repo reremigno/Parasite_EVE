@@ -288,6 +288,8 @@ body.lilith .segs i.f{background:#fff}
 <style>
 #centre .phasesw{border:1px dashed var(--acid);padding:6px 8px}#centre .phasesw .lbl{color:var(--acid)}
 #centre .interacces{display:block;margin:0 0 12px}
+#centre .pilimg{margin:10px 0 12px}#centre .pilimg img{display:block;width:100%;max-height:420px;object-fit:cover;border:1px solid var(--line)}
+details.supsec{margin:0 0 12px;max-width:980px}details.supsec>summary{font-family:var(--disp,inherit);font-size:20px;text-transform:uppercase;letter-spacing:.02em;cursor:pointer;padding:8px 0}details.supsec>summary small{display:block;font-size:12.5px;text-transform:none;letter-spacing:0;opacity:.7;font-family:inherit}details.supsec>div,details.supsec>#regieslot{padding:6px 0 12px}
 h1.ongt{font-size:32px;text-transform:uppercase;margin:2px 0 12px;line-height:1.15}
 #runners .telmenu,#runners .telrevoir{position:sticky;top:8px;z-index:20;display:block;width:100%;margin:0 0 12px;text-align:left;background:var(--acid);color:#0a0c0d;border-color:var(--acid)}#runners .telmenu small,#runners .telrevoir small{color:#0a0c0d!important;opacity:.75}
 #runners{max-width:1400px;margin:0 auto;padding:18px clamp(12px,3vw,32px) 40px}
@@ -554,9 +556,7 @@ details>div p{margin:0 0 8px}
    <div class="rt">GUIDAGE DU MJ</div><p style="margin:4px 0 8px">Selon votre expérience de meneur.</p>
    <div class="ligne" role="group" aria-label="Niveau du meneur">
     <button class="btn" id="nivdeb" style="flex:1">Débutant<small>EVE guide pas à pas</small></button>
-    <button class="btn" id="nivxp" style="flex:1">Expérimenté<small>le lore d’abord, textes modifiables</small></button>
-   </div>
-   <p class="aide">Débutant : les transmissions d’EVE s’ouvrent sur les conseils pas à pas. Expérimenté : EVE commence par les approfondissements, et le déroulé et les fiches des scènes sont dépliés d’emblée.</p>
+    <button class="btn" id="nivxp" style="flex:1">Expérimenté<small>scènes complètes, textes modifiables</small></button> </div> <p class="aide">Débutant&nbsp;: l’onglet Opération en cours vous conduit pas à pas, une étape après l’autre. Expérimenté&nbsp;: la liste des scènes et chaque scène complète, déroulé et fiches dépliés&nbsp;; textes, lieux et images modifiables. Le guidage ne se change qu’ici.</p>
   </div>
   <div>
    <div class="rt">SYSTÈME DE RÈGLES</div><p style="margin:4px 0 8px">Le système dans lequel les jets et les fiches sont donnés&nbsp;: le Protocole EVE, ou une version de Shadowrun.</p>
@@ -567,12 +567,12 @@ details>div p{margin:0 0 8px}
     <button class="btn" id="regsr6" style="flex:1" aria-pressed="false">Shadowrun 6<small>fiches et jets convertis</small></button>
    </div>
    <p class="aide">Protocole EVE&nbsp;: seuils et fiches maison. Anarchy 2.0&nbsp;: chaque jet suggéré donne la compétence Anarchy, le nombre de succès et la réserve de dés de l’Agent conseillé, les seuils du déroulé sont traduits, et les QR des joueurs ouvrent leur fiche Anarchy. Shadowrun 5&nbsp;: même principe, avec les seuils SR5 (1 à 4 succès) et les fiches SR5. Shadowrun 6&nbsp;: idem, avec score défensif, Atout et score d’attaque sur les fiches. Conversions non officielles.</p>
-   <p style="margin:8px 0 0"><button class="btn" data-reglesmaison>Lire les règles du Protocole EVE<small>Le Manuel de l’Agent, 28 pages, pour vous et les joueurs</small></button></p>
+   
   </div>
  </div></div>
  <div id="regieHold" hidden>
  <aside id="regie">
-  <div>
+  <div hidden>
    <div class="rt">À L’ÉCRAN DES AGENTS</div>
    <div class="ecran" id="ecran">—</div>
    <button class="btn btnlib" id="liberer" style="width:100%;margin-top:8px">✕ Libérer l’écran<small>refermer partout, navigation libre</small></button>
@@ -594,7 +594,7 @@ details>div p{margin:0 0 8px}
  </div>
 </div>
 
-<div class="verpied hidden" id="verpied" aria-hidden="true">Console v098 · édition autonome · 1er janv. 2027</div>
+<div class="verpied hidden" id="verpied" aria-hidden="true">Console v099 · édition autonome · 1er janv. 2027</div>
 <dialog id="fen" aria-labelledby="fentitre"><header><span id="fenkick">EVE · CONNEXION</span><button class="xclose" id="fenfermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="fencorps"></div></dialog>
 <dialog id="evebox" aria-labelledby="evetitre"><header><span>TRANSMISSION · EVE → M. JOHNSON</span><button class="xclose" id="evefermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="evecorps"></div></dialog>
 <script src="./data/donnees.js?v=095"></script>
@@ -630,7 +630,7 @@ let M=null;      // contenu du MJ (chargé depuis la base)
 let choix=null, ecranAttente='';
 let niveau='debutant';try{niveau=localStorage.getItem('eve-niveau')||'debutant';}catch(e){}  // élément armé (œil qui clignote), local au MJ
 let deplacer=false,aPlacer=null;
-let onglet='runs', sceneCourante='ouverture', vueRunner={tab:'equipe',detail:null};
+let onglet='chang', sceneCourante='ouverture', vueRunner={tab:'equipe',detail:null};
 const items=new Map(); // ref -> élément montrable
 
 // ---------- en-tête commun ----------
@@ -1032,16 +1032,15 @@ function temoinTel(){if(!STOCKAGE_LOCAL||!location.hash.startsWith('#runners')||
  const b=window.LIAISON||{};p.textContent=!window.DIRECT_JOUEUR?'○ Sans direct':!b.prets?'○ Reconnexion…':window.TABLE_RECUE?'● En direct':'○ En attente de M. Johnson';}
 window.addEventListener('liaison',temoinTel);setTimeout(temoinTel,1500);window.addEventListener('load',()=>{if(location.hash.startsWith('#runners'))setTimeout(()=>window.scrollTo(0,0),60);});
 function ongletChang(){
- return `<div class="kick">CANAL PRIVÉ · M. JOHNSON · ACCRÉDITATION OMEGA</div><h1 class="ongt"><span class="surligne">Centre de supervision</span></h1>${eveBtn('chang','lire d’abord')}<div class="ligne" style="margin:0 0 12px"><button class="btn" data-note="mj">Note d’intention<small>pour le meneur de jeu</small></button><button class="btn" data-note="monde">Le Sixième Monde<small>la présentation lue par les joueurs</small></button></div><div class="theme-sw" role="group" aria-label="Affichage de la console"><span class="lbl">Affichage</span><button class="btn${themeClair()?' on':''}" data-theme="clair" aria-pressed="${themeClair()}">Clair<small>papier</small></button><button class="btn${themeClair()?'':' on'}" data-theme="sombre" aria-pressed="${!themeClair()}">Sombre<small>terminal</small></button></div>
- <div class="blk mj" style="max-width:860px"><h3>Qui parle ?</h3><p>Vous incarnez <b>M. Johnson</b>. Son vrai nom était Ryan Chang, commandant EVO. Mais Mitsuhama l’a placé sous zéro-zone, comme les Agents : pour le monde, Ryan Chang est mort, et ce nom ne doit plus jamais être prononcé. Devant les Agents, il est Johnson, l’homme qui les guide depuis qu’ils sont sortis de la tour. Avant le Soy-Joy, il leur demande de l’oublier.</p><p>EVE vous parle à l’oreille à travers cette console. Le bandeau « Transmission d’EVE », sous le titre de chaque onglet et de chaque scène, ouvre ses messages : mode d’emploi, conseils, règles et approfondissements.</p><p>Rien de ce qui s’affiche ici n’apparaît sur l’écran des Agents, sauf ce que vous montrez avec l’œil.</p></div>
- <details class="regdet"><summary>Pendant la partie<small>ce que voient les Agents, « Libérer l’écran », ambiance, génériques</small></summary><div id="regieslot"></div></details>
- <h2 class="sect">Paramètres de la campagne</h2><div id="reglageslot"></div>
- <h2 class="sect">Pour les joueurs</h2><p class="aide" style="max-width:760px;margin:0 0 10px">Les règles du Protocole EVE (le Manuel de l’Agent) et la fiche vierge ne révèlent rien du scénario&nbsp;: vous pouvez les donner aux joueurs. ${etat.regles&&etat.regles!=='eve'?'Ils servent au Protocole EVE&nbsp;; avec les règles que vous avez choisies, prenez plutôt les fiches converties de l’onglet Équipe.':'La fiche est en couleur&nbsp;; imprimez-la telle quelle ou photocopiez-la en noir et blanc, elle reste lisible.'}</p><div class="pred">${MATERIEL.map(carteMateriel).join('')}</div>
- <h2 class="sect">Sauvegarde de la campagne</h2><div class="blk" style="max-width:860px"><p style="margin:0 0 10px">Un fichier <b>.json</b> garde tout l’état de la campagne : scènes et textes modifiés, contacts et jauges de relation, factions, lieux et positions sur la carte, nuyens, fiches de l’équipe, Datalog, images ajoutées, ce qui est montré aux Agents, l’avancement du pilote, les intermèdes (textes modifiés et choix appliqués). Sauvegardez à la fin de chaque session.</p>
+ return `<div class="kick">CANAL PRIVÉ · M. JOHNSON · ACCRÉDITATION OMEGA</div><h1 class="ongt"><span class="surligne">Centre de supervision</span></h1>${eveBtn('chang','lire d’abord')}
+ <details class="supsec" open><summary>Avant de jouer<small>guidage, règles, affichage, phase de la table</small></summary><div><div class="theme-sw phasesw" role="group" aria-label="Phase en cours, pour toute la table"><span class="lbl">Phase de la table</span>${PHASES.map(([c,n,tt])=>`<button class="btn${CH===c?' on':''}" data-chap="${c}" aria-pressed="${CH===c}">Phase ${n}<small>${tt}</small></button>`).join('')}</div><div class="theme-sw" role="group" aria-label="Affichage de la console"><span class="lbl">Affichage</span><button class="btn${themeClair()?' on':''}" data-theme="clair" aria-pressed="${themeClair()}">Clair<small>papier</small></button><button class="btn${themeClair()?'':' on'}" data-theme="sombre" aria-pressed="${!themeClair()}">Sombre<small>terminal</small></button></div><div id="reglageslot"></div></div></details>
+ <details class="supsec"><summary>Pendant la partie<small>ambiance et génériques</small></summary><div id="regieslot"></div></details>
+ <details class="supsec"><summary>Pour les joueurs<small>le Sixième Monde, le Manuel de l’Agent, la fiche vierge</small></summary><div><div class="ligne" style="margin:0 0 10px"><button class="btn" data-note="monde">Le Sixième Monde<small>la présentation lue par les joueurs</small></button></div><p class="aide" style="max-width:760px;margin:0 0 10px">Les règles du Protocole EVE (le Manuel de l’Agent) et la fiche vierge ne révèlent rien du scénario&nbsp;: vous pouvez les donner aux joueurs. ${etat.regles&&etat.regles!=='eve'?'Ils servent au Protocole EVE&nbsp;; avec les règles que vous avez choisies, prenez plutôt les fiches converties de l’onglet Équipe.':'La fiche est en couleur&nbsp;; imprimez-la telle quelle ou photocopiez-la en noir et blanc, elle reste lisible.'}</p><div class="pred">${MATERIEL.map(carteMateriel).join('')}</div></div></details>
+ <details class="supsec"><summary>Campagne<small>sauvegarde, remise à zéro, note d’intention${niveau==='expert'?', banque d’images':''}</small></summary><div><div class="ligne" style="margin:0 0 12px"><button class="btn" data-note="mj">Note d’intention<small>pour le meneur de jeu</small></button></div><h2 class="sect">Sauvegarde de la campagne</h2><div class="blk" style="max-width:860px"><p style="margin:0 0 10px">Un fichier <b>.json</b> garde tout l’état de la campagne : scènes et textes modifiés, contacts et jauges de relation, factions, lieux et positions sur la carte, nuyens, fiches de l’équipe, Datalog, images ajoutées, ce qui est montré aux Agents, l’avancement du pilote, les intermèdes (textes modifiés et choix appliqués). Sauvegardez à la fin de chaque session.</p>
  <div class="ligne"><button class="btn on" data-sauvegarde>Sauvegarder<small>télécharger le fichier .json</small></button><label class="btn">Restaurer<small>depuis un fichier .json</small><input type="file" accept="application/json,.json" data-restaure style="position:absolute;opacity:0;width:1px;height:1px"></label><span class="aide" id="svmsg" role="status"></span></div>
  <p class="aide" style="margin:10px 0 0">Les images restent hébergées dans la console : le fichier garde leurs adresses, pas les images elles-mêmes. Restaurer remplace l’état actuel de la console par celui du fichier.</p></div>
  <h2 class="sect">Nouvelle campagne</h2><div class="blk" style="max-width:860px"><p style="margin:0 0 10px">Pour rejouer avec une autre table, ou après un essai&nbsp;: la partie repart de la phase&nbsp;I. Vos textes et vos images restent en place.</p><button class="btn" data-raz>Remettre la campagne à zéro<small>voir ce qui sera effacé</small></button></div>
- <h2 class="sect">Banque d’images</h2><p class="aide" style="margin:0 0 10px">Toutes les images de la campagne, rangées par casier. Chacune peut être montrée à l’œil, même hors scène.</p>${banqueHTML()}`;
+ ${niveau==='expert'?`<h2 class="sect">Banque d’images</h2><p class="aide" style="margin:0 0 10px">Toutes les images de la campagne, rangées par casier. Chacune peut être montrée à l’œil, même hors scène.</p>${banqueHTML()}`:''}</div></details>`;
 }
 
 let EVEDATA={};
@@ -1049,16 +1048,17 @@ let EVEDATA={};
 const OEIL_EXPLIC='L’œil fonctionne en deux clics. Premier clic : [oeil] devient [oeil1] et clignote. Rien n’est encore montré, tu peux changer d’avis. Deuxième clic : [oeil2]. C’est affiché chez les Agents, et ça rejoint leur Datalog. Pour retirer de leur écran, reclique sur [oeil2], ou clique sur [liberer], qui apparaît dans le menu dès que quelque chose est montré.';
 const GUIDE={
  chang:['Bienvenue, Johnson. Cette page est ton poste de commandement. Ce que tu vois ici, les Agents ne le voient pas : ils ne voient que ce que tu leur montres avec l’œil [oeil].',
+  'Tu incarnes M. Johnson. Ton vrai nom était Ryan Chang, commandant EVO. Mais Mitsuhama t’a placé sous zéro-zone, comme les Agents : pour le monde, Ryan Chang est mort, et ce nom ne doit plus jamais être prononcé. Devant les Agents, tu es Johnson, l’homme qui les guide depuis qu’ils sont sortis de la tour. Avant le Soy-Joy, tu leur demandes de l’oublier.',
   OEIL_EXPLIC,
   'Avant la partie, clique en haut à droite sur [connexion] et suis les étapes : l’écran des Agents doit s’afficher en plein écran sur le vidéoprojecteur. Pour les téléphones, clique sur [qr] : la fenêtre te dit quoi faire, dans l’ordre, et quoi répondre si un téléphone résiste.',
-  'Dans « Paramètres de la campagne », choisis ton guidage. Tu débutes ? Garde « Débutant » : je t’explique chaque étape, comme maintenant. Tu as l’habitude de mener ? Choisis « Expérimenté » : j’irai à l’essentiel.',
+  'Dans « Avant de jouer », choisis ton guidage. Tu débutes ? Garde « Débutant » : l’onglet Opération en cours te conduira pas à pas, étape par étape. Tu as l’habitude de mener ? Choisis « Expérimenté » : tu auras la liste des scènes, et chaque scène complète. On ne change de guidage qu’ici.',
   'Dans « Pendant la partie », tu trouves l’ambiance sonore de la scène et les génériques. Touche la note ♪ et baisse le volume : ils accompagnent ta voix, ils ne la couvrent pas.',
   'Imprime les six fiches A4 des Agents. Au début de la première session, chaque joueur en choisit une. Ensuite, ouvre l’onglet [runs] et commence par l’Ouverture.',
   'Partout, le bandeau [eve] sous un titre t’ouvre mes conseils pour la page où tu te trouves.'],
  runsPilote:['En guidage Débutant, cet onglet te conduit pas à pas : une étape à l’écran, de l’Ouverture à la fin de la phase. La barre en haut montre où tu en es, session par session.',
   'Chaque étape dit quoi faire, en trois lignes au plus. Ce que les Agents doivent voir s’affiche d’office chez eux : le témoin ● te le confirme, et « retirer de l’écran » le referme.',
   'Quand une étape a un jet, fais-le lancer, puis clique sur « Réussite » ou « Échec » : la console applique elle-même les jauges, les nuyens et le matériel, et te donne la suite à raconter.',
-  'Pour lire la scène entière, clique sur « voir la scène complète ». Pour choisir toi-même tes scènes dans une liste, passe en guidage Expérimenté (onglet Supervision, « Paramètres de la campagne »).'],
+  'Pour lire la scène entière, clique sur « voir la scène complète ». Pour choisir toi-même tes scènes dans une liste, passe en guidage Expérimenté (onglet Supervision, « Avant de jouer »).'],
  runs:['Cet onglet contient la phase en cours, découpée en scènes. Elles sont groupées par session d’environ trois heures.',
   'Clique sur le nom d’une scène pour l’ouvrir. Commence par l’Ouverture, puis le Prologue, puis les scènes dans l’ordre.',
   'Dans chaque scène, de haut en bas : le lieu et l’heure, l’encadré « Connexion aux Agents » à lire à voix haute, les images, le jet suggéré, puis le déroulé détaillé à déplier.',
@@ -1483,7 +1483,12 @@ function parcoursHTML(){
  const it=pilProjActuel(e);if(it)reg(it);
  const montre=it&&etat.montre&&etat.montre.ref===it.ref;
  const proj=it?`<div class="pilproj${montre?' on':''}"><span>${montre?'● Projeté chez les Agents':'○ Rien de projeté pour cette étape'} · ${t(it.titre||'')}</span><button class="lienmini" data-pilproj="1">${montre?'retirer de l’écran':'projeter'}</button></div>`:'';
- const nov=estDiapo(it)?(()=>{const S=novSlides(it.texte),pg=montre?Math.min(etat.montre.page||0,S.length-1):0;return (montre?novCtlHTML(it):'')+`<div class="blk lirebox pillire"><h3>Connexion aux Agents · à lire à voix haute${S.length>1?` · paragraphe ${pg+1}/${S.length}`:''}</h3>${montre&&S.length>1?'<p class="aide">Les Agents voient le paragraphe surligné. Cliquez sur un paragraphe pour l’afficher.</p>':''}${S.map((x,k)=>`<p class="pilpar${k===pg?' on':''}" data-novpage="${k}">${t(x.x.replace(/^§ /,''))}</p>`).join('')}</div>`;})():(it&&it.type==='lecture'&&it.texte&&it.texte.length&&!/^eve:/.test(it.ref)?`<div class="blk lirebox pillire"><h3>Connexion aux Agents · à lire à voix haute</h3>${paras(it.texte)}</div>`:'');
+ // images du texte à lire : celles de chaque paragraphe (novela), sinon l'image de l'élément puis celles de la scène, réparties dans le texte
+ const pilImgs=(it,n)=>{const par=it.imgs||{};if(Object.keys(par).length)return k=>par[k]||'';
+  const u=[...new Set([it.image,...((s&&s.images)||[]).map(k=>imgUrl(k))].filter(Boolean))];if(!u.length||!n)return ()=>'';
+  const pos={};u.forEach((x,j)=>{const k=Math.min(n-1,Math.round(j*n/u.length));if(!(k in pos))pos[k]=x;});return k=>pos[k]||'';};
+ const fig=u=>u?`<figure class="npimg pilimg"><img src="${esc(u)}" alt="" loading="lazy"></figure>`:'';
+ const nov=estDiapo(it)?(()=>{const S=novSlides(it.texte),pg=montre?Math.min(etat.montre.page||0,S.length-1):0;return (montre?novCtlHTML(it):'')+`<div class="blk lirebox pillire"><h3>Connexion aux Agents · à lire à voix haute${S.length>1?` · paragraphe ${pg+1}/${S.length}`:''}</h3>${montre&&S.length>1?'<p class="aide">Les Agents voient le paragraphe surligné. Cliquez sur un paragraphe pour l’afficher.</p>':''}${(()=>{const I=pilImgs(it,S.length),par=!!Object.keys(it.imgs||{}).length;return S.map((x,k)=>fig(I(par?x.i:k))+`<p class="pilpar${k===pg?' on':''}" data-novpage="${k}">${t(x.x.replace(/^§ /,''))}</p>`).join('');})()}</div>`;})():(it&&it.type==='lecture'&&it.texte&&it.texte.length&&!/^eve:/.test(it.ref)?`<div class="blk lirebox pillire"><h3>Connexion aux Agents · à lire à voix haute</h3>${(()=>{const I=pilImgs(it,it.texte.length);return it.texte.map((x,k)=>fig(I(k))+paras([x])).join('');})()}</div>`:'');
  const enc=e.encart?(()=>{const J=joues();if(!J.length)return '<p class="aide">Cochez d’abord les Agents choisis (étape « Choix des Agents »).</p>';
    const abs=equipe.filter(a=>!a.perso&&!J.includes(a.id));if(!abs.length)return '';
    const lignes=e.encart.texte.filter(x=>abs.some(a=>x.startsWith(prenom(a)))),gab=e.encart.texte.find(x=>/^Prénom\b/.test(x));
@@ -1505,7 +1510,7 @@ function parcoursHTML(){
  ${s&&e.jouer?pilJouer(s,e.jouer):''}${secH}
  ${e.jet&&s?pilJet(s)+pilResHTML(s):e.vote&&s?pilResHTML(s):''}${(e.ch||[]).map(pilChHTML).join('')}${(e.ag||[]).map(pilAgHTML).join('')}
  ${act?`<div class="ligne" style="margin-top:12px">${act}</div>`:''}
- <div class="ligne pasnav"><button class="btn" data-pasn="${pasN-1}" ${pasN?'':'disabled'}>‹ Précédente<small>${pasN?t(L[pasN-1].titre):'début'}</small></button>${e.scene?`<button class="lienmini" data-pilvoir="1">${pilVoir?'masquer la scène complète':'voir la scène complète'}</button>`:''}<button class="btn on" data-pasn="${pasN+1}" ${pasN<L.length-1?'':'disabled'}>Étape suivante ›<small>${pasN<L.length-1?t(L[pasN+1].titre)+(L[pasN+1].proj?' · projetée aux Agents':''):'fin de la phase'}</small></button></div></div>`;
+ <div class="ligne pasnav"><button class="btn" data-pasn="${pasN-1}" ${pasN?'':'disabled'}>‹ Précédente<small>${pasN?t(L[pasN-1].titre):'début'}</small></button><button class="btn on" data-pasn="${pasN+1}" ${pasN<L.length-1?'':'disabled'}>Étape suivante ›<small>${pasN<L.length-1?t(L[pasN+1].titre)+(L[pasN+1].proj?' · projetée aux Agents':''):'fin de la phase'}</small></button></div></div>`;
 }
 async function allerPas(n){const L=etapesParcours();if(!L.length)return;const av=pasN;pasN=Math.max(0,Math.min(n,L.length-1));pilSauve();
  const e=L[pasN];if(e.scene)sceneCourante=e.scene;pilVoir=false;
@@ -1538,10 +1543,11 @@ function rendrePas(it){if(it.gestes&&location.hash.startsWith('#runners')&&surTe
 function ongletRuns(){if(M){const S=M.chapitre.sessions.flatMap(x=>x.scenes);if(!S.includes(sceneCourante)||(sceneCourante!=='ouverture'&&!M.scenes[sceneCourante]))sceneCourante=S[0];}
  const C=M.chapitre;
  const nomSc=id=>id==='ouverture'?'Ouverture':id==='prologue'?'Prologue':id==='epilogue'?'Épilogue':'Scène '+M.scenes[id].num;
- let h=`<div class="theme-sw phasesw" role="group" aria-label="Phase en cours, pour toute la table"><span class="lbl">Phase de la table</span>${PHASES.map(([c,n,tt])=>`<button class="btn${CH===c?' on':''}" data-chap="${c}" aria-pressed="${CH===c}">Phase ${n}<small>${tt}</small></button>`).join('')}</div>${window.EVE_INTER&&EVE_INTER.intermedes&&EVE_INTER.intermedes.length?`<button class="btn interacces" data-allerA="entre">Intermèdes · « Entre deux runs »<small>${etat.intermede?'intermède '+etat.intermede.slice(1)+' ouvert aux Agents · appliquer leurs choix':(CH==='ch6'?'ils se jouent entre les phases I à VI':'l’intermède '+EVE_INTER.deLaPhase(CH).slice(1)+' se joue à la fin de cette phase')}</small></button>`:''}<div class="kick">PHASE ${t(C.numero)}</div><h1 class="ongt"><span class="surligne">${t(C.titre)}</span></h1>${(chargerEntre(),notesInter(C.numero))}${eveBtn('runs')}
+ let h=`${window.EVE_INTER&&EVE_INTER.intermedes&&EVE_INTER.intermedes.length?`<button class="btn interacces" data-allerA="entre">Intermèdes · « Entre deux runs »<small>${etat.intermede?'intermède '+etat.intermede.slice(1)+' ouvert aux Agents · appliquer leurs choix':(CH==='ch6'?'ils se jouent entre les phases I à VI':'l’intermède '+EVE_INTER.deLaPhase(CH).slice(1)+' se joue à la fin de cette phase')}</small></button>`:''}<div class="kick">PHASE ${t(C.numero)}</div><h1 class="ongt"><span class="surligne">${t(C.titre)}</span></h1>${(chargerEntre(),notesInter(C.numero))}${niveau==='expert'?eveBtn('runs'):''}
  `;
  if(niveau!=='expert'){h+=parcoursHTML();if(pilVoir)h+=`<div class="pilvoir">`+(sceneCourante==='ouverture'?vueOuverture():vueScene(M.scenes[sceneCourante]))+`</div>`;return h;}
- h+=`<details><summary>Résumé et livre du MJ</summary><div>${paras(C.synopsis)}<p>${C.pdf?`<a href="${esc(C.pdf)}" target="_blank" rel="noopener">Lire la phase complète ›</a>`:'PDF de la phase&nbsp;: bientôt disponible.'}</p></div></details><details class="matdet"><summary>Matériel des Agents · fiches des joueurs</summary><div>${materielHTML()}</div></details>`;
+ h+=`<details><summary>Résumé de la phase</summary><div>${paras(C.synopsis)}</div></details>`;
+ {const J=joues();h+=`<details class="agjoues"${(window.AGOUV||!J.length)?' open':''}><summary>Agents joués<small>&nbsp;·&nbsp;${J.length?equipeChoix().filter(a=>J.includes(a.id)).map(a=>t(prenom(a))).join(', '):'à cocher avant l’Ouverture'}</small></summary><div><p class="aide" style="margin:0 0 8px">Cochez les Agents choisis par les joueurs. Les nuyens, les intermèdes et les encarts pour les Agents absents en tiennent compte. Vos propres personnages (d’une campagne précédente, par exemple) se déposent dans l’onglet Équipe&nbsp;: chacun remplace un pré-tiré, ici comme dans les jets.</p><div class="pasag">${equipeChoix().map(a=>`<button class="btn${J.includes(a.id)?' on':''}" data-joue="${esc(a.id)}" aria-pressed="${J.includes(a.id)}">${J.includes(a.id)?'✓ ':''}${t(prenom(a))}<small>${t((a.sous||'').split(' · ').slice(0,2).join(' · '))}</small></button>`).join('')}</div><div class="ligne" style="margin-top:10px"><button class="btn" data-allerA="equipe">Vos personnages<small>ajouter ou importer, onglet Équipe</small></button></div></div></details>`;}
  h+=C.sessions.map(s=>`<div class="sess">${t(s.titre)}</div><div class="scenes">${s.scenes.map(id=>`<button class="btn ${id===sceneCourante?'on':''}" data-scene="${id}">${nomSc(id)}<small>${t(id==='ouverture'?C.ouverture.titre:M.scenes[id].titre)}</small></button>`).join('')}</div>`).join('');
  return h+(sceneCourante==='ouverture'?vueOuverture():vueScene(M.scenes[sceneCourante]));
 }
@@ -1550,6 +1556,9 @@ function vignettes(keys){return `<div class="vignettes">${keys.map(k=>{const it=
 let novOuverte=null;
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.novpart'))return;const i=+d.dataset.novpart;
  if(d.open){novOuverte=i;document.querySelectorAll('details.novpart[open]').forEach(o=>{if(o!==d)o.open=false;});}else if(novOuverte===i)novOuverte=null;},true);
+// parties du récit : ouverture et fermeture gérées ici, sans dépendre du comportement natif de <details>
+document.addEventListener('click',e=>{const sm=e.target.closest('details.novpart>summary');if(!sm)return;e.preventDefault();const d=sm.parentNode,i=+d.dataset.novpart;
+ if(d.open){d.open=false;if(novOuverte===i)novOuverte=null;}else{document.querySelectorAll('details.novpart[open]').forEach(o=>{if(o!==d)o.open=false;});d.open=true;novOuverte=i;}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-novsuite]');if(!b)return;novOuverte=+b.dataset.novsuite;vueEve();requestAnimationFrame(()=>{const d=document.querySelector(`details.novpart[data-novpart="${novOuverte}"]`);if(d)d.scrollIntoView({behavior:'smooth',block:'start'});});});
 function vueOuverture(){
  const O=M.chapitre.ouverture;
@@ -1597,7 +1606,7 @@ function vueScene(s){
  if(s.liens.length)h+=`<div class="blk"><h3>Outils de la scène</h3>${s.liens.map(l=>lienPlus(l.url,'▶',l.titre,'S’ouvre dans un nouvel onglet')).join('')}</div>`;
  const op=niveau==='expert'?' open':'';
  const D=decouper(s.dev);
- if(D.scene.length)h+=`<details${op}><summary>Déroulé de la scène</summary><div>${M.chapitre.pdf?lienPlus(M.chapitre.pdf,'▤','Lire la phase complète','Le livre du MJ, avec tous les détails de la scène'):''}${D.scene.map(x=>(x.titre?`<p class="kick" style="margin-top:12px">${t(x.titre)}</p>`:'')+paras(convT(x.texte))).join('')}</div></details>`;
+ if(D.scene.length)h+=`<details${op}><summary>Déroulé de la scène</summary><div>${D.scene.map(x=>(x.titre?`<p class="kick" style="margin-top:12px">${t(x.titre)}</p>`:'')+paras(convT(x.texte))).join('')}</div></details>`;
  s.pnj.forEach(p=>h+=`<details${op}><summary>${t(p.titre.replace(/^\W+/,''))}</summary><div>${paras(p.texte)}</div></details>`);
  if(s.conseils.length||s.lore.length||D.regles.length||D.lore.length)h+=`<p class="aide">Conseils, règles et lore de cette scène : bandeau « Transmission d’EVE » sous le titre.</p>`;
  return h;
@@ -1759,7 +1768,7 @@ $('centre').addEventListener('click',async e=>{
  const pn=e.target.closest('[data-pasn]');if(pn){allerPas(+pn.dataset.pasn);return;}
  const pv=e.target.closest('[data-pasvoir]');if(pv){if(niveau==='expert'){parcoursXp=pv.dataset.pasvoir==='1';vueEve();return;}parcoursVu=pv.dataset.pasvoir==='1';try{localStorage.setItem('eve-parcours',parcoursVu?'oui':'non');}catch(x){}vueEve();return;}
  const pa=e.target.closest('[data-pasact]');if(pa){actionPas(pa.dataset.pasact);return;}
- const jo=e.target.closest('[data-joue]');if(jo){basculerJoue(jo.dataset.joue);return;}
+ const jo=e.target.closest('[data-joue]');if(jo){if(jo.closest('.agjoues'))window.AGOUV=true;basculerJoue(jo.dataset.joue);return;}
  const lg=e.target.closest('[data-leg]');if(lg){editerLegende(lg.dataset.leg);return;}
  const lz=e.target.closest('[data-lieu]');if(lz&&!e.target.closest('[data-oeil],.oeil')){choix='lieu:'+lz.dataset.lieu;editLieu=null;vueEve();const f=$('fichelieu');if(f)f.scrollIntoView({behavior:'smooth',block:'center'});return;}
  if(e.target.closest('[data-lieufermer]')){choix=null;editLieu=null;vueEve();return;}
@@ -2434,7 +2443,7 @@ document.addEventListener('click',async e=>{
 (function(){const d=document.createElement('dialog');d.id='zoom';d.setAttribute('aria-label','Image agrandie');d.innerHTML='<button class="xclose zx" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button><img alt=""><p></p>';document.body.appendChild(d);
  const fermer=()=>{try{d.close();}catch(e){d.removeAttribute('open');}};
  d.addEventListener('click',fermer);
- document.addEventListener('click',e=>{const im=e.target.closest('#centre img');if(!im||im.closest('a,button,.holo,.pcard'))return;if(location.hash.startsWith('#runners'))return;
+ document.addEventListener('click',e=>{const im=e.target.closest('#centre img');if(!im||im.closest('a,button,.holo,.pcard,summary'))return;if(location.hash.startsWith('#runners'))return;
   e.preventDefault();e.stopPropagation();const z=d.querySelector('img');z.src=im.dataset.zoom||im.currentSrc||im.src;z.alt=im.alt||'';
   const blk=im.closest('.vis,.contact,.vig,.lieu,.blk');const nm=blk&&blk.querySelector('.cid b,.vis > div > b'),kw=blk&&blk.querySelector('.cmeta,.vis > div > span');const lg=blk&&blk.querySelector('.cleg span:not(.vide),.leg,figcaption');const leg=(nm&&kw)?nm.textContent.trim()+' — '+kw.textContent.trim():lg?lg.textContent:(im.alt||'');
   d.querySelector('p').textContent=leg.replace(/^Légende publique\s*:\s*/,'');try{d.showModal();}catch(err){d.setAttribute('open','');}},true);
