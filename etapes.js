@@ -29,10 +29,13 @@
  function annonce(txt){
   let n=document.getElementById('eve-annonce');
   if(!n){n=document.createElement('div');n.id='eve-annonce';n.setAttribute('role','status');
-   n.style.cssText='position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:99;max-width:92vw;background:#0c1418;color:#7dffb0;border:1px solid #7dffb0;box-shadow:0 0 18px rgba(125,255,176,.35);font:600 15px/1.35 "Barlow Condensed",Oswald,sans-serif;letter-spacing:.03em;padding:10px 16px;transition:opacity .6s';
+   n.style.cssText='position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:99;max-width:92vw;background:#0c1418;color:#7dffb0;border:1px solid #7dffb0;box-shadow:0 0 18px rgba(125,255,176,.35);font:600 15px/1.35 "Barlow Condensed",Oswald,sans-serif;letter-spacing:.03em;padding:10px 52px 10px 16px;transition:opacity .6s';
+   n.addEventListener('click',ev=>{if(ev.target.closest('[data-annx]'))fermer();});
    document.body.appendChild(n);}
-  n.innerHTML=txt;n.style.opacity='1';clearTimeout(n._t);n._t=setTimeout(()=>{n.style.opacity='0';},6000);
+  n.innerHTML=txt+'<button type="button" data-annx aria-label="Fermer (Échap)" title="Fermer (Échap)" style="position:absolute;top:0;right:0;width:44px;height:100%;min-height:40px;background:none;border:0;color:inherit;font-size:18px;cursor:pointer">✕</button>';n.hidden=false;n.style.opacity='1';n.style.pointerEvents='auto';clearTimeout(n._t);n._t=setTimeout(fermer,6000);
  }
+ function fermer(){const n=document.getElementById('eve-annonce');if(!n)return;clearTimeout(n._t);n.style.opacity='0';n.style.pointerEvents='none';}
+ document.addEventListener('keydown',e=>{const n=document.getElementById('eve-annonce');if(e.key==='Escape'&&n&&n.style.opacity==='1'&&!document.querySelector('dialog[open]'))fermer();});
  function annoncerNouveau(avant,apres){
   const nv=ETAPES.filter(e=>apres.includes(e.c)&&!avant.includes(e.c));
   if(nv.length)annonce('◆ Mise à jour EVO-ID&nbsp;: '+nv.map(e=>e.quoi.toLowerCase()+' ('+e.court+')').join(' · '));

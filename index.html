@@ -480,6 +480,11 @@ details>div p{margin:0 0 8px}
 @media (prefers-reduced-motion:reduce){.hautbtns .btn.mx::before,.hautbtns .btn.mx::after{animation:none}.hautbtns .btn.mx::after{display:none}}
 .xclose{flex:0 0 auto;width:40px;height:40px;display:grid;place-items:center;padding:0;background:rgba(10,14,16,.6);border:1px solid var(--line);color:var(--ink);font:400 20px/1 system-ui,sans-serif;cursor:pointer}
 .xclose:hover,.xclose:focus-visible{border-color:var(--acid);color:var(--acid);outline:none}
+#fen[open],#evebox[open]{display:flex;flex-direction:column}#fen .corps,#evebox .corps{flex:1 1 auto;min-height:0}#fen header{flex:0 0 auto}
+#pdfvue .pvbar{position:relative;padding-right:62px}#pdfvue .pvx{position:absolute;top:6px;right:10px;width:44px;min-height:44px;padding:0;font-size:20px}
+#runners .telx{position:fixed;top:10px;right:10px;z-index:40;width:46px;height:46px;background:rgba(10,12,13,.88);border-color:var(--acid);color:#fff}
+body.clair #runners .telx{background:#141414}#runners .telmenu{width:calc(100% - 58px)}
+.aidetel{position:relative;padding-right:60px!important}.aidetel .xclose{position:absolute;top:8px;right:8px}
 #zoom .zx{position:absolute;top:14px;right:16px}
 .novctl .ligne{align-items:center}.novn{font:700 18px ui-monospace,monospace;color:var(--jeu);min-width:90px;text-align:center}
 .novgrid{display:grid;gap:8px;margin-top:8px}.novrow{display:grid;grid-template-columns:120px 1fr auto;gap:12px;align-items:center;padding:8px;border:1px solid var(--line);background:var(--pan)}
@@ -594,7 +599,7 @@ details>div p{margin:0 0 8px}
  </div>
 </div>
 
-<div class="verpied hidden" id="verpied" aria-hidden="true">Console v099 · édition autonome · 1er janv. 2027</div>
+<div class="verpied hidden" id="verpied" aria-hidden="true">Console v100 · édition autonome · 2 janv. 2027</div>
 <dialog id="fen" aria-labelledby="fentitre"><header><span id="fenkick">EVE · CONNEXION</span><button class="xclose" id="fenfermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="fencorps"></div></dialog>
 <dialog id="evebox" aria-labelledby="evetitre"><header><span>TRANSMISSION · EVE → M. JOHNSON</span><button class="xclose" id="evefermer" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></header><div class="corps" id="evecorps"></div></dialog>
 <script src="./data/donnees.js?v=095"></script>
@@ -602,8 +607,8 @@ details>div p{margin:0 0 8px}
 <script src="./base-locale.js?v=094"></script>
 <script src="./lib/qrcode.min.js"></script>
 <script src="./intermedes.js?v=088"></script>
-<script src="./son.js?v=098"></script>
-<script src="./etapes.js?v=094"></script>
+<script src="./son.js?v=100"></script>
+<script src="./etapes.js?v=100"></script>
 <script src="./notes.js?v=092"></script>
 <script>
 if(/^#fiche-[a-z0-9_]+(\.[0-9a-f]+)?$/.test(location.hash)||/^#maj-[a-z]*$/.test(location.hash))location.replace('./fiche.html'+location.hash);
@@ -690,10 +695,10 @@ function vueRunners0(){
  const R=$('runners');
  const bandeau=etat.pas&&etat.pas.titre?`<div class="pasbandeau" role="status">EVE · ${t(etat.pas.titre)}</div>`:'';
  const surTel=matchMedia('(max-width:760px),(pointer:coarse)').matches,refM=etat.montre?(etat.montre.ref||etat.montre.titre||'?'):null;
- if(etat.montre&&!(surTel&&vueRunner.ecarte===refM)){R.innerHTML=bandeau+aideTel()+(surTel?`<button class="btn telmenu" data-quitter="${esc(refM)}">☰ Menu<small>onglets, Datalog, équipe</small></button>`:'')+rendreItem(etat.montre);return;}
+ if(etat.montre&&!(surTel&&vueRunner.ecarte===refM)){R.innerHTML=bandeau+aideTel()+(surTel?`<button class="btn telmenu" data-quitter="${esc(refM)}">☰ Menu<small>onglets, Datalog, équipe</small></button><button class="xclose telx" data-quitter="${esc(refM)}" aria-label="Fermer l’image (Échap)" title="Fermer (Échap)">✕</button>`:'')+rendreItem(etat.montre);return;}
  const revoir=etat.montre&&surTel?`<button class="btn telrevoir" data-revoir>◉ Écran partagé<small>revoir ce que montre Johnson</small></button>`:'';
  if(vueRunner.detail){const ag=vueRunner.detail.startsWith('agent:')?equipe.find(a=>'agent:'+a.id===vueRunner.detail):null;const it=ag?{...ag,ref:'agent:'+ag.id,type:'agent'}:carnet.find(c=>c.ref===vueRunner.detail);
-  if(it){R.innerHTML=`<button class="btn" data-retour style="margin-bottom:14px">← Retour<small>${vueRunner.tab==='equipe'?'à l’équipe':vueRunner.tab==='lieux'?'aux lieux':vueRunner.tab==='visages'?'aux contacts':vueRunner.tab==='transmissions'?'aux transmissions':'au Datalog'}</small></button>`+rendreItem(it);return;}}
+  if(it){R.innerHTML=(surTel?'<button class="xclose telx" data-retour aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button>':'')+`<button class="btn" data-retour style="margin-bottom:14px">← Retour<small>${vueRunner.tab==='equipe'?'à l’équipe':vueRunner.tab==='lieux'?'aux lieux':vueRunner.tab==='visages'?'aux contacts':vueRunner.tab==='transmissions'?'aux transmissions':'au Datalog'}</small></button>`+rendreItem(it);return;}}
  const tab=TABS.find(x=>x[0]===vueRunner.tab)||TABS[3];
  const L=tab[0]==='equipe'?equipe.map(a=>({ref:'agent:'+a.id,titre:a.nom,sous:a.sous,image:a.image})):carnet.filter(tab[3]);
  R.innerHTML=bandeau+aideTel()+revoir+`${carnet.length?'':`<div class="veille"><div><h2>PARASITE<b>//</b>${etat.synchro>=100?'LILITH':'EVE'}</h2><p class="kick">${t(String(etat.chapitreTitre||'En attente de transmission…').replace(/^Chapitre\b/,'Phase'))}</p></div></div>`}
@@ -1026,7 +1031,7 @@ function aideTel(){if(!surTelephone())return '';let vu='';try{vu=localStorage.ge
  const fi=maFiche(),bf=fi?`<a class="btn mafiche" href="${esc(fi)}">◈ Ma fiche<small>compétences, matériel, secret</small></a>`:'';
  if(vu)return bf;
  const suit=!STOCKAGE_LOCAL||window.DIRECT_JOUEUR;
- return `<div class="panneau aidetel"><h2>${suit?'Vous êtes connecté':'La page est ouverte'}</h2><p>${suit?'<b>C’est fait, vous n’avez plus rien à scanner.</b> Gardez cette page ouverte : ce que montre M.&nbsp;Johnson s’affiche ici tout seul.':'Cette page montre la partie telle qu’elle était au moment du scan. M.&nbsp;Johnson vous dira quand rescanner.'}</p><ul><li>«&nbsp;☰&nbsp;Menu&nbsp;» quitte l’image du moment pour relire les lieux, les contacts et le Datalog.</li><li>${fi?'«&nbsp;◈&nbsp;Ma fiche&nbsp;» ouvre votre personnage et votre secret.':'Pour votre fiche et votre secret, M.&nbsp;Johnson vous montrera un second QR code. Il est pour vous seul&#8239;: ne le montrez pas aux autres.'}</li><li>Téléphone en veille, page fermée&#8239;? Rouvrez-la, elle se met à jour.</li></ul><button class="btn on" data-aidetel>J’ai compris</button></div>`+bf;}
+ return `<div class="panneau aidetel"><button class="xclose" data-aidetel aria-label="Fermer l’aide (Échap)" title="Fermer (Échap)">✕</button><h2>${suit?'Vous êtes connecté':'La page est ouverte'}</h2><p>${suit?'<b>C’est fait, vous n’avez plus rien à scanner.</b> Gardez cette page ouverte : ce que montre M.&nbsp;Johnson s’affiche ici tout seul.':'Cette page montre la partie telle qu’elle était au moment du scan. M.&nbsp;Johnson vous dira quand rescanner.'}</p><ul><li>«&nbsp;☰&nbsp;Menu&nbsp;» quitte l’image du moment pour relire les lieux, les contacts et le Datalog.</li><li>${fi?'«&nbsp;◈&nbsp;Ma fiche&nbsp;» ouvre votre personnage et votre secret.':'Pour votre fiche et votre secret, M.&nbsp;Johnson vous montrera un second QR code. Il est pour vous seul&#8239;: ne le montrez pas aux autres.'}</li><li>Téléphone en veille, page fermée&#8239;? Rouvrez-la, elle se met à jour.</li></ul><button class="btn on" data-aidetel>J’ai compris</button></div>`+bf;}
 $('runners').addEventListener('click',e=>{if(e.target.closest('[data-aidetel]')){try{localStorage.setItem('eve-tel-aide','1');}catch(x){}vueRunners();}else if(e.target.closest('[data-aiderevoir]')){try{localStorage.removeItem('eve-tel-aide');}catch(x){}vueRunners();window.scrollTo(0,0);}});
 function temoinTel(){if(!STOCKAGE_LOCAL||!location.hash.startsWith('#runners')||!surTelephone())return;let p=$('temointel');if(!p){p=document.createElement('div');p.id='temointel';p.setAttribute('role','status');document.querySelector('.top').appendChild(p);}
  const b=window.LIAISON||{};p.textContent=!window.DIRECT_JOUEUR?'○ Sans direct':!b.prets?'○ Reconnexion…':window.TABLE_RECUE?'● En direct':'○ En attente de M. Johnson';}
@@ -2179,7 +2184,7 @@ function ouvrirCartePlein(holo){
   if(pt&&l&&!l.classList.contains('on')){clone.querySelectorAll('.lab.on,.pt.on').forEach(q=>q.classList.remove('on'));l.classList.add('on');pt.classList.add('on');return;}
   // second toucher : action normale (ouvrir la fiche, ou montrer le lieu côté MJ)
   fermerCartePlein();if(mode()==='runners'){vueRunner.detail=ref;vueRunners();window.scrollTo(0,0);return;}const orig=document.querySelector(`.holo [data-oeil="${CSS.escape(ref)}"]`);if(orig)orig.click();});
- ov.addEventListener('keydown',e=>{if(e.key==='Escape')fermerCartePlein();});
+ 
  addEventListener('resize',cadre);ov._cadre=cadre;setTimeout(()=>ov.querySelector('.cpx').focus(),0);}
 function fermerCartePlein(){const ov=document.getElementById('carteplein');if(!ov)return;removeEventListener('resize',ov._cadre);ov.remove();document.body.classList.remove('cpouvert');}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-plein]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const h=b.closest('.holo');if(h)ouvrirCartePlein(h);},true);
@@ -2195,7 +2200,7 @@ function ouvrirLivre(L,page){fermerLivre();let larg=100;
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nb.textContent=e.target.dataset.pvp+' / '+L.n;}),{root:zone,threshold:.5});
  zone.querySelectorAll('img').forEach(i=>io.observe(i));
  ov.addEventListener('click',e=>{if(e.target.closest('.pvx')){fermerLivre();return;}const z=e.target.closest('[data-pvz]');if(z){const p=zone.scrollTop/zone.scrollHeight;larg=Math.max(60,Math.min(250,larg+20*(+z.dataset.pvz)));zone.style.setProperty('--pvl',larg+'%');zone.scrollTop=p*zone.scrollHeight;}});
- ov.addEventListener('keydown',e=>{if(e.key==='Escape')fermerLivre();});ov._io=io;
+ ov._io=io;
  if(page>1)setTimeout(()=>{const im=zone.querySelector(`[data-pvp="${page}"]`);if(im)im.scrollIntoView();},50);
  setTimeout(()=>ov.querySelector('.pvx').focus(),0);}
 async function telechargerLivre(pdf,b){const nom=pdf.split('/').pop();const sm=b&&b.querySelector('small'),old=sm?sm.textContent:'';if(sm)sm.textContent='préparation…';
@@ -2207,6 +2212,14 @@ async function telechargerLivre(pdf,b){const nom=pdf.split('/').pop();const sm=b
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-chap]');if(!b||b.dataset.chap===CH)return;if(!confirmer(b,'change la phase pour toute la table'))return;CH=b.dataset.chap;try{localStorage.setItem('eve-ch',CH);}catch(x){}pilChap();pilCharger();pilVoir=false;await chargerMJ();if(!STOCKAGE_LOCAL&&db&&M){try{await db.doc('public/etat').update({chapitre:CH,chapitreTitre:'Phase '+M.chapitre.numero+' · '+M.chapitre.titre});}catch(x){}}vueEve();});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-theme]');if(!b)return;try{localStorage.setItem('eve-theme',b.dataset.theme);}catch(x){}appliquerTheme();vueEve();});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pvdl]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();telechargerLivre(b.dataset.pvdl,b);},true);
+// Échap ferme la fenêtre du dessus, où que soit le curseur
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||e.defaultPrevented)return;
+ if(document.querySelector('dialog[open]'))return; // fenêtres natives : Échap les ferme déjà
+ const c=s=>{const b=document.querySelector(s);if(b){e.preventDefault();b.click();return true;}return false;};
+ if(document.getElementById('carteplein')){e.preventDefault();fermerCartePlein();return;}
+ if(document.getElementById('pdfvue')){e.preventDefault();fermerLivre();return;}
+ if(c('#runners .telx')||c('#runners [data-retour]')||c('#runners .aidetel [data-aidetel]'))return;
+ const y=document.getElementById('sonyt');if(y&&!y.hidden&&c('#sonyt [data-soncoupe]'))return;});
 function fermerLivre(){const ov=document.getElementById('pdfvue');if(!ov)return;ov._io&&ov._io.disconnect();ov.remove();document.body.classList.remove('cpouvert');}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||a.hasAttribute('download')||a.closest('#pdfvue'))return;const L=livreDe(a.getAttribute('href'));if(!L)return;e.preventDefault();e.stopImmediatePropagation();ouvrirLivre(L,1);},true);
 // ---------- PERSONNAGES DU MJ (mode Expérimenté) et fiches PDF ----------

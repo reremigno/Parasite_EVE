@@ -213,6 +213,8 @@ h2.dtitle{font-size:12px;letter-spacing:6px;color:var(--ui-mag);text-transform:u
 #menu{position:fixed;right:10px;bottom:70px;z-index:45;background:#0a1220;border:1px solid var(--ui-line);
   border-radius:14px;padding:6px;display:none;flex-direction:column;min-width:210px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
 #menu.on{display:flex}
+.popx{flex:0 0 auto;width:44px;height:44px;display:grid;place-items:center;padding:0!important;background:#0d1526!important;border:1px solid var(--ui-line)!important;border-radius:10px!important;color:#cfe9f5;font:400 20px/1 system-ui,sans-serif!important;letter-spacing:0!important;cursor:pointer}
+#menu #menux{align-self:flex-end;margin-bottom:2px}
 #menu button{background:none;border:none;color:#cfe9f5;font-family:inherit;font-size:11px;letter-spacing:2px;
   text-align:left;padding:13px 14px;border-radius:9px;cursor:pointer;text-transform:uppercase}
 #menu button:active{background:#12304a}
@@ -310,7 +312,7 @@ h2.dtitle{font-size:12px;letter-spacing:6px;color:var(--ui-mag);text-transform:u
   <button id="btnmenu"><span class="ic">⋯</span>Menu</button>
 </nav>
 
-<div id="menu">
+<div id="menu"><button type="button" id="menux" class="popx" aria-label="Fermer le menu (Échap)" title="Fermer (Échap)">✕</button>
   <button id="m_console">‹ La partie en cours</button>
   <button data-note="monde">◎ Le Sixième Monde</button>
   <button id="m_night">◐ Mode nuit</button>
@@ -322,7 +324,7 @@ h2.dtitle{font-size:12px;letter-spacing:6px;color:var(--ui-mag);text-transform:u
 
 <div id="scrim"></div>
 <div id="ed">
-  <div class="hd"><span class="lbl" id="edlbl"></span></div>
+  <div class="hd"><span class="lbl" id="edlbl"></span><button type="button" id="edx" class="popx" aria-label="Fermer (Échap)" title="Fermer (Échap)">✕</button></div>
   <div class="hint" id="edhint"></div>
   <input id="edinput" autocomplete="off">
   <div id="chips"></div>
@@ -347,7 +349,7 @@ h2.dtitle{font-size:12px;letter-spacing:6px;color:var(--ui-mag);text-transform:u
 <script>DIRECT.nom='parasite-eve';if(DIRECT.possible())DIRECT.clesDuTelephone();if(!(window.claude&&window.claude.use))document.write('<script src="./data/donnees.js?v=094"><\/script><script src="./base-locale.js?v=094"><\/script>');</script>
 <script src="./intermedes.js?v=081"></script>
 <script src="./notes.js?v=092"></script>
-<script src="./etapes.js"></script>
+<script src="./etapes.js?v=100"></script>
 <div id="majv" hidden></div>
 <script type="text/plain" id="fichemain">
 /* ══════════════════════════════════════════════════════════════════════
@@ -665,6 +667,10 @@ document.getElementById('edok').onclick=closeEd;
 document.getElementById('edprev').onclick=()=>step(-1);
 document.getElementById('ednext').onclick=()=>step(1);
 edEl.scrim.onclick=closeEd;
+document.getElementById('edx').onclick=closeEd;
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||document.querySelector('dialog[open]'))return;
+  if(edEl.box.classList.contains('on')){e.preventDefault();closeEd();return;}
+  const m=document.getElementById('menu');if(m.classList.contains('on')){e.preventDefault();m.classList.remove('on');}});
 edEl.inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault();step(1);} });
 
 /* ── Portrait ────────────────────────────────────────────────────── */
@@ -722,6 +728,7 @@ document.querySelectorAll('#nav button[data-p]').forEach(b=>{
 const menu=document.getElementById('menu');
 document.getElementById('m_console').onclick=()=>{ location.href='./index.html#runners'; };
 document.getElementById('btnmenu').onclick=()=>menu.classList.toggle('on');
+document.getElementById('menux').onclick=()=>menu.classList.remove('on');
 
 /* ── Mise à l'échelle, zoom et déplacement ───────────────────────── */
 const wrap=document.getElementById('wrap');
